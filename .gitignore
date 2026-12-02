@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.offline-build/
+.offline-stage/
+.gh-pages-tmp/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+796b8LJh*.json
