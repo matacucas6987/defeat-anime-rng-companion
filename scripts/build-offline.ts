@@ -24,7 +24,7 @@ async function run() {
   fs.rmSync(TMP_STAGE_DIR, { recursive: true, force: true });
 
   const offlineBuiltAt = new Date().toISOString();
-  const offlineVersion = `2.4.0-portable-${offlineBuiltAt.replace(/[-:TZ.]/g, '').slice(0, 12)}`;
+  const offlineVersion = `2.4.1-portable-${offlineBuiltAt.replace(/[-:TZ.]/g, '').slice(0, 12)}`;
 
   await build({
     root: ROOT,

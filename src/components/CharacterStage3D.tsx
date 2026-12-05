@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, OrbitControls, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
-import { RotateCcw, Sparkles as SparklesIcon, Swords, Zap } from 'lucide-react';
+import { Box, RotateCcw, Sparkles as SparklesIcon, Swords, Undo2, Zap } from 'lucide-react';
 import type { UnitRecord } from '../types/database';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import {
@@ -12,6 +12,13 @@ import {
   resolveCharacterStyle3D,
 } from '../utils/characterStyle3D';
 import type { CharacterVisualProfile3D } from '../utils/characterStyle3D';
+import { BerserkerArmor3D, BerserkerAtmosphere3D } from './BerserkerArmor3D';
+import { CustomGlbModel3D } from './CustomGlbModel3D';
+import {
+  deleteCustomGlbModel,
+  loadCustomGlbModel,
+  saveCustomGlbModel,
+} from '../storage/offlineStore';
 import { useGraphics } from '../context/GraphicsContext';
 import { getElementLabel, getStarLabelLocalized, useI18n } from '../i18n/I18nContext';
 import { soundEngine } from '../audio/soundEngine';
@@ -62,28 +69,40 @@ function CameraRig({
   userInteractedRef,
   summonBurstKey,
   controlsRef,
+  isBerserker,
 }: {
   resetCounter: number;
   userInteractedRef: React.MutableRefObject<boolean>;
   summonBurstKey: number;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
+  isBerserker: boolean;
 }) {
   const { camera } = useThree();
   const animProgressRef = useRef(0);
   const startPosRef = useRef(new THREE.Vector3(0.95, 2.35, 7.2));
-  const goalPos = useMemo(() => new THREE.Vector3(0.45, 1.48, 5.15), []);
-  const goalTarget = useMemo(() => new THREE.Vector3(0, 1.0, 0), []);
+  const goalPos = useMemo(
+    () => (isBerserker ? new THREE.Vector3(-0.18, 1.38, 5.55) : new THREE.Vector3(0.45, 1.48, 5.15)),
+    [isBerserker],
+  );
+  const goalTarget = useMemo(
+    () => (isBerserker ? new THREE.Vector3(-0.22, 1.12, 0) : new THREE.Vector3(0, 1.0, 0)),
+    [isBerserker],
+  );
 
   useEffect(() => {
     userInteractedRef.current = false;
     animProgressRef.current = 0;
-    startPosRef.current.set(summonBurstKey > 0 ? 0.0 : 1.1, 2.25, summonBurstKey > 0 ? 7.6 : 6.7);
+    startPosRef.current.set(
+      isBerserker ? -0.55 : summonBurstKey > 0 ? 0.0 : 1.1,
+      2.25,
+      isBerserker ? 7.3 : summonBurstKey > 0 ? 7.6 : 6.7,
+    );
     camera.position.copy(startPosRef.current);
     if (controlsRef.current) {
       controlsRef.current.target.copy(goalTarget);
       controlsRef.current.update();
     }
-  }, [resetCounter, summonBurstKey, camera, controlsRef, goalTarget, userInteractedRef]);
+  }, [resetCounter, summonBurstKey, isBerserker, camera, controlsRef, goalTarget, userInteractedRef]);
 
   useFrame((_state, delta) => {
     if (userInteractedRef.current) return;
@@ -1357,6 +1376,9 @@ function StageSceneContent({
   abilityTimeRef,
   resetCounter,
   summonBurstKey,
+  customGlbBuffer,
+  onGlbError,
+  showBerserkerAura,
 }: {
   unit: UnitRecord;
   starLevel: number;
@@ -1366,61 +1388,97 @@ function StageSceneContent({
   abilityTimeRef: React.MutableRefObject<number>;
   resetCounter: number;
   summonBurstKey: number;
+  customGlbBuffer: ArrayBuffer | null;
+  onGlbError: (msg: string) => void;
+  showBerserkerAura: boolean;
 }) {
   const profile = useMemo(() => resolveCharacterStyle3D(unit), [unit]);
   const el = ELEMENT_PALETTE_3D[unit.element] || ELEMENT_PALETTE_3D.Unknown;
   const rar = RARITY_PALETTE_3D[unit.rarity] || RARITY_PALETTE_3D.Cosmic;
   const isRainbow = starLevel >= 6;
+  const isBerserker = profile.customModel === 'berserker' && !customGlbBuffer;
   const userInteractedRef = useRef(false);
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
 
   return (
     <>
-      <ambientLight intensity={isUltra ? 0.78 : 0.9} />
+      <ambientLight intensity={isBerserker ? 0.42 : isUltra ? 0.78 : 0.9} />
       <directionalLight
         position={[3.5, 6.0, 4.2]}
-        intensity={1.55}
-        color="#ffffff"
+        intensity={isBerserker ? 1.45 : 1.55}
+        color={isBerserker ? '#ffe4e6' : '#ffffff'}
         castShadow={isUltra}
       />
-      <pointLight position={[-2.6, 2.8, 2.2]} intensity={2.0} color={el.primary} distance={10} />
-      <pointLight position={[2.6, 1.8, -2.0]} intensity={1.8} color={rar.primary} distance={10} />
-      {isRainbow && <pointLight position={[0, 3.2, 1.5]} intensity={1.6} color="#67e8f9" distance={8} />}
 
-      {/* Floating Hero + Aura + Pedestal */}
-      <Float speed={1.5} rotationIntensity={0.05} floatIntensity={0.12}>
-        <AnimeAvatar3D
-          profile={profile}
-          isRainbow={isRainbow}
-          isTransformed={isTransformed}
-          abilityTimeRef={abilityTimeRef}
-          isUltra={isUltra}
-        />
-        <MutationAndStarAura3D mutationId={mutationId} starLevel={starLevel} isUltra={isUltra} />
-      </Float>
+      {!isBerserker && (
+        <>
+          <pointLight position={[-2.6, 2.8, 2.2]} intensity={2.0} color={el.primary} distance={10} />
+          <pointLight position={[2.6, 1.8, -2.0]} intensity={1.8} color={rar.primary} distance={10} />
+          {isRainbow && <pointLight position={[0, 3.2, 1.5]} intensity={1.6} color="#67e8f9" distance={8} />}
+        </>
+      )}
 
-      <AbilityVfx3D profile={profile} abilityTimeRef={abilityTimeRef} />
-      <HologramFrame3D unit={unit} isRainbow={isRainbow} />
-      <SummoningPedestal3D unit={unit} isRainbow={isRainbow} isUltra={isUltra} />
+      {/* Render Custom External .glb OR Dedicated Berserker PBR Model OR Stylized Anime Avatar */}
+      {customGlbBuffer ? (
+        <>
+          <CustomGlbModel3D
+            buffer={customGlbBuffer}
+            isUltra={isUltra}
+            abilityTimeRef={abilityTimeRef}
+            onError={onGlbError}
+          />
+          <MutationAndStarAura3D mutationId={mutationId} starLevel={starLevel} isUltra={isUltra} />
+          <AbilityVfx3D profile={profile} abilityTimeRef={abilityTimeRef} />
+          <SummoningPedestal3D unit={unit} isRainbow={isRainbow} isUltra={isUltra} />
+        </>
+      ) : isBerserker ? (
+        <>
+          <BerserkerArmor3D abilityTimeRef={abilityTimeRef} isRainbow={isRainbow && showBerserkerAura} isUltra={isUltra} />
+          <BerserkerAtmosphere3D isUltra={isUltra} isRainbow={isRainbow && showBerserkerAura} />
+          {/* Optional Mutation/Rainbow Aura toggleable so Berserker keeps his pure dark crimson artwork silhouette by default */}
+          {showBerserkerAura && (mutationId !== 'none' || isRainbow) && (
+            <group position={[0.38, 0.2, -0.35]} scale={[0.9, 0.9, 0.9]}>
+              <MutationAndStarAura3D mutationId={mutationId} starLevel={starLevel} isUltra={isUltra} />
+            </group>
+          )}
+        </>
+      ) : (
+        <>
+          <Float speed={1.5} rotationIntensity={0.05} floatIntensity={0.12}>
+            <AnimeAvatar3D
+              profile={profile}
+              isRainbow={isRainbow}
+              isTransformed={isTransformed}
+              abilityTimeRef={abilityTimeRef}
+              isUltra={isUltra}
+            />
+            <MutationAndStarAura3D mutationId={mutationId} starLevel={starLevel} isUltra={isUltra} />
+          </Float>
 
-      {/* Atmospheric Orbital Particles */}
-      <Sparkles
-        count={isUltra ? (isRainbow ? 64 : 42) : 16}
-        scale={[4.4, 3.4, 4.4]}
-        position={[0, 1.25, 0]}
-        size={isUltra ? 3.2 : 2.4}
-        speed={0.45}
-        color={isRainbow ? '#67e8f9' : el.emissive}
-      />
-      {isUltra && (
-        <Sparkles
-          count={22}
-          scale={[3.6, 2.8, 3.6]}
-          position={[0, 1.15, 0]}
-          size={2.6}
-          speed={0.35}
-          color={rar.primary}
-        />
+          <AbilityVfx3D profile={profile} abilityTimeRef={abilityTimeRef} />
+          <HologramFrame3D unit={unit} isRainbow={isRainbow} />
+          <SummoningPedestal3D unit={unit} isRainbow={isRainbow} isUltra={isUltra} />
+
+          {/* Atmospheric Orbital Particles */}
+          <Sparkles
+            count={isUltra ? (isRainbow ? 64 : 42) : 16}
+            scale={[4.4, 3.4, 4.4]}
+            position={[0, 1.25, 0]}
+            size={isUltra ? 3.2 : 2.4}
+            speed={0.45}
+            color={isRainbow ? '#67e8f9' : el.emissive}
+          />
+          {isUltra && (
+            <Sparkles
+              count={22}
+              scale={[3.6, 2.8, 3.6]}
+              position={[0, 1.15, 0]}
+              size={2.6}
+              speed={0.35}
+              color={rar.primary}
+            />
+          )}
+        </>
       )}
 
       <CameraRig
@@ -1428,18 +1486,19 @@ function StageSceneContent({
         userInteractedRef={userInteractedRef}
         summonBurstKey={summonBurstKey}
         controlsRef={controlsRef}
+        isBerserker={isBerserker}
       />
 
       <OrbitControls
         ref={controlsRef}
         makeDefault
-        target={[0, 1.0, 0]}
+        target={isBerserker ? [-0.22, 1.12, 0] : [0, 1.0, 0]}
         enablePan={false}
         enableDamping
         dampingFactor={0.08}
         minDistance={2.8}
-        maxDistance={8.0}
-        minPolarAngle={0.32}
+        maxDistance={8.5}
+        minPolarAngle={0.3}
         maxPolarAngle={Math.PI / 2 - 0.04}
         onStart={() => {
           userInteractedRef.current = true;
@@ -1469,15 +1528,36 @@ export function CharacterStage3D({
   const [resetCounter, setResetCounter] = useState(0);
   const [abilityFlash, setAbilityFlash] = useState(false);
   const [holoImgFailed, setHoloImgFailed] = useState(false);
+  const [customGlbBuffer, setCustomGlbBuffer] = useState<ArrayBuffer | null>(null);
+  const [customGlbName, setCustomGlbName] = useState<string | null>(null);
+  const [glbNotice, setGlbNotice] = useState<string | null>(null);
+  const [showBerserkerAura, setShowBerserkerAura] = useState(false);
+  const glbInputRef = useRef<HTMLInputElement>(null);
   const abilityTimeRef = useRef(-1);
   const abilityTimerRef = useRef<number | null>(null);
 
   const profile = useMemo(() => resolveCharacterStyle3D(unit), [unit]);
   const isRainbow = starLevel >= 6;
+  const isBerserker = profile.customModel === 'berserker' && !customGlbBuffer;
   const rar = RARITY_PALETTE_3D[unit.rarity] || RARITY_PALETTE_3D.Cosmic;
 
+  // Load any previously saved custom offline .glb model for this character
   useEffect(() => {
+    let active = true;
     setHoloImgFailed(false);
+    setCustomGlbBuffer(null);
+    setCustomGlbName(null);
+    setGlbNotice(null);
+
+    void loadCustomGlbModel(unit.id).then((stored) => {
+      if (active && stored && stored.buffer) {
+        setCustomGlbBuffer(stored.buffer);
+        setCustomGlbName(stored.fileName);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, [unit.id]);
 
   useEffect(() => {
@@ -1488,9 +1568,41 @@ export function CharacterStage3D({
     };
   }, []);
 
+  const handleGlbFileSelect = async (file: File | undefined) => {
+    if (!file) return;
+    if (!/\.(glb|gltf)$/i.test(file.name)) {
+      soundEngine.playWarning();
+      setGlbNotice(t('Solo se admiten archivos .glb / .gltf', 'Only .glb / .gltf files are supported'));
+      return;
+    }
+    try {
+      const buf = await file.arrayBuffer();
+      setCustomGlbBuffer(buf);
+      setCustomGlbName(file.name);
+      setGlbNotice(null);
+      soundEngine.playChime();
+      await saveCustomGlbModel(unit.id, file.name, buf);
+    } catch {
+      soundEngine.playWarning();
+      setGlbNotice(t('No se pudo leer el archivo .glb', 'Could not read .glb file'));
+    }
+  };
+
+  const handleClearCustomGlb = async () => {
+    soundEngine.playClick();
+    setCustomGlbBuffer(null);
+    setCustomGlbName(null);
+    setGlbNotice(null);
+    await deleteCustomGlbModel(unit.id);
+  };
+
   const triggerAbilityPreview = () => {
     abilityTimeRef.current = 0;
-    soundEngine.playAbilityImpact(profile.abilityStyle);
+    if (isBerserker) {
+      soundEngine.playBerserkerCleave();
+    } else {
+      soundEngine.playAbilityImpact(profile.abilityStyle);
+    }
     setAbilityFlash(true);
     if (abilityTimerRef.current !== null) {
       window.clearTimeout(abilityTimerRef.current);
@@ -1511,11 +1623,11 @@ export function CharacterStage3D({
     }
   }, [summonBurstKey]);
 
-  const showHoloImg = showRemoteImages && Boolean(unit.imageUrl) && !holoImgFailed;
+  const showHoloImg = !isBerserker && !customGlbBuffer && showRemoteImages && Boolean(unit.imageUrl) && !holoImgFailed;
 
   const fallbackView = (
     <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-5 text-center bg-gradient-to-b from-[#151232] to-[#080814]">
-      {showHoloImg ? (
+      {showRemoteImages && unit.imageUrl ? (
         <img
           src={unit.imageUrl}
           alt={unit.displayName}
@@ -1534,21 +1646,43 @@ export function CharacterStage3D({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-3xl border bg-gradient-to-b from-[#13102d] via-[#0b0a1c] to-[#070712] animate-stage-cinema ${
-        isRainbow ? 'rarity-card-rainbow' : ''
-      } ${compact ? 'h-[320px] sm:h-[360px]' : 'h-[380px] sm:h-[440px]'} ${className}`}
+      className={`relative w-full overflow-hidden rounded-3xl border animate-stage-cinema ${
+        isBerserker
+          ? 'bg-gradient-to-b from-[#160307] via-[#090205] to-[#040103]'
+          : 'bg-gradient-to-b from-[#13102d] via-[#0b0a1c] to-[#070712]'
+      } ${isRainbow ? 'rarity-card-rainbow' : ''} ${
+        compact ? 'h-[320px] sm:h-[360px]' : 'h-[380px] sm:h-[440px]'
+      } ${className}`}
       style={{
-        borderColor: isRainbow ? undefined : `${rar.primary}66`,
-        boxShadow: `0 18px 46px -16px ${rar.primary}55, inset 0 1px 0 rgba(255,255,255,0.08)`,
+        borderColor: isRainbow ? undefined : isBerserker ? 'rgba(239, 68, 68, 0.58)' : `${rar.primary}66`,
+        boxShadow: isBerserker
+          ? '0 20px 50px -16px rgba(220, 38, 38, 0.55), inset 0 1px 0 rgba(255, 80, 80, 0.14)'
+          : `0 18px 46px -16px ${rar.primary}55, inset 0 1px 0 rgba(255,255,255,0.08)`,
       }}
     >
-      {/* Dynamic radial cosmic glow backdrop */}
+      {/* Hidden local .glb file picker (100% offline) */}
+      <input
+        ref={glbInputRef}
+        type="file"
+        accept=".glb,.gltf"
+        className="hidden"
+        onChange={(e) => {
+          void handleGlbFileSelect(e.target.files?.[0]);
+          e.target.value = '';
+        }}
+      />
+
+      {/* Dynamic radial cosmic / crimson atmospheric backdrop */}
       <div
         className="absolute inset-0 z-0 pointer-events-none transition-opacity duration-300"
         style={{
-          background: abilityFlash
-            ? `radial-gradient(circle at 50% 45%, ${profile.auraPrimary}55, transparent 68%)`
-            : `radial-gradient(circle at 50% 42%, ${rar.primary}28, transparent 68%)`,
+          background: isBerserker
+            ? abilityFlash
+              ? 'radial-gradient(ellipse 80% 70% at 42% 52%, rgba(255, 26, 26, 0.55), rgba(153, 27, 27, 0.28) 45%, rgba(6, 2, 4, 0.96) 80%)'
+              : 'radial-gradient(ellipse 80% 68% at 38% 54%, rgba(210, 20, 32, 0.44), rgba(115, 10, 20, 0.22) 48%, rgba(4, 1, 3, 0.96) 82%)'
+            : abilityFlash
+              ? `radial-gradient(circle at 50% 45%, ${profile.auraPrimary}55, transparent 68%)`
+              : `radial-gradient(circle at 50% 42%, ${rar.primary}28, transparent 68%)`,
         }}
       />
 
@@ -1585,8 +1719,8 @@ export function CharacterStage3D({
         </div>
       )}
 
-      {/* Top Left Status Badges (Stars + Mutation + Archetype) */}
-      <div className="absolute top-3 left-3 right-14 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
+      {/* Top Left Status Badges (Stars + Mutation + Archetype / Custom GLB) */}
+      <div className="absolute top-3 left-3 right-44 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
         <span
           className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border backdrop-blur-md ${
             isRainbow
@@ -1603,8 +1737,14 @@ export function CharacterStage3D({
           </span>
         )}
 
-        <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-950/75 text-cyan-200 border border-cyan-400/35 backdrop-blur-md">
-          {profile.archetypeTag}
+        <span
+          className={`hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold border backdrop-blur-md ${
+            isBerserker
+              ? 'bg-red-950/80 text-red-200 border-red-500/45'
+              : 'bg-slate-950/75 text-cyan-200 border-cyan-400/35'
+          }`}
+        >
+          {customGlbName ? `📦 ${customGlbName}` : profile.archetypeTag}
         </span>
 
         {isTransformed && (
@@ -1614,19 +1754,65 @@ export function CharacterStage3D({
         )}
       </div>
 
-      {/* Top Right Camera Reset Button */}
-      <button
-        type="button"
-        onClick={() => {
-          soundEngine.playClick();
-          setResetCounter((c) => c + 1);
-        }}
-        className="btn-spatial-3d absolute top-3 right-3 z-20 p-2 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-white/15 text-slate-200 hover:text-white backdrop-blur-md cursor-pointer"
-        title={t('Centrar cámara 3D', 'Reset 3D camera')}
-        aria-label={t('Centrar cámara 3D', 'Reset 3D camera')}
-      >
-        <RotateCcw className="w-3.5 h-3.5" />
-      </button>
+      {/* Top Right Action Cluster: Berserker Aura Toggle + Custom .glb Loader + Camera Reset */}
+      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+        {isBerserker && (
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playToggle(!showBerserkerAura);
+              setShowBerserkerAura((v) => !v);
+            }}
+            className={`btn-spatial-3d inline-flex items-center gap-1 px-2 py-1.5 rounded-xl border text-[10px] font-bold backdrop-blur-md cursor-pointer ${
+              showBerserkerAura
+                ? 'bg-fuchsia-600/35 border-fuchsia-400/60 text-fuchsia-100'
+                : 'bg-slate-950/80 border-white/15 text-slate-300 hover:text-white'
+            }`}
+            title={t('Mostrar u ocultar aura de Mutación/Rainbow sobre la Armadura Berserker', 'Toggle Mutation/Rainbow aura over Berserker Armor')}
+          >
+            <SparklesIcon className="w-3 h-3 text-amber-300" />
+            <span className="hidden md:inline">{t('Aura', 'Aura')}</span>
+          </button>
+        )}
+        {customGlbBuffer ? (
+          <button
+            type="button"
+            onClick={() => void handleClearCustomGlb()}
+            className="btn-spatial-3d inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-100 text-[10px] font-bold backdrop-blur-md cursor-pointer"
+            title={t('Volver al modelo 3D integrado', 'Restore built-in 3D model')}
+          >
+            <Undo2 className="w-3 h-3" />
+            <span className="hidden sm:inline">{t('Integrado', 'Built-in')}</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playClick();
+              glbInputRef.current?.click();
+            }}
+            className="btn-spatial-3d inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-white/15 text-slate-300 hover:text-white text-[10px] font-bold backdrop-blur-md cursor-pointer"
+            title={t('Cargar modelo .glb propio (100% offline)', 'Load custom .glb model (100% offline)')}
+            aria-label={t('Cargar modelo .glb propio', 'Load custom .glb model')}
+          >
+            <Box className="w-3 h-3 text-cyan-300" />
+            <span className="hidden md:inline">.glb</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setResetCounter((c) => c + 1);
+          }}
+          className="btn-spatial-3d p-2 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-white/15 text-slate-200 hover:text-white backdrop-blur-md cursor-pointer"
+          title={t('Centrar cámara 3D', 'Reset 3D camera')}
+          aria-label={t('Centrar cámara 3D', 'Reset 3D camera')}
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+        </button>
+      </div>
 
       {/* Interactive Three.js / React Three Fiber Canvas */}
       <div className="relative z-[2] w-full h-full">
@@ -1635,7 +1821,12 @@ export function CharacterStage3D({
             <Canvas
               dpr={isUltra ? [1, 1.75] : [1, 1.15]}
               shadows={isUltra}
-              camera={{ position: [0.45, 1.48, 5.15], fov: 42, near: 0.1, far: 50 }}
+              camera={{
+                position: isBerserker ? [-0.18, 1.38, 5.55] : [0.45, 1.48, 5.15],
+                fov: 42,
+                near: 0.1,
+                far: 50,
+              }}
               gl={{
                 antialias: isUltra,
                 alpha: true,
@@ -1662,6 +1853,9 @@ export function CharacterStage3D({
                 abilityTimeRef={abilityTimeRef}
                 resetCounter={resetCounter}
                 summonBurstKey={summonBurstKey}
+                customGlbBuffer={customGlbBuffer}
+                onGlbError={(msg) => setGlbNotice(msg)}
+                showBerserkerAura={showBerserkerAura}
               />
             </Canvas>
           ) : (
@@ -1670,16 +1864,39 @@ export function CharacterStage3D({
         </Stage3DErrorBoundary>
       </div>
 
-      {/* Bottom Interactive Overlay: Ability Preview Button + Orbit Hint */}
+      {/* Bottom Interactive Overlay: Ability/Attack Preview + Discreet .glb Loader + Orbit Hint */}
       <div className="absolute bottom-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <button
-          type="button"
-          onClick={triggerAbilityPreview}
-          className="pointer-events-auto btn-anime-primary btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-black cursor-pointer"
-        >
-          <Swords className="w-3.5 h-3.5" />
-          {t('Probar Animación de Habilidad', 'Preview Skill Animation')}
-        </button>
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={triggerAbilityPreview}
+            className={`btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-black cursor-pointer ${
+              isBerserker
+                ? 'bg-gradient-to-r from-red-700 via-rose-600 to-red-800 border border-red-400/60 shadow-lg shadow-red-950/80'
+                : 'btn-anime-primary'
+            }`}
+          >
+            <Swords className="w-3.5 h-3.5" />
+            {isBerserker
+              ? t('Probar Ataque', 'Preview Attack')
+              : t('Probar Animación de Habilidad', 'Preview Skill Animation')}
+          </button>
+
+          {!customGlbBuffer && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                glbInputRef.current?.click();
+              }}
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-white/15 text-slate-300 hover:text-white text-[11px] font-bold backdrop-blur-md cursor-pointer"
+              title={t('Importa tu propio archivo .glb para este personaje', 'Import your own .glb model for this character')}
+            >
+              <Box className="w-3.5 h-3.5 text-cyan-300" />
+              {t('Cargar modelo .glb propio', 'Load custom .glb')}
+            </button>
+          )}
+        </div>
 
         <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/80 border border-white/10 text-[10px] font-semibold text-slate-300 backdrop-blur-md">
           {isUltra ? (
@@ -1687,14 +1904,29 @@ export function CharacterStage3D({
           ) : (
             <Zap className="w-3 h-3 text-emerald-300" />
           )}
-          {t('Arrastra para rotar 360° · Scroll/Pellizca zoom', 'Drag to rotate 360° · Scroll/Pinch zoom')}
+          {t('360° Arrastra · Zoom', '360° Drag · Zoom')}
         </div>
       </div>
 
-      {/* Transient Skill Name Banner when previewing ability */}
+      {/* GLB Error / Info Notice */}
+      {glbNotice && (
+        <div className="absolute top-12 inset-x-3 z-20 flex justify-center pointer-events-none">
+          <span className="px-3 py-1 rounded-full bg-rose-950/90 border border-rose-400/60 text-rose-200 text-[11px] font-bold shadow-lg">
+            {glbNotice}
+          </span>
+        </div>
+      )}
+
+      {/* Transient Skill Name Banner when previewing ability / Berserker attack */}
       {abilityFlash && (
         <div className="absolute top-12 inset-x-0 z-20 flex justify-center pointer-events-none">
-          <span className="px-3.5 py-1 rounded-full bg-slate-950/92 border border-amber-400/60 text-amber-200 text-xs font-black tracking-wide shadow-xl animate-unit-enter">
+          <span
+            className={`px-3.5 py-1 rounded-full text-xs font-black tracking-wide shadow-xl animate-unit-enter border ${
+              isBerserker
+                ? 'bg-red-950/95 border-red-400/70 text-red-100'
+                : 'bg-slate-950/92 border-amber-400/60 text-amber-200'
+            }`}
+          >
             ⚡ {lang === 'es' ? profile.abilityTitleEs : profile.abilityTitleEn}
           </span>
         </div>

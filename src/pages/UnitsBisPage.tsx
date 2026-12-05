@@ -191,7 +191,7 @@ export function UnitsBisPage({
   }, [db.units]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim().toLowerCase().replace(/berserker/g, 'berserk');
     return db.units
       .filter((u) => {
         if (!includeArchived && u.archived) return false;

@@ -638,6 +638,78 @@ class AnimeSoundEngine {
       osc.stop(start + 0.42);
     });
   }
+
+  /** Heavy metallic Dragonslayer downward cleave & seismic slam (100% Web Audio offline) */
+  playBerserkerCleave(): void {
+    const ctx = this.ensureSfxContext();
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+
+    // 1. Heavy air whoosh on swing wind-up (filtered white noise)
+    const bufferSize = Math.floor(ctx.sampleRate * 0.55);
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.65));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.setValueAtTime(620, t);
+    noiseFilter.frequency.exponentialRampToValueAtTime(190, t + 0.34);
+    noiseFilter.Q.setValueAtTime(1.8, t);
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.001, t);
+    noiseGain.gain.linearRampToValueAtTime(0.18, t + 0.14);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+    noise.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noise.start(t);
+
+    // 2. Massive iron slab CLANG impact at t + 0.28s (inharmonic metallic partials)
+    const impactAt = t + 0.26;
+    const metalFreqs = [138, 287, 463, 742, 1185, 1890];
+    metalFreqs.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
+      osc.frequency.setValueAtTime(freq, impactAt);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.86, impactAt + 0.52);
+
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(freq * 1.15, impactAt);
+      bp.Q.setValueAtTime(3.2, impactAt);
+
+      const peak = 0.068 / (1 + i * 0.35);
+      g.gain.setValueAtTime(0.0001, impactAt);
+      g.gain.linearRampToValueAtTime(peak, impactAt + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, impactAt + 0.56);
+
+      osc.connect(bp);
+      bp.connect(g);
+      g.connect(ctx.destination);
+      osc.start(impactAt);
+      osc.stop(impactAt + 0.6);
+    });
+
+    // 3. Seismic ground slam sub-bass drop
+    const slam = ctx.createOscillator();
+    const slamGain = ctx.createGain();
+    slam.type = 'sine';
+    slam.frequency.setValueAtTime(145, impactAt);
+    slam.frequency.exponentialRampToValueAtTime(28, impactAt + 0.55);
+    slamGain.gain.setValueAtTime(0.0001, impactAt);
+    slamGain.gain.linearRampToValueAtTime(0.28, impactAt + 0.015);
+    slamGain.gain.exponentialRampToValueAtTime(0.0001, impactAt + 0.62);
+    slam.connect(slamGain);
+    slamGain.connect(ctx.destination);
+    slam.start(impactAt);
+    slam.stop(impactAt + 0.65);
+  }
 }
 
 export const soundEngine = new AnimeSoundEngine();

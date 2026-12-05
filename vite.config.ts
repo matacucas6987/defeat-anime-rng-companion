@@ -7,22 +7,22 @@ import tailwindcss from '@tailwindcss/vite';
 
 const builtAt = new Date().toISOString();
 const stamp = builtAt.replace(/[-:TZ.]/g, '').slice(0, 12);
-const appVersion = `2.4.0-${stamp}`;
+const appVersion = `2.4.1-${stamp}`;
 
 const VERSION_PAYLOAD = {
   version: appVersion,
   builtAt,
   highlightsEs: [
-    'Escenario 3D interactivo (Three.js / R3F) con avatar estilizado, rotación 360°, auras y animación de habilidad',
-    'Carrusel 3D espacial de módulos y botones táctiles con física 3D',
-    'Pedestal 3D integrado en Personajes, Mi Inventario e invocaciones épicas del Simulador Gacha',
-    'Selector de calidad gráfica (✨ Ultra 3D / ⚡ Rendimiento Fluido) 100% offline',
+    'Modelo 3D PBR exclusivo de Guts (Armadura Berserker): Yelmo de la Bestia, placas escamadas, Dragonslayer biselada, capa desgarrada con viento y niebla carmesí',
+    'Animación de tajo pesado Dragonslayer con estela rojo/negro, vibración de cámara e impacto metálico',
+    'Soporte offline para importar modelos .glb propios en cualquier personaje',
+    'Selector de calidad gráfica Ultra 3D / Fluido y Carrusel 3D espacial',
   ],
   highlightsEn: [
-    'Interactive 3D Stage (Three.js / R3F) with stylized hero avatar, 360° OrbitControls, auras & skill VFX',
-    'Spatial 3D orbiting module carousel & tactile 3D physics buttons',
-    '3D Pedestal integrated in Character Menu, My Inventory & epic Gacha 3D pulls',
-    'Graphics Quality toggle (✨ Ultra 3D / ⚡ Smooth Performance) 100% offline',
+    'Exclusive PBR 3D Guts (Berserker Armor) model: Beast Helmet, layered scale plates, beveled Dragonslayer, wind-blown tattered cape & crimson mist',
+    'Heavy Dragonslayer cleave animation with red/black slash trail, camera shake & metallic impact SFX',
+    'Offline custom .glb model loader supported on any character stage',
+    'Ultra 3D / Smooth Performance toggle & Spatial 3D module carousel',
   ],
 };
 

@@ -10,8 +10,9 @@ import type {
 import { DEFAULT_CALIBRATION } from '../data/traitsAndMutations';
 
 const IDB_NAME = 'dar_companion_offline_db';
-const IDB_VERSION = 1;
+const IDB_VERSION = 2;
 const STORE_NAME = 'datasets';
+const GLB_STORE_NAME = 'custom_glb_models';
 const ACTIVE_DB_KEY = 'active_trello_db_v4';
 
 const LS_KEYS = {
@@ -40,6 +41,9 @@ function openIdb(): Promise<IDBDatabase> {
       const db = req.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
+      }
+      if (!db.objectStoreNames.contains(GLB_STORE_NAME)) {
+        db.createObjectStore(GLB_STORE_NAME);
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -226,4 +230,55 @@ export function loadGraphicsQuality(): GraphicsQuality {
 
 export function saveGraphicsQuality(q: GraphicsQuality): void {
   writeJson(LS_KEYS.graphicsQuality, q);
+}
+
+export interface StoredCustomGlbModel {
+  fileName: string;
+  buffer: ArrayBuffer;
+  savedAt: string;
+}
+
+export async function saveCustomGlbModel(unitId: string, fileName: string, buffer: ArrayBuffer): Promise<void> {
+  try {
+    const db = await openIdb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(GLB_STORE_NAME, 'readwrite');
+      tx.objectStore(GLB_STORE_NAME).put(
+        { fileName, buffer, savedAt: new Date().toISOString() } as StoredCustomGlbModel,
+        unitId,
+      );
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    // ignore storage quota errors; runtime session still renders the loaded GLB
+  }
+}
+
+export async function loadCustomGlbModel(unitId: string): Promise<StoredCustomGlbModel | null> {
+  try {
+    const db = await openIdb();
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(GLB_STORE_NAME, 'readonly');
+      const req = tx.objectStore(GLB_STORE_NAME).get(unitId);
+      req.onsuccess = () => resolve((req.result as StoredCustomGlbModel) || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteCustomGlbModel(unitId: string): Promise<void> {
+  try {
+    const db = await openIdb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(GLB_STORE_NAME, 'readwrite');
+      tx.objectStore(GLB_STORE_NAME).delete(unitId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    // ignore
+  }
 }

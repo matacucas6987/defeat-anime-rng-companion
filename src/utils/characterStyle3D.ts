@@ -49,6 +49,7 @@ export interface CharacterVisualProfile3D {
   abilityTitleEs: string;
   abilityTitleEn: string;
   archetypeTag: string;
+  customModel?: 'berserker';
 }
 
 export const ELEMENT_PALETTE_3D: Record<
@@ -378,29 +379,30 @@ export function resolveCharacterStyle3D(unit: UnitRecord): CharacterVisualProfil
     };
   }
 
-  if (n.includes('guts') || n.includes('berserk')) {
+  if (n.includes('guts') || n.includes('berserk') || unit.alias.toLowerCase() === 'slayer' || unit.alias.toLowerCase().includes('slayer (berserk)')) {
     return {
-      skinColor: '#e9c4a6',
-      hairColor: '#111827',
+      skinColor: '#0b0b0f',
+      hairColor: '#09090d',
       headgear: 'knight_plume',
-      plumeColor: '#ef4444',
-      eyeColor: '#ef4444',
-      outfitPrimary: '#111827',
-      outfitSecondary: '#374151',
-      accentColor: '#dc2626',
-      gloveColor: '#1f2937',
-      bootColor: '#09090b',
+      plumeColor: '#ff1a1a',
+      eyeColor: '#ff1a1a',
+      outfitPrimary: '#0b0b0f',
+      outfitSecondary: '#18181f',
+      accentColor: '#ff1a1a',
+      gloveColor: '#0e0e14',
+      bootColor: '#09090d',
       hasCape: true,
-      capeColor: '#18181b',
+      capeColor: '#09070b',
       weapon: 'greatsword',
-      weaponPrimary: '#475569',
-      weaponGlow: '#ef4444',
-      auraPrimary: '#dc2626',
-      auraSecondary: '#475569',
+      weaponPrimary: '#18181f',
+      weaponGlow: '#ff1a1a',
+      auraPrimary: '#ff1a1a',
+      auraSecondary: '#991b1b',
       abilityStyle: 'slash',
-      abilityTitleEs: 'Furia Berserker · Dragonslayer',
-      abilityTitleEn: 'Berserker Armor Cleave',
-      archetypeTag: 'Black Swordsman',
+      abilityTitleEs: 'Tajo Colosal · Dragonslayer',
+      abilityTitleEn: 'Berserker Dragonslayer Cleave',
+      archetypeTag: 'Berserker Armor',
+      customModel: 'berserker',
     };
   }
 

@@ -218,7 +218,7 @@ export function Layout({
   }, []);
 
   const searchHits = useMemo<GlobalSearchHit[]>(() => {
-    const q = globalQuery.trim().toLowerCase();
+    const q = globalQuery.trim().toLowerCase().replace(/berserker/g, 'berserk');
     if (q.length < 2) return [];
     const results: GlobalSearchHit[] = [];
 
