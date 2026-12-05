@@ -23,6 +23,7 @@ import {
   ChevronRight,
   X,
   Sparkles,
+  Zap,
   Package,
   Shield,
   Ticket,
@@ -30,6 +31,7 @@ import {
 import type { NormalizedDatabase } from '../types/database';
 import type { UpdateStatus } from '../hooks/useAppUpdater';
 import { useI18n } from '../i18n/I18nContext';
+import { useGraphics } from '../context/GraphicsContext';
 import { soundEngine } from '../audio/soundEngine';
 import { CosmicParticlesBg } from './CosmicParticlesBg';
 
@@ -69,6 +71,7 @@ interface LayoutProps {
   offlineZipAvailable: boolean;
   offlineZipUrl: string;
   offlineZipFilename: string;
+  onNotify?: (msg: string) => void;
   children: ReactNode;
 }
 
@@ -99,9 +102,11 @@ export function Layout({
   offlineZipAvailable,
   offlineZipUrl,
   offlineZipFilename,
+  onNotify,
   children,
 }: LayoutProps) {
   const { lang, setLang, t } = useI18n();
+  const { isUltra, toggleQuality } = useGraphics();
   const [globalQuery, setGlobalQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
@@ -333,7 +338,7 @@ export function Layout({
                 key={item.id}
                 onClick={() => handleSelectNav(item.id)}
                 onMouseEnter={() => soundEngine.playHover()}
-                className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left cursor-pointer group ${
+                className={`nav-spatial-3d w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-left cursor-pointer group ${
                   active
                     ? 'bg-gradient-to-r from-fuchsia-600/30 via-indigo-600/20 to-cyan-500/10 text-white border border-fuchsia-400/50 shadow-lg shadow-fuchsia-950/50'
                     : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10'
@@ -585,7 +590,7 @@ export function Layout({
             {/* Row 2 on Mobile / Right Toolbar on Desktop: Search + ES/EN (desktop) + Music + SFX + Update (desktop) */}
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 lg:shrink-0">
               {/* Global Search */}
-              <div ref={searchBoxRef} className="relative flex-1 min-w-0 lg:flex-initial lg:w-52 xl:w-64">
+              <div ref={searchBoxRef} className="relative flex-1 min-w-0 lg:flex-initial lg:w-44 xl:w-52">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   ref={searchInputRef}
@@ -688,6 +693,39 @@ export function Layout({
                 </button>
               </div>
 
+              {/* 3D Graphics Quality Toggle (Ultra 3D vs Performance/Smooth) */}
+              <button
+                onClick={() => {
+                  const next = toggleQuality();
+                  soundEngine.playToggle(next === 'ultra');
+                  onNotify?.(
+                    next === 'ultra'
+                      ? t('✨ Modo Ultra 3D activado (partículas máximas, brillos y sombras).', '✨ Ultra 3D mode enabled (max particles, glow & shadows).')
+                      : t('⚡ Modo Rendimiento / Fluido activado (ahorro de batería y 60 FPS en celular).', '⚡ Smooth Performance mode enabled (battery-friendly 60 FPS).'),
+                  );
+                }}
+                className={`btn-spatial-3d inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl border text-xs font-black cursor-pointer shrink-0 ${
+                  isUltra
+                    ? 'bg-gradient-to-r from-fuchsia-600/25 to-cyan-500/20 border-fuchsia-400/55 text-fuchsia-100'
+                    : 'bg-emerald-500/15 border-emerald-400/45 text-emerald-200'
+                }`}
+                title={
+                  isUltra
+                    ? t('Calidad Gráfica: Ultra 3D (clic para modo Rendimiento/Fluido)', 'Graphics Quality: Ultra 3D (click for Smooth Performance)')
+                    : t('Calidad Gráfica: Rendimiento Fluido (clic para activar Ultra 3D)', 'Graphics Quality: Smooth Performance (click for Ultra 3D)')
+                }
+                aria-label={isUltra ? t('Cambiar a modo Rendimiento', 'Switch to Performance mode') : t('Cambiar a modo Ultra 3D', 'Switch to Ultra 3D mode')}
+              >
+                {isUltra ? (
+                  <Sparkles className="w-3.5 h-3.5 text-fuchsia-300" />
+                ) : (
+                  <Zap className="w-3.5 h-3.5 text-emerald-300" />
+                )}
+                <span className="hidden xl:inline text-[11px]">
+                  {isUltra ? t('Ultra 3D', 'Ultra 3D') : t('Fluido', 'Smooth')}
+                </span>
+              </button>
+
               {/* Independent Offline Background Music Control + Volume Slider */}
               <div
                 className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-xl border shrink-0 ${
@@ -740,7 +778,7 @@ export function Layout({
                   onChange={(e) => onChangeBgmVolume(parseInt(e.target.value, 10) / 100)}
                   aria-label={t('Volumen de música de fondo', 'Background music volume')}
                   title={`${t('Volumen música', 'Music volume')}: ${Math.round(bgmVolume * 100)}%`}
-                  className="w-11 sm:w-14 h-1.5 accent-fuchsia-400 cursor-pointer bg-slate-800 rounded-lg"
+                  className="w-9 sm:w-12 h-1.5 accent-fuchsia-400 cursor-pointer bg-slate-800 rounded-lg"
                 />
               </div>
 

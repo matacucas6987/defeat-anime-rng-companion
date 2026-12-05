@@ -21,6 +21,7 @@ import { ElementBadge, RarityBadge } from '../components/Badges';
 import { UnitAvatar } from '../components/UnitAvatar';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { RngCrystal3D } from '../components/RngCrystal3D';
+import { SpatialCarousel3D } from '../components/SpatialCarousel3D';
 import { formatCompact, getNextSpawnCountdown } from '../utils/format';
 import { getDayLabel, useI18n } from '../i18n/I18nContext';
 import { soundEngine } from '../audio/soundEngine';
@@ -149,7 +150,7 @@ export function DashboardPage({
                   soundEngine.playClick();
                   onNavigate('units');
                 }}
-                className="btn-anime-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-primary btn-spatial-3d inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 <Swords className="w-4 h-4" />
                 {t('Ver Unidades & Mejor Build', 'Browse Units & BiS')}
@@ -159,7 +160,7 @@ export function DashboardPage({
                   soundEngine.playClick();
                   onNavigate('calculator');
                 }}
-                className="btn-anime-cyan inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-cyan btn-spatial-3d inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 <Calculator className="w-4 h-4" />
                 {t('Abrir Calculadora DPS', 'Open DPS Calculator')}
@@ -169,7 +170,7 @@ export function DashboardPage({
                   soundEngine.playClick();
                   onNavigate('inventory', 'units');
                 }}
-                className="btn-anime-amber inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+                className="btn-anime-amber btn-spatial-3d inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 <Backpack className="w-4 h-4" />
                 {t('Mi Inventario & Auto-Equipo', 'My Inventory & Auto-Team')}
@@ -179,7 +180,7 @@ export function DashboardPage({
                   soundEngine.playClick();
                   onNavigate('farming', 'sim3d');
                 }}
-                className="btn-anime-emerald inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+                className="btn-anime-emerald btn-spatial-3d inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 {t('Simulador Gacha 3D', '3D Gacha Simulator')}
@@ -213,6 +214,13 @@ export function DashboardPage({
           </div>
         </div>
       </section>
+
+      {/* Spatial 3D Orbiting Module Carousel */}
+      <SpatialCarousel3D
+        onNavigate={onNavigate}
+        unitCount={activeUnits.length}
+        zoneCount={db.zones.length}
+      />
 
       {/* Live Timers + Active Codes + Quick Visual Navigation */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">

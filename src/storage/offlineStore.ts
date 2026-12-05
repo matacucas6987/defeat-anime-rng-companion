@@ -26,6 +26,7 @@ const LS_KEYS = {
   bgmEnabled: 'dar_bgm_enabled_v1',
   bgmVolume: 'dar_bgm_volume_v1',
   inventory: 'dar_my_inventory_v1',
+  graphicsQuality: 'dar_graphics_quality_v1',
 };
 
 function openIdb(): Promise<IDBDatabase> {
@@ -200,4 +201,29 @@ export function loadInventory(): InventoryUnitEntry[] {
 
 export function saveInventory(items: InventoryUnitEntry[]): void {
   writeJson(LS_KEYS.inventory, items);
+}
+
+export type GraphicsQuality = 'ultra' | 'performance';
+
+export function loadGraphicsQuality(): GraphicsQuality {
+  try {
+    const raw = localStorage.getItem(LS_KEYS.graphicsQuality);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed === 'ultra' || parsed === 'performance') return parsed;
+    }
+  } catch {
+    // ignore storage read issues
+  }
+  // Auto-select smooth mode only on very constrained devices; default Ultra 3D on modern PC/mobile
+  if (typeof window !== 'undefined') {
+    const lowCores = typeof navigator !== 'undefined' && (navigator.hardwareConcurrency || 8) <= 2;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (lowCores || reducedMotion) return 'performance';
+  }
+  return 'ultra';
+}
+
+export function saveGraphicsQuality(q: GraphicsQuality): void {
+  writeJson(LS_KEYS.graphicsQuality, q);
 }

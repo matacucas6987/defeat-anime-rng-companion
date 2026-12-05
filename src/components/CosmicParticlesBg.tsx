@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { useGraphics } from '../context/GraphicsContext';
 
 export function CosmicParticlesBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { isUltra } = useGraphics();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -17,7 +19,7 @@ export function CosmicParticlesBg() {
       'rgba(129, 140, 248, 0.3)', // indigo
     ];
 
-    const count = 34;
+    const count = isUltra ? 36 : 12;
     const dots = Array.from({ length: count }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -68,7 +70,7 @@ export function CosmicParticlesBg() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [isUltra]);
 
   return (
     <canvas

@@ -152,8 +152,68 @@
 .btn-anime-cyan:active,
 .btn-anime-emerald:active,
 .btn-anime-amber:active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(2px) scale(0.965);
   filter: brightness(1.22);
+  box-shadow: 0 2px 10px -4px rgba(192, 38, 211, 0.7), inset 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Tactile 3D Physics Buttons with Bevel Depth & Energy Ripple */
+.btn-spatial-3d {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 4px 0 rgba(2, 6, 23, 0.72),
+    0 10px 22px -10px rgba(192, 38, 211, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, filter 140ms ease;
+}
+
+.btn-spatial-3d:hover {
+  transform: translateY(-2px) translateZ(6px);
+  box-shadow:
+    0 6px 0 rgba(2, 6, 23, 0.78),
+    0 16px 28px -10px rgba(34, 211, 238, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-spatial-3d:active {
+  transform: translateY(2px) scale(0.975);
+  box-shadow:
+    0 1px 0 rgba(2, 6, 23, 0.85),
+    0 4px 12px -6px rgba(217, 70, 239, 0.65),
+    inset 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Spatial 3D Sidebar / Menu Items */
+.nav-spatial-3d {
+  transform-style: preserve-3d;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.nav-spatial-3d:hover {
+  transform: perspective(700px) translateZ(8px) rotateY(-3deg);
+  box-shadow: 0 12px 26px -12px rgba(217, 70, 239, 0.45);
+}
+
+/* Cinematic 3D Stage Entrance */
+@keyframes stageCinemaEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateY(18px) translateZ(-60px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateY(0) translateZ(0) scale(1);
+  }
+}
+
+.animate-stage-cinema {
+  animation: stageCinemaEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Spatial 3D Carousel Stage */
+.spatial-carousel-perspective {
+  perspective: 1200px;
+  transform-style: preserve-3d;
 }
 
 /* Rainbow Holographic Shimmer for Rainbow Stars */

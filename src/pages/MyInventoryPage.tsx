@@ -15,6 +15,7 @@ import {
   X,
   Users,
   Swords,
+  Eye,
 } from 'lucide-react';
 import type {
   AccessoryMainStat,
@@ -35,6 +36,7 @@ import { computeBisForUnit } from '../utils/bisEngine';
 import { formatCompact } from '../utils/format';
 import { TiltCard3D } from '../components/TiltCard3D';
 import { UnitAvatar } from '../components/UnitAvatar';
+import { CharacterStage3D } from '../components/CharacterStage3D';
 import { DamageTypeBadge, ElementBadge, RarityBadge } from '../components/Badges';
 import { StarPlannerPanel } from '../components/StarPlannerPanel';
 import {
@@ -93,6 +95,7 @@ export function MyInventoryPage({
   const [search, setSearch] = useState('');
   const [quickAddUnitId, setQuickAddUnitId] = useState('');
   const [editingEntry, setEditingEntry] = useState<InventoryUnitEntry | null>(null);
+  const [inspectedEntryId, setInspectedEntryId] = useState<string | null>(null);
   const [plannerUnitId, setPlannerUnitId] = useState<string | null>(plannerInitialUnitId || null);
 
   // Auto-Team Builder Controls
@@ -355,7 +358,7 @@ export function MyInventoryPage({
 
               <button
                 onClick={runAutoBuilder}
-                className="btn-anime-primary inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-white text-xs font-black cursor-pointer shrink-0"
+                className="btn-anime-primary btn-spatial-3d inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-white text-xs font-black cursor-pointer shrink-0"
               >
                 <Sparkles className="w-4 h-4" />
                 {t('⚡ Armar Mejor Equipo Automático', '⚡ Build Optimal Auto-Team')}
@@ -591,6 +594,143 @@ export function MyInventoryPage({
               </div>
             </div>
 
+            {/* Interactive 3D Character Inspector Stage for Saved Inventory Unit */}
+            {(() => {
+              const inspected =
+                (inspectedEntryId ? inventory.find((x) => x.id === inspectedEntryId) : null) || null;
+              const inspectedUnit = inspected ? unitById.get(inspected.unitId) : null;
+              if (!inspected || !inspectedUnit) return null;
+              const inspectedRes = calculateSlotDps(inspected, db, calibration);
+              const inspectedMut = calibration.mutations.find((m) => m.id === inspected.mutationId);
+              const inspectedT1 = calibration.traits.find((tr) => tr.id === inspected.trait1Id);
+              const inspectedT2 =
+                inspected.trait2Id && inspected.trait2Id !== 'none'
+                  ? calibration.traits.find((tr) => tr.id === inspected.trait2Id)
+                  : undefined;
+
+              return (
+                <div className="glass-panel rarity-card-cosmic rounded-3xl p-4 sm:p-5 space-y-4 animate-unit-enter">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-fuchsia-300" />
+                      <h3 className="text-sm font-black text-white">
+                        {t('Visor 3D Interactivo de Mi Unidad:', 'Interactive 3D Unit Showcase:')}{' '}
+                        <span className="text-cyan-300">{inspectedUnit.displayName}</span>
+                      </h3>
+                    </div>
+                    <button
+                      onClick={() => {
+                        soundEngine.playClick();
+                        setInspectedEntryId(null);
+                      }}
+                      className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 hover:text-white cursor-pointer"
+                      aria-label={t('Cerrar visor 3D', 'Close 3D showcase')}
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    <div className="lg:col-span-6">
+                      <CharacterStage3D
+                        unit={inspectedUnit}
+                        starLevel={inspected.starLevel}
+                        mutationId={inspected.mutationId}
+                        mutationLabel={inspectedMut ? getMutationName(inspectedMut, lang) : undefined}
+                        showRemoteImages={showRemoteImages}
+                        isTransformed={Boolean(inspected.useTransformation && inspectedUnit.transformation)}
+                        compact
+                      />
+                    </div>
+
+                    <div className="lg:col-span-6 flex flex-col justify-between gap-4 p-4 rounded-2xl bg-slate-950/75 border border-white/10">
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <RarityBadge rarity={inspectedUnit.rarity} />
+                          <ElementBadge element={inspectedUnit.element} />
+                          <DamageTypeBadge type={inspectedUnit.damageType} />
+                          <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-black">
+                            {getStarLabelLocalized(inspected.starLevel, lang)}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                          {inspectedMut && inspectedMut.id !== 'none' && (
+                            <span
+                              className="px-2.5 py-1 rounded-lg border bg-slate-900/90"
+                              style={{ borderColor: inspectedMut.color, color: inspectedMut.color }}
+                            >
+                              {getMutationName(inspectedMut, lang)}
+                            </span>
+                          )}
+                          {inspectedT1 && inspectedT1.id !== 'none' && (
+                            <span className="px-2.5 py-1 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200">
+                              {getTraitName(inspectedT1, lang)}
+                            </span>
+                          )}
+                          {inspectedT2 && (
+                            <span className="px-2.5 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 text-violet-200">
+                              + {getTraitName(inspectedT2, lang)}
+                            </span>
+                          )}
+                        </div>
+
+                        {inspectedRes && (
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono">
+                            <div className="p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30">
+                              <div className="text-[10px] uppercase text-cyan-300 font-bold">DPS Efectivo</div>
+                              <div className="text-base font-black text-white">
+                                {inspectedRes.nonAttacking ? '0' : `${formatCompact(inspectedRes.effectiveCritDps)}/s`}
+                              </div>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-slate-900/90 border border-rose-400/30">
+                              <div className="text-[10px] uppercase text-rose-300 font-bold">Boss DPS</div>
+                              <div className="text-base font-black text-rose-200">
+                                {inspectedRes.nonAttacking ? '—' : `${formatCompact(inspectedRes.bossDps)}/s`}
+                              </div>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-slate-900/90 border border-white/10">
+                              <div className="text-[10px] uppercase text-slate-400 font-bold">Crítico / SPA</div>
+                              <div className="text-sm font-black text-amber-200">
+                                {Math.round(inspectedRes.finalCritChance * 100)}% · {inspectedRes.finalSpa.toFixed(2)}s
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={() => {
+                            soundEngine.playClick();
+                            setEditingEntry(inspected);
+                          }}
+                          className="btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-white text-xs font-bold cursor-pointer"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          {t('Editar Build Real', 'Edit Real Build')}
+                        </button>
+                        <button
+                          onClick={() => onSendUnitToCalculator(inspectedUnit, inspected)}
+                          className="btn-anime-cyan btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-black cursor-pointer"
+                        >
+                          <Calculator className="w-3.5 h-3.5" />
+                          {t('Enviar a Calculadora', 'Send to Calculator')}
+                        </button>
+                        <button
+                          onClick={() => onOpenUnit(inspectedUnit.id)}
+                          className="btn-anime-primary btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-black cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          {t('Abrir Menú BiS', 'Open BiS Menu')}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
             {filteredInventory.length === 0 ? (
               <div className="glass-panel rounded-2xl p-10 text-center space-y-4">
                 <Swords className="w-10 h-10 text-fuchsia-400/70 mx-auto" />
@@ -739,7 +879,18 @@ export function MyInventoryPage({
                       </div>
 
                       {/* Card Quick Actions */}
-                      <div className="grid grid-cols-4 gap-1 pt-2 border-t border-white/10 relative z-0">
+                      <div className="grid grid-cols-5 gap-1 pt-2 border-t border-white/10 relative z-0">
+                        <button
+                          onClick={() => {
+                            soundEngine.playChime();
+                            setInspectedEntryId(entry.id);
+                          }}
+                          className="btn-spatial-3d py-1.5 rounded-lg bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/45 text-fuchsia-200 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer"
+                          title={t('Inspeccionar en Escenario 3D', 'Inspect on 3D Stage')}
+                          aria-label={t(`Ver ${unit.displayName} en 3D`, `View ${unit.displayName} in 3D`)}
+                        >
+                          <Eye className="w-3 h-3" />
+                        </button>
                         <button
                           onClick={() => {
                             soundEngine.playClick();
@@ -771,6 +922,7 @@ export function MyInventoryPage({
                         <button
                           onClick={() => {
                             soundEngine.playClick();
+                            if (inspectedEntryId === entry.id) setInspectedEntryId(null);
                             onUpdateInventory(inventory.filter((x) => x.id !== entry.id));
                           }}
                           className="py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 text-[10px] font-bold flex items-center justify-center cursor-pointer"

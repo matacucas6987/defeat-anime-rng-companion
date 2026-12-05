@@ -21,6 +21,7 @@ import type {
 import { UnitAvatar } from './UnitAvatar';
 import { RarityBadge, ElementBadge } from './Badges';
 import { TiltCard3D } from './TiltCard3D';
+import { CharacterStage3D } from './CharacterStage3D';
 import { computeBisForUnit } from '../utils/bisEngine';
 import { getMutationName, getTraitName, useI18n } from '../i18n/I18nContext';
 import { soundEngine } from '../audio/soundEngine';
@@ -378,6 +379,8 @@ export function GachaSimulator3D({
   const [featuredPull, setFeaturedPull] = useState<PulledEntry | null>(null);
   const [recentBest, setRecentBest] = useState<PulledEntry[]>([]);
   const [burstSignal, setBurstSignal] = useState(0);
+  const [stageView, setStageView] = useState<'crystal' | 'pedestal'>('crystal');
+  const [pedestalBurstKey, setPedestalBurstKey] = useState(0);
 
   // --- TRAIT SHARDS SIMULATOR STATE ---
   const playableUnits = useMemo(
@@ -543,6 +546,23 @@ export function GachaSimulator3D({
     setFeaturedPull(best);
     setRecentBest((prev) => [...pulled.slice(0, 6), ...prev].slice(0, 12));
     setBurstSignal((s) => s + 1);
+
+    const isHighTierPedestal = [
+      'Cosmic',
+      'Divine',
+      'Secret',
+      'Champion',
+      'Mythic',
+      'Tower',
+      'Raid',
+      'Exclusive',
+      'Event',
+    ].includes(best.unit.rarity);
+
+    if (isHighTierPedestal) {
+      setStageView('pedestal');
+      setPedestalBurstKey((k) => k + 1);
+    }
 
     if (['Cosmic', 'Divine', 'Secret', 'Champion'].includes(best.unit.rarity)) {
       soundEngine.playRngBurst('cosmic');
@@ -737,15 +757,68 @@ export function GachaSimulator3D({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left 3D Stage & Roll Controls */}
           <div className="lg:col-span-5 glass-panel rarity-card-cosmic rounded-3xl p-5 space-y-4">
-            <GachaStage3D
-              paletteKey={featuredPull?.unit.rarity || 'Cosmic'}
-              burstSignal={burstSignal}
-              label={
-                featuredPull
-                  ? `${featuredPull.unit.rarity} · ${featuredPull.unit.displayName}`
-                  : t('Cristal Gacha 3D Listo', '3D Gacha Crystal Ready')
-              }
-            />
+            {/* Switch between 3D Icosahedron Crystal and Full 3D Character Pedestal */}
+            {featuredPull && (
+              <div className="flex items-center justify-between gap-2 text-[11px]">
+                <span className="font-black uppercase tracking-wider text-fuchsia-300">
+                  {stageView === 'pedestal'
+                    ? t('🌟 Invocación en Pedestal 3D', '🌟 3D Pedestal Summon')
+                    : t('💎 Cristal Gacha 3D', '💎 3D Gacha Crystal')}
+                </span>
+                <div className="inline-flex rounded-xl bg-slate-950/90 border border-white/15 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setStageView('pedestal');
+                    }}
+                    className={`px-2 py-1 rounded-lg font-bold cursor-pointer ${
+                      stageView === 'pedestal'
+                        ? 'bg-fuchsia-600 text-white'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {t('Pedestal 3D', '3D Pedestal')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setStageView('crystal');
+                    }}
+                    className={`px-2 py-1 rounded-lg font-bold cursor-pointer ${
+                      stageView === 'crystal'
+                        ? 'bg-cyan-600 text-white'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {t('Cristal', 'Crystal')}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {stageView === 'pedestal' && featuredPull ? (
+              <CharacterStage3D
+                unit={featuredPull.unit}
+                starLevel={0}
+                mutationId={featuredPull.mutationId}
+                mutationLabel={featuredPull.mutationName}
+                showRemoteImages={showRemoteImages}
+                compact
+                summonBurstKey={pedestalBurstKey}
+              />
+            ) : (
+              <GachaStage3D
+                paletteKey={featuredPull?.unit.rarity || 'Cosmic'}
+                burstSignal={burstSignal}
+                label={
+                  featuredPull
+                    ? `${featuredPull.unit.rarity} · ${featuredPull.unit.displayName}`
+                    : t('Cristal Gacha 3D Listo', '3D Gacha Crystal Ready')
+                }
+              />
+            )}
 
             {/* Banner Selector */}
             <div className="grid grid-cols-2 gap-1.5 text-xs">
@@ -857,19 +930,19 @@ export function GachaSimulator3D({
             <div className="grid grid-cols-3 gap-2 pt-1">
               <button
                 onClick={() => runGachaRolls(1)}
-                className="btn-anime-cyan py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-cyan btn-spatial-3d py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 🎲 {t('Tirar x1', 'Roll x1')}
               </button>
               <button
                 onClick={() => runGachaRolls(10)}
-                className="btn-anime-primary py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-primary btn-spatial-3d py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 ⚡ {t('Tirar x10', 'Roll x10')}
               </button>
               <button
                 onClick={() => runGachaRolls(100)}
-                className="btn-anime-amber py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+                className="btn-anime-amber btn-spatial-3d py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 🌌 x100
               </button>
@@ -888,6 +961,7 @@ export function GachaSimulator3D({
                   setMutCounts({});
                   setFeaturedPull(null);
                   setRecentBest([]);
+                  setStageView('crystal');
                 }}
                 className="inline-flex items-center gap-1 text-slate-400 hover:text-white cursor-pointer"
               >
@@ -1094,13 +1168,13 @@ export function GachaSimulator3D({
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => runTraitRolls(1)}
-                className="btn-anime-cyan py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-cyan btn-spatial-3d py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 🎲 {t('Tirar x1', 'Roll x1')}
               </button>
               <button
                 onClick={() => runTraitRolls(10)}
-                className="btn-anime-primary py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+                className="btn-anime-primary btn-spatial-3d py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
               >
                 ⚡ {t('Tirar x10', 'Roll x10')}
               </button>
@@ -1108,7 +1182,7 @@ export function GachaSimulator3D({
 
             <button
               onClick={runAutoRollUntilTarget}
-              className="btn-anime-amber w-full py-3 rounded-xl text-slate-950 text-xs font-black inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="btn-anime-amber btn-spatial-3d w-full py-3 rounded-xl text-white text-xs font-black inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Target className="w-4 h-4" />
               {t('🎯 Auto-Roll hasta Objetivo', '🎯 Auto-Roll Until Target')}

@@ -34,6 +34,7 @@ import type {
 import { DamageTypeBadge, ElementBadge, RarityBadge } from '../components/Badges';
 import { UnitAvatar } from '../components/UnitAvatar';
 import { TiltCard3D } from '../components/TiltCard3D';
+import { CharacterStage3D } from '../components/CharacterStage3D';
 import { computeBisForUnit } from '../utils/bisEngine';
 import type { BisRecommendation } from '../utils/bisEngine';
 import {
@@ -294,6 +295,7 @@ export function UnitsBisPage({
     const hasTransform = Boolean(selectedUnit.transformation);
     const isGutsBerserk = selectedUnit.displayName === 'Guts (Berserk)';
     const isLabRainbow = labSlot.starLevel >= 6;
+    const labMutObj = calibration.mutations.find((m) => m.id === labSlot.mutationId);
 
     return (
       <div key={selectedUnit.id} className="space-y-5 animate-unit-enter">
@@ -305,7 +307,7 @@ export function UnitsBisPage({
               onSelectUnitId(null);
             }}
             onMouseEnter={() => soundEngine.playHover()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-fuchsia-500/20 border border-fuchsia-400/45 text-white text-xs font-black shadow-md shadow-fuchsia-950/40 transition cursor-pointer"
+            className="btn-spatial-3d inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-fuchsia-500/20 border border-fuchsia-400/45 text-white text-xs font-black shadow-md shadow-fuchsia-950/40 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-cyan-300" />
             {t('Volver a Unidades', 'Back to Units')}
@@ -323,7 +325,7 @@ export function UnitsBisPage({
                   ),
                 );
               }}
-              className="btn-anime-amber inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+              className="btn-anime-amber btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
             >
               <Zap className="w-4 h-4" />
               {t('Aplicar Build BiS Óptima', 'Apply Optimal BiS Build')}
@@ -331,7 +333,7 @@ export function UnitsBisPage({
 
             <button
               onClick={() => onSaveToInventory(selectedUnit, labSlot)}
-              className="btn-anime-emerald inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+              className="btn-anime-emerald btn-spatial-3d inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
             >
               <Save className="w-4 h-4" />
               {t('💾 Guardar en Mi Inventario', '💾 Save to My Inventory')}
@@ -339,7 +341,7 @@ export function UnitsBisPage({
 
             <button
               onClick={() => onSendToCalculator(selectedUnit, labSlot)}
-              className="btn-anime-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+              className="btn-anime-primary btn-spatial-3d inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               {t('Enviar al Equipo (6 Slots)', 'Send to Team (6 Slots)')}
@@ -350,7 +352,7 @@ export function UnitsBisPage({
                 soundEngine.playClick();
                 onPlanStars(selectedUnit.id);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer"
+              className="btn-spatial-3d inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer"
             >
               <Star className="w-3.5 h-3.5" />
               {t('Estrellas', 'Stars')}
@@ -359,7 +361,7 @@ export function UnitsBisPage({
             {selectedUnit.evolutionMaterials.length > 0 && (
               <button
                 onClick={() => onCreateEvoChecklist(selectedUnit)}
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold cursor-pointer"
+                className="btn-spatial-3d inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-bold cursor-pointer"
               >
                 <ListChecks className="w-4 h-4" />
                 {t('Evolución', 'Evo')}
@@ -368,106 +370,121 @@ export function UnitsBisPage({
           </div>
         </div>
 
-        {/* Dedicated Character Hero Banner (3D Interactive Card) */}
-        <TiltCard3D
-          rarity={isLabRainbow ? 'Rainbow' : selectedUnit.rarity}
-          maxTilt={4}
-          className="glass-panel rounded-3xl p-5 sm:p-6 space-y-5"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-0">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="relative">
-                <UnitAvatar
-                  key={selectedUnit.id}
-                  name={selectedUnit.displayName}
-                  imageUrl={selectedUnit.imageUrl}
-                  element={selectedUnit.element}
-                  showRemoteImages={showRemoteImages}
-                  size="xl"
-                />
-                {isLabRainbow && (
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-black rainbow-shimmer text-slate-950 shadow-lg">
-                    {getStarLabelLocalized(labSlot.starLevel, lang)}
-                  </span>
-                )}
+        {/* Dedicated 3D Interactive Character Stage + Hero Identity & Live Stats */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          {/* Interactive Three.js 3D Character Summoning Pedestal */}
+          <div className="xl:col-span-5">
+            <CharacterStage3D
+              unit={selectedUnit}
+              starLevel={labSlot.starLevel}
+              mutationId={labSlot.mutationId}
+              mutationLabel={labMutObj ? getMutationName(labMutObj, lang) : undefined}
+              showRemoteImages={showRemoteImages}
+              isTransformed={Boolean(labSlot.useTransformation && selectedUnit.transformation)}
+              className="h-[380px] sm:h-[430px] xl:h-[455px]"
+            />
+          </div>
+
+          {/* Dedicated Character Hero Info + Live DPS Readout + Special Rules */}
+          <TiltCard3D
+            rarity={isLabRainbow ? 'Rainbow' : selectedUnit.rarity}
+            maxTilt={4}
+            className="xl:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+          >
+            <div className="flex flex-col gap-5 relative z-0">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div className="relative">
+                  <UnitAvatar
+                    key={selectedUnit.id}
+                    name={selectedUnit.displayName}
+                    imageUrl={selectedUnit.imageUrl}
+                    element={selectedUnit.element}
+                    showRemoteImages={showRemoteImages}
+                    size="lg"
+                  />
+                  {isLabRainbow && (
+                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-black rainbow-shimmer text-slate-950 shadow-lg">
+                      {getStarLabelLocalized(labSlot.starLevel, lang)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-2 min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                      {selectedUnit.displayName}
+                    </h1>
+                    <span className="text-sm font-semibold text-fuchsia-300/90">"{selectedUnit.alias}"</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    <RarityBadge rarity={selectedUnit.rarity} />
+                    <ElementBadge element={selectedUnit.element} />
+                    <DamageTypeBadge type={selectedUnit.damageType} />
+                    {selectedUnit.obtainMethods.map((m) => (
+                      <span
+                        key={m}
+                        className={`px-2 py-0.5 text-[11px] font-bold rounded-md border ${
+                          m === 'Unobtainable'
+                            ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+                            : 'bg-slate-900/90 text-slate-200 border-white/15'
+                        }`}
+                      >
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedUnit.factions.map((f) => (
+                      <span
+                        key={f}
+                        className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/35 font-bold"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                    {selectedUnit.roleTags.map((rt) => (
+                      <span
+                        key={rt}
+                        className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 font-bold"
+                      >
+                        {getRoleLabel(rt, lang)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    {selectedUnit.displayName}
-                  </h1>
-                  <span className="text-sm font-semibold text-fuchsia-300/90">"{selectedUnit.alias}"</span>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  <RarityBadge rarity={selectedUnit.rarity} />
-                  <ElementBadge element={selectedUnit.element} />
-                  <DamageTypeBadge type={selectedUnit.damageType} />
-                  {selectedUnit.obtainMethods.map((m) => (
-                    <span
-                      key={m}
-                      className={`px-2 py-0.5 text-[11px] font-bold rounded-md border ${
-                        m === 'Unobtainable'
-                          ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
-                          : 'bg-slate-900/90 text-slate-200 border-white/15'
-                      }`}
-                    >
-                      {m}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedUnit.factions.map((f) => (
-                    <span
-                      key={f}
-                      className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/35 font-bold"
-                    >
-                      {f}
-                    </span>
-                  ))}
-                  {selectedUnit.roleTags.map((rt) => (
-                    <span
-                      key={rt}
-                      className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 font-bold"
-                    >
-                      {getRoleLabel(rt, lang)}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Live Lab Headline DPS Readout */}
-            {labResult && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 shrink-0 lg:min-w-[300px]">
-                <div className="p-3 rounded-2xl bg-slate-950/85 border border-cyan-400/35">
-                  <div className="text-[10px] font-bold uppercase text-cyan-300">
-                    {t('DPS Efectivo (Lab)', 'Effective DPS (Lab)')}
+              {/* Live Lab Headline DPS Readout */}
+              {labResult && (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="p-3 rounded-2xl bg-slate-950/85 border border-cyan-400/35">
+                    <div className="text-[10px] font-bold uppercase text-cyan-300">
+                      {t('DPS Efectivo (Lab)', 'Effective DPS (Lab)')}
+                    </div>
+                    <div className="text-xl font-black text-white font-mono">
+                      {labResult.nonAttacking
+                        ? t('0 (No ataca)', '0 (Non-atk)')
+                        : `${formatCompact(labResult.effectiveCritDps)}/s`}
+                    </div>
                   </div>
-                  <div className="text-xl font-black text-white font-mono">
-                    {labResult.nonAttacking
-                      ? t('0 (No ataca)', '0 (Non-atk)')
-                      : `${formatCompact(labResult.effectiveCritDps)}/s`}
-                  </div>
-                </div>
 
-                <div className="p-3 rounded-2xl bg-slate-950/85 border border-rose-400/35">
-                  <div className="text-[10px] font-bold uppercase text-rose-300">
-                    {t('DPS vs Jefes', 'Boss DPS')}
+                  <div className="p-3 rounded-2xl bg-slate-950/85 border border-rose-400/35">
+                    <div className="text-[10px] font-bold uppercase text-rose-300">
+                      {t('DPS vs Jefes', 'Boss DPS')}
+                    </div>
+                    <div className="text-xl font-black text-rose-200 font-mono">
+                      {labResult.nonAttacking ? '—' : `${formatCompact(labResult.bossDps)}/s`}
+                    </div>
                   </div>
-                  <div className="text-xl font-black text-rose-200 font-mono">
-                    {labResult.nonAttacking ? '—' : `${formatCompact(labResult.bossDps)}/s`}
-                  </div>
-                </div>
 
-                <div className="p-3 rounded-2xl bg-slate-950/85 border border-white/10">
-                  <div className="text-[10px] font-bold uppercase text-slate-400">
-                    {t('Daño / SPA', 'DMG / SPA')}
-                  </div>
-                  <div className="text-sm font-black text-white font-mono">
-                    {formatCompact(labResult.finalDmg)} ·{' '}
+                  <div className="p-3 rounded-2xl bg-slate-950/85 border border-white/10">
+                    <div className="text-[10px] font-bold uppercase text-slate-400">
+                      {t('Daño / SPA', 'DMG / SPA')}
+                    </div>
+                    <div className="text-sm font-black text-white font-mono">
+                      {formatCompact(labResult.finalDmg)} ·{' '}
                     <span className="text-cyan-300">{labResult.finalSpa.toFixed(2)}s</span>
                   </div>
                 </div>
@@ -515,7 +532,8 @@ export function UnitsBisPage({
               ))}
             </div>
           )}
-        </TiltCard3D>
+          </TiltCard3D>
+        </div>
 
         {/* INTERACTIVE REAL-TIME CHARACTER BUILD LAB */}
         <section className="glass-panel rounded-3xl p-5 border-cyan-400/35 space-y-4">

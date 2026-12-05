@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import type { UnitRarity } from '../types/database';
 import { getRarityGlowClass } from '../i18n/I18nContext';
+import { useGraphics } from '../context/GraphicsContext';
 import { soundEngine } from '../audio/soundEngine';
 
 interface TiltCard3DProps {
@@ -24,10 +25,12 @@ export function TiltCard3D({
   asButton = false,
 }: TiltCard3DProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const { isUltra } = useGraphics();
   const [transform, setTransform] = useState('perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isUltra) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

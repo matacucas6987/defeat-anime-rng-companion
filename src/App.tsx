@@ -535,6 +535,7 @@ export default function App() {
       offlineZipAvailable={pwa.offlineZipAvailable}
       offlineZipUrl={pwa.offlineZipUrl}
       offlineZipFilename={pwa.offlineZipFilename}
+      onNotify={notify}
     >
       {activeTab === 'dashboard' && (
         <DashboardPage

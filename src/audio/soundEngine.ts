@@ -577,6 +577,67 @@ class AnimeSoundEngine {
     osc.start(t);
     osc.stop(t + 0.085);
   }
+
+  /** Dramatic 3D skill animation impact sound (100% Web Audio synthesized) */
+  playAbilityImpact(style: 'punch' | 'slash' | 'beam' | 'domain' | 'shot' = 'slash'): void {
+    const ctx = this.ensureSfxContext();
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+
+    // 1. Sub-bass seismic impact hit
+    const sub = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    sub.type = style === 'punch' || style === 'domain' ? 'sine' : 'triangle';
+    sub.frequency.setValueAtTime(style === 'punch' ? 160 : 120, t + 0.08);
+    sub.frequency.exponentialRampToValueAtTime(32, t + 0.44);
+
+    subGain.gain.setValueAtTime(0.0001, t + 0.08);
+    subGain.gain.linearRampToValueAtTime(style === 'punch' ? 0.22 : 0.14, t + 0.1);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+
+    sub.connect(subGain);
+    subGain.connect(ctx.destination);
+    sub.start(t + 0.08);
+    sub.stop(t + 0.5);
+
+    // 2. Signature harmonic burst by ability style
+    const notes =
+      style === 'punch'
+        ? [196, 293.66, 392, 587.33]
+        : style === 'slash'
+          ? [659.25, 987.77, 1318.5, 1975.5]
+          : style === 'beam'
+            ? [329.63, 493.88, 659.25, 987.77, 1318.5]
+            : style === 'shot'
+              ? [880, 1174.66, 659.25, 1396.91]
+              : [261.63, 392, 523.25, 783.99, 1046.5];
+
+    notes.forEach((freq, idx) => {
+      const start = t + idx * (style === 'shot' ? 0.055 : 0.032);
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+
+      osc.type = style === 'slash' || style === 'beam' ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq * (style === 'slash' ? 1.35 : 0.92), start);
+      osc.frequency.exponentialRampToValueAtTime(freq, start + 0.11);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(style === 'slash' ? 4200 : 2600, start);
+      filter.frequency.exponentialRampToValueAtTime(750, start + 0.36);
+
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(0.058, start + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.38);
+
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.42);
+    });
+  }
 }
 
 export const soundEngine = new AnimeSoundEngine();

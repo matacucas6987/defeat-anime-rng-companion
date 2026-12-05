@@ -7,22 +7,22 @@ import tailwindcss from '@tailwindcss/vite';
 
 const builtAt = new Date().toISOString();
 const stamp = builtAt.replace(/[-:TZ.]/g, '').slice(0, 12);
-const appVersion = `2.3.0-${stamp}`;
+const appVersion = `2.4.0-${stamp}`;
 
 const VERSION_PAYLOAD = {
   version: appVersion,
   builtAt,
   highlightsEs: [
-    'Mi Inventario 3D + Armador Automático de Equipo por objetivo y elemento',
-    'Planificador de Estrellas 3D (0★–5★ RB) y Calculadora de Trophy Shop',
-    'Simulador 3D de Gacha, Climas (Weather) y Trait Shards con Auto-Roll',
-    'Música Anime Lo-Fi/Synthwave 100% offline y detector seguro de actualizaciones',
+    'Escenario 3D interactivo (Three.js / R3F) con avatar estilizado, rotación 360°, auras y animación de habilidad',
+    'Carrusel 3D espacial de módulos y botones táctiles con física 3D',
+    'Pedestal 3D integrado en Personajes, Mi Inventario e invocaciones épicas del Simulador Gacha',
+    'Selector de calidad gráfica (✨ Ultra 3D / ⚡ Rendimiento Fluido) 100% offline',
   ],
   highlightsEn: [
-    'My 3D Inventory + Smart Auto-Team Builder by goal & element',
-    '3D Star Planner (0★–5★ RB) & Infinite Tower Trophy Shop Calculator',
-    '3D Gacha, Weather & Trait Shards Simulator with Auto-Roll',
-    '100% offline Anime Lo-Fi/Synthwave BGM & safe PWA offline updater',
+    'Interactive 3D Stage (Three.js / R3F) with stylized hero avatar, 360° OrbitControls, auras & skill VFX',
+    'Spatial 3D orbiting module carousel & tactile 3D physics buttons',
+    '3D Pedestal integrated in Character Menu, My Inventory & epic Gacha 3D pulls',
+    'Graphics Quality toggle (✨ Ultra 3D / ⚡ Smooth Performance) 100% offline',
   ],
 };
 
