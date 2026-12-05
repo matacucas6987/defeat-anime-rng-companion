@@ -1,0 +1,16 @@
+{
+  "version": "2.4.1-202612050559",
+  "builtAt": "2026-12-05T05:59:37.336Z",
+  "highlightsEs": [
+    "Modelo 3D PBR exclusivo de Guts (Armadura Berserker): Yelmo de la Bestia, placas escamadas, Dragonslayer biselada, capa desgarrada con viento y niebla carmesí",
+    "Animación de tajo pesado Dragonslayer con estela rojo/negro, vibración de cámara e impacto metálico",
+    "Soporte offline para importar modelos .glb propios en cualquier personaje",
+    "Selector de calidad gráfica Ultra 3D / Fluido y Carrusel 3D espacial"
+  ],
+  "highlightsEn": [
+    "Exclusive PBR 3D Guts (Berserker Armor) model: Beast Helmet, layered scale plates, beveled Dragonslayer, wind-blown tattered cape & crimson mist",
+    "Heavy Dragonslayer cleave animation with red/black slash trail, camera shake & metallic impact SFX",
+    "Offline custom .glb model loader supported on any character stage",
+    "Ultra 3D / Smooth Performance toggle & Spatial 3D module carousel"
+  ]
+}
