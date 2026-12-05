@@ -87,21 +87,12 @@ export function usePwaInstall() {
   }, []);
 
   useEffect(() => {
-    if (isOfflineFile || typeof fetch === 'undefined') {
+    if (isOfflineFile) {
       setOfflineZipAvailable(false);
       return;
     }
-    let cancelled = false;
-    fetch(OFFLINE_ZIP_URL, { method: 'HEAD' })
-      .then((res) => {
-        if (!cancelled) setOfflineZipAvailable(res.ok);
-      })
-      .catch(() => {
-        // Keep available state if temporarily offline after load
-      });
-    return () => {
-      cancelled = true;
-    };
+    // Packaged automatically into ./downloads/ during npm run build:all
+    setOfflineZipAvailable(true);
   }, [isOfflineFile]);
 
   const triggerInstall = useCallback(async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => {

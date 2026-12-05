@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { I18nProvider } from './i18n/I18nContext';
 import type { BeforeInstallPromptEvent } from './hooks/usePwaInstall';
 
 // Capture beforeinstallprompt as early as possible so React never misses it
@@ -14,7 +15,9 @@ if (typeof window !== 'undefined') {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <I18nProvider>
+      <App />
+    </I18nProvider>
   </StrictMode>,
 );
 

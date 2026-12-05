@@ -7,9 +7,11 @@
 
   body {
     background:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(168, 85, 247, 0.14), transparent 60%),
-      radial-gradient(ellipse 70% 45% at 88% 0%, rgba(6, 182, 212, 0.11), transparent 55%),
-      #09090f;
+      radial-gradient(ellipse 85% 55% at 12% -10%, rgba(192, 38, 211, 0.2), transparent 62%),
+      radial-gradient(ellipse 75% 48% at 88% -5%, rgba(6, 182, 212, 0.16), transparent 58%),
+      radial-gradient(ellipse 60% 45% at 50% 108%, rgba(79, 70, 229, 0.16), transparent 60%),
+      linear-gradient(180deg, #070711 0%, #0b0a18 55%, #070710 100%);
+    background-attachment: fixed;
     min-height: 100vh;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
@@ -20,30 +22,244 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0d0d16;
+    background: #090915;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27273f;
+    background: linear-gradient(180deg, #4c1d95, #0e7490);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3d3d60;
+    background: linear-gradient(180deg, #7e22ce, #0891b2);
   }
 }
 
+/* Cosmic Anime Glass Panels */
 .glass-panel {
-  background: linear-gradient(180deg, rgba(22, 22, 37, 0.88), rgba(14, 14, 24, 0.92));
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(165deg, rgba(22, 20, 42, 0.9), rgba(11, 11, 24, 0.94));
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  box-shadow:
+    0 12px 34px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel-hover {
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(192, 132, 252, 0.35);
-  box-shadow: 0 12px 32px -12px rgba(168, 85, 247, 0.25);
+  transform: translateY(-2px);
+  border-color: rgba(217, 70, 239, 0.45);
+  box-shadow:
+    0 16px 36px -14px rgba(192, 38, 211, 0.35),
+    0 0 22px -6px rgba(34, 211, 238, 0.22);
+}
+
+/* Animated Energy Buttons */
+@keyframes animeBorderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(240%) skewX(-22deg); }
+}
+
+.btn-anime-primary,
+.btn-anime-cyan,
+.btn-anime-emerald,
+.btn-anime-amber {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 150ms ease;
+}
+
+.btn-anime-primary {
+  background: linear-gradient(120deg, #c026d3, #6366f1, #06b6d4, #c026d3);
+  background-size: 240% 240%;
+  animation: animeBorderFlow 5.5s ease infinite;
+  border: 1px solid rgba(240, 171, 252, 0.45);
+  box-shadow: 0 8px 24px -8px rgba(192, 38, 211, 0.65);
+}
+
+.btn-anime-cyan {
+  background: linear-gradient(120deg, #0891b2, #2563eb, #06b6d4);
+  background-size: 220% 220%;
+  animation: animeBorderFlow 6s ease infinite;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  box-shadow: 0 8px 22px -8px rgba(6, 182, 212, 0.6);
+}
+
+.btn-anime-emerald {
+  background: linear-gradient(120deg, #047857, #059669, #0891b2);
+  background-size: 220% 220%;
+  animation: animeBorderFlow 6s ease infinite;
+  border: 1px solid rgba(110, 231, 183, 0.5);
+  box-shadow: 0 8px 22px -8px rgba(16, 185, 129, 0.58);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.5);
+}
+
+.btn-anime-amber {
+  background: linear-gradient(120deg, #b45309, #d97706, #db2777);
+  background-size: 220% 220%;
+  animation: animeBorderFlow 6s ease infinite;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  box-shadow: 0 8px 22px -8px rgba(245, 158, 11, 0.58);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.5);
+}
+
+.btn-anime-primary::after,
+.btn-anime-cyan::after,
+.btn-anime-emerald::after,
+.btn-anime-amber::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-anime-primary:hover,
+.btn-anime-cyan:hover,
+.btn-anime-emerald:hover,
+.btn-anime-amber:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.09);
+}
+
+.btn-anime-primary:hover::after,
+.btn-anime-cyan:hover::after,
+.btn-anime-emerald:hover::after,
+.btn-anime-amber:hover::after {
+  animation: sheenSweep 680ms ease forwards;
+}
+
+.btn-anime-primary:active,
+.btn-anime-cyan:active,
+.btn-anime-emerald:active,
+.btn-anime-amber:active {
+  transform: translateY(0) scale(0.97);
+  filter: brightness(1.22);
+}
+
+/* Rainbow Holographic Shimmer for Rainbow Stars */
+.rainbow-shimmer {
+  background: linear-gradient(
+    90deg,
+    #fb7185,
+    #facc15,
+    #34d399,
+    #38bdf8,
+    #c084fc,
+    #fb7185
+  );
+  background-size: 260% 100%;
+  animation: rainbowFlow 4.2s linear infinite;
+}
+
+.rainbow-text {
+  background: linear-gradient(90deg, #fda4af, #fde047, #6ee7b7, #67e8f9, #e879f9, #fda4af);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowFlow 4.5s linear infinite;
+}
+
+/* Rarity Glowing Card Borders */
+.rarity-card-cosmic {
+  border-color: rgba(232, 121, 249, 0.5) !important;
+  box-shadow: 0 0 24px -8px rgba(217, 70, 239, 0.45), 0 0 18px -10px rgba(34, 211, 238, 0.4);
+}
+.rarity-card-divine {
+  border-color: rgba(251, 191, 36, 0.52) !important;
+  box-shadow: 0 0 24px -8px rgba(245, 158, 11, 0.45);
+}
+.rarity-card-secret {
+  border-color: rgba(251, 113, 133, 0.52) !important;
+  box-shadow: 0 0 24px -8px rgba(244, 63, 94, 0.45);
+}
+.rarity-card-mythic {
+  border-color: rgba(167, 139, 250, 0.48) !important;
+  box-shadow: 0 0 22px -8px rgba(139, 92, 246, 0.42);
+}
+.rarity-card-champion {
+  border-color: rgba(252, 211, 77, 0.55) !important;
+  box-shadow: 0 0 24px -8px rgba(249, 115, 22, 0.48), 0 0 18px -10px rgba(244, 63, 94, 0.4);
+}
+.rarity-card-legendary {
+  border-color: rgba(251, 146, 60, 0.45) !important;
+  box-shadow: 0 0 18px -8px rgba(249, 115, 22, 0.35);
+}
+.rarity-card-epic {
+  border-color: rgba(192, 132, 252, 0.38) !important;
+  box-shadow: 0 0 16px -8px rgba(168, 85, 247, 0.3);
+}
+.rarity-card-rare {
+  border-color: rgba(56, 189, 248, 0.38) !important;
+  box-shadow: 0 0 16px -8px rgba(14, 165, 233, 0.3);
+}
+.rarity-card-common {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+.rarity-card-rainbow {
+  border-color: rgba(103, 232, 249, 0.65) !important;
+  box-shadow:
+    0 0 26px -6px rgba(232, 121, 249, 0.5),
+    0 0 24px -8px rgba(34, 211, 238, 0.48),
+    inset 0 0 22px -12px rgba(250, 204, 21, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-anime-primary,
+  .btn-anime-cyan,
+  .btn-anime-emerald,
+  .btn-anime-amber,
+  .rainbow-shimmer,
+  .rainbow-text,
+  .animate-unit-enter,
+  .eq-bar {
+    animation: none !important;
+  }
+}
+
+/* Smooth Dedicated Character Menu Transition */
+@keyframes unitMenuEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-unit-enter {
+  animation: unitMenuEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mini Equalizer Bars for Active Music */
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.75s ease-in-out infinite;
 }

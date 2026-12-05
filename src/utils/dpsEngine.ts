@@ -146,18 +146,47 @@ export function getStarLabel(stars: number): string {
   return `${rb}★ Rainbow`;
 }
 
+export interface CapAlert {
+  code: string;
+  es: string;
+  en: string;
+}
+
+export interface SlotBonusInput {
+  // Buffs procedentes de aliados (bloqueados por inmunidad de Adam Smasher, potenciados x1.1 por Streetkid Set)
+  dmgBonusPct: number;
+  magicalBonusPct: number;
+  spaReductionPct: number;
+  attackSpeedBonus?: number;
+  critChanceBonus: number;
+  critDmgBonus: number;
+  ignoredAllyBuffs?: boolean;
+  // Bonos propios por sinergia de facción, bond o posicionamiento (siempre aplican a la unidad)
+  selfDmgBonusPct?: number;
+  selfSpaReductionPct?: number;
+  selfAttackSpeedBonus?: number;
+  selfCritChanceBonus?: number;
+  selfCritDmgBonus?: number;
+  selfBossDmgBonus?: number;
+  slotNotes?: string[];
+}
+
 export interface SlotDpsResult {
   slotId: string;
   unit: UnitRecord;
   finalDmg: number;
   finalSpa: number;
+  rawCritChance: number;
   finalCritChance: number;
+  critCap: number;
   critMultiplier: number; // e.g. 2.50x on crit hit
   abilityCdr: number; // 0 to 0.65 (65% max)
+  rawBaseAbilityCdr: number;
   bossDmgBonus: number; // e.g. 0.45 (+45%)
   rawDps: number;
   effectiveCritDps: number;
   bossDps: number;
+  nonAttacking: boolean;
   dotBonusPct: number;
   starMult: number;
   mutationDmgMult: number;
@@ -165,6 +194,8 @@ export interface SlotDpsResult {
   elementalMult: number;
   elementalNote?: string;
   scenarioNotes: string[];
+  passiveNotes: string[];
+  capAlerts: CapAlert[];
   setBonusActive?: string;
   exclusiveActive?: string;
   threeStarUnlocked: boolean;
@@ -192,6 +223,7 @@ export interface TeamDpsSummary {
   teamBuffNotes: string[];
   teamDmgBonusPct: number;
   teamSpaReductionPct: number;
+  teamAtkSpeedBonusPct: number;
   teamCritChanceBonus: number;
   teamCritDmgBonus: number;
   synergies: ActiveTeamSynergy[];
@@ -199,17 +231,23 @@ export interface TeamDpsSummary {
   scenario: ScenarioDefinition;
 }
 
+export function unitAppliesBleed(unit: UnitRecord): boolean {
+  return /\bbleed\b|\bbleeding\b|laceration/i.test(unit.rawDesc);
+}
+
+export function unitAppliesBurn(unit: UnitRecord): boolean {
+  return /\bburn\b|\bburning\b|ticks of blaze|amaterasu|spirit burn/i.test(unit.rawDesc);
+}
+
+export function unitHasActiveCcAbility(unit: UnitRecord): boolean {
+  return Boolean(unit.ability) && unit.roleTags.includes('CC / Freeze / Stun');
+}
+
 export function calculateSlotDps(
   slot: TeamSlotConfig,
   db: NormalizedDatabase,
   calibration: CalibrationConfig,
-  teamBonuses?: {
-    dmgBonusPct: number;
-    magicalBonusPct: number;
-    spaReductionPct: number;
-    critChanceBonus: number;
-    critDmgBonus: number;
-  },
+  teamBonuses?: SlotBonusInput,
   scenarioConfig: BattleScenarioConfig = DEFAULT_SCENARIO,
 ): SlotDpsResult | null {
   const unit = db.units.find((u) => u.id === slot.unitId);
@@ -218,8 +256,9 @@ export function calculateSlotDps(
   const scenario =
     BATTLE_SCENARIOS.find((s) => s.id === scenarioConfig.scenarioId) || BATTLE_SCENARIOS[0];
 
-  const baseDmg = slot.useTransformation && unit.transformation ? unit.transformation.dmg : unit.dmg;
-  const baseSpa = slot.useTransformation && unit.transformation ? unit.transformation.spa : unit.spa;
+  const activeTransform = slot.useTransformation && unit.transformation ? unit.transformation : undefined;
+  const baseDmg = activeTransform ? activeTransform.dmg : unit.dmg;
+  const baseSpa = activeTransform ? activeTransform.spa : unit.spa;
 
   const starMult = getStarMultiplier(slot.starLevel, calibration);
   const mutation =
@@ -250,82 +289,220 @@ export function calculateSlotDps(
   let setBonusActive: string | undefined;
   let exclusiveActive: string | undefined;
   let hasStreetkidSet = false;
-  let lockZeroCrit = unit.critChance === 0;
+
+  const isGutsBerserk = unit.displayName === 'Guts (Berserk)';
+  const isSaitamaSerious =
+    unit.displayName === 'Saitama (Serious)' ||
+    /innate 50% crit chance that cannot be raised higher/i.test(unit.rawDesc);
+  const isNonAttacking = unit.displayName === 'Griffith' || unit.displayName === 'Sae';
+  let lockZeroCrit = unit.critChance === 0 || isGutsBerserk;
+  const capAlerts: CapAlert[] = [];
 
   const accById = new Map<string, AccessoryRecord>(db.accessories.map((a) => [a.id, a]));
   const exclusiveAcc = unit.exclusiveAccessoryId ? accById.get(unit.exclusiveAccessoryId) : undefined;
+  const pieceStat = (slot.accessoryStars || 3) * 0.05; // 5% / 10% / 15%
 
-  if (slot.useExclusiveAccessory && exclusiveAcc) {
+  const applyPiece = (main: TeamSlotConfig['topMainStat'], sub: TeamSlotConfig['topSubStat']) => {
+    if (main === 'dmg') accessoryDmgBonus += pieceStat;
+    else if (main === 'critDmg') accessoryMainCritDmg += pieceStat;
+    else if (main === 'cdr') accessoryMainCdr += pieceStat;
+
+    if (sub === 'critChance') accessorySubCritChance += pieceStat;
+    else if (sub === 'abilityCd') accessorySubAbilityCd += pieceStat;
+    else if (sub === 'dotDmg') accessorySubDot += pieceStat;
+  };
+
+  if (isGutsBerserk) {
+    // Guts (Berserk) permanently locks Berserker Helmet + Berserker Armor (+30% DMG, 0% Crit)
+    applyPiece(slot.topMainStat || 'dmg', slot.topSubStat || 'abilityCd');
+    applyPiece(slot.bottomMainStat || 'cdr', slot.bottomSubStat || 'dotDmg');
+    accessoryDmgBonus += 0.3;
+    lockZeroCrit = true;
+    setBonusActive = 'Berserker Set (Bloqueado en Guts Berserk): +30% DMG, 0% Crit';
+  } else if (slot.useExclusiveAccessory && exclusiveAcc && exclusiveAcc.specialDmgBonusPct) {
     exclusiveActive = `${exclusiveAcc.name} (${exclusiveAcc.setBonus || 'Special'})`;
-    if (exclusiveAcc.specialDmgBonusPct) {
-      accessoryDmgBonus += exclusiveAcc.specialDmgBonusPct / 100;
-    }
+    accessoryDmgBonus += exclusiveAcc.specialDmgBonusPct / 100;
   } else {
-    const pieceStat = (slot.accessoryStars || 3) * 0.05; // 5% / 10% / 15%
     const top = slot.accessoryTopId ? accById.get(slot.accessoryTopId) : undefined;
     const bot = slot.accessoryBottomId ? accById.get(slot.accessoryBottomId) : undefined;
-
-    const applyPiece = (main: TeamSlotConfig['topMainStat'], sub: TeamSlotConfig['topSubStat']) => {
-      if (main === 'dmg') accessoryDmgBonus += pieceStat;
-      else if (main === 'critDmg') accessoryMainCritDmg += pieceStat;
-      else if (main === 'cdr') accessoryMainCdr += pieceStat;
-
-      if (sub === 'critChance') accessorySubCritChance += pieceStat;
-      else if (sub === 'abilityCd') accessorySubAbilityCd += pieceStat;
-      else if (sub === 'dotDmg') accessorySubDot += pieceStat;
-    };
 
     if (top) applyPiece(slot.topMainStat || 'dmg', slot.topSubStat || 'critChance');
     if (bot) applyPiece(slot.bottomMainStat || 'critDmg', slot.bottomSubStat || 'critChance');
 
     if (top && bot && top.setName && top.setName === bot.setName) {
-      setBonusActive = `${top.setName}: ${top.setBonus || ''}`;
       const sn = top.setName.toLowerCase();
+      setBonusActive = `${top.setName}: ${top.setBonus || ''}`;
       if (sn.includes('berserker')) {
         accessoryDmgBonus += 0.3;
         lockZeroCrit = true;
       } else if (sn.includes('streetkid')) {
         hasStreetkidSet = true;
-      } else if (sn.includes('union') && unit.damageType === 'PHYSICAL') {
-        accessoryDmgBonus += 0.1;
-      } else if (sn.includes('emperor') && unit.damageType === 'MAGICAL') {
-        accessoryDmgBonus += 0.1;
+      } else if (sn.includes('union')) {
+        if (unit.damageType === 'PHYSICAL') {
+          accessoryDmgBonus += 0.1;
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: requiere unidad PHYSICAL)`;
+        }
+      } else if (sn.includes('emperor')) {
+        if (unit.damageType === 'MAGICAL') {
+          accessoryDmgBonus += 0.1;
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: requiere unidad MAGICAL)`;
+        }
       } else if (sn.includes('pirate')) {
         accessoryBossBonus += 0.1;
       } else if (sn.includes('fireman')) {
-        accessorySubDot += 0.15;
+        if (unitAppliesBurn(unit)) {
+          accessorySubDot += 0.15;
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: unidad sin Burn)`;
+        }
       } else if (sn.includes('ken')) {
-        accessoryDmgBonus += 0.1;
+        if (unitAppliesBleed(unit)) {
+          accessoryDmgBonus += 0.1;
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: unidad sin Bleed)`;
+        }
       } else if (sn.includes('crimson')) {
-        accessoryDmgBonus += 0.3; // up to 30% on summon
+        if (unit.roleTags.includes('Summoner')) {
+          accessoryDmgBonus += 0.3; // hasta +30% al invocar Summons
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: unidad sin Summons)`;
+        }
       } else if (sn.includes('sorcerer')) {
-        accessoryDmgBonus += 0.2; // +20% on CC ability
-      } else if (sn.includes('jason') && unit.factions.includes('Ghoul')) {
-        accessoryMainCritDmg += 0.2;
+        if (unitHasActiveCcAbility(unit)) {
+          accessoryDmgBonus += 0.2; // +20% tras habilidad con CC
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: sin habilidad activa de CC)`;
+        }
+      } else if (sn.includes('jason')) {
+        if (unit.factions.includes('Ghoul')) {
+          accessoryMainCritDmg += 0.2;
+        } else {
+          setBonusActive = `${top.setName} (Inactivo: requiere facción Ghoul)`;
+        }
       }
     }
   }
 
-  // Adam Smasher ("Crusher") cannot receive ally buffs
+  // Adam Smasher ("Crusher") cannot receive ally buffs (still gets self/trait/star buffs)
   const immuneToAllyBuffs = /unable to be affected by any ally buffs/i.test(unit.rawDesc);
-  const streetkidMult = hasStreetkidSet ? 1.1 : 1.0;
+  const streetkidMult = hasStreetkidSet && !immuneToAllyBuffs ? 1.1 : 1.0;
 
-  const rawTeamDmg =
+  const passiveNotes: string[] = [];
+  if (hasStreetkidSet && immuneToAllyBuffs) {
+    setBonusActive = 'Streetkid Set (Sin efecto: Adam Smasher es inmune a buffs aliados)';
+  }
+
+  const rawAllyDmg =
     !immuneToAllyBuffs && teamBonuses
       ? teamBonuses.dmgBonusPct + (unit.damageType === 'MAGICAL' ? teamBonuses.magicalBonusPct : 0)
       : 0;
-  const effectiveTeamDmg = rawTeamDmg * streetkidMult;
-  const effectiveTeamSpa =
-    !immuneToAllyBuffs && teamBonuses ? Math.min(0.45, teamBonuses.spaReductionPct * streetkidMult) : 0;
-  const effectiveTeamCrit =
+  const effectiveAllyDmg = rawAllyDmg * streetkidMult;
+  const effectiveAllySpa =
+    !immuneToAllyBuffs && teamBonuses ? Math.min(0.85, teamBonuses.spaReductionPct * streetkidMult) : 0;
+  const effectiveAllyAtkSpeed =
+    !immuneToAllyBuffs && teamBonuses ? (teamBonuses.attackSpeedBonus || 0) * streetkidMult : 0;
+  const effectiveAllyCrit =
     !immuneToAllyBuffs && teamBonuses ? teamBonuses.critChanceBonus * streetkidMult : 0;
-  const effectiveTeamCritDmg =
+  const effectiveAllyCritDmg =
     !immuneToAllyBuffs && teamBonuses ? teamBonuses.critDmgBonus * streetkidMult : 0;
 
-  // Innate passives
-  const innateDmgMult = unit.displayName === 'Adam Smasher' ? 1.25 : 1.0;
-  const innateCritDmg = unit.displayName === 'Adam Smasher' ? 0.5 : 0;
-  const isSaitamaSerious = unit.displayName === 'Saitama (Serious)';
+  // Innate unconditional passives, active transformations, and self synergies/bonds
+  let innateDmgBonus = teamBonuses?.selfDmgBonusPct || 0;
+  let innateCritChance = teamBonuses?.selfCritChanceBonus || 0;
+  let innateCritDmg = teamBonuses?.selfCritDmgBonus || 0;
+  let innateBossDmg = teamBonuses?.selfBossDmgBonus || 0;
+  const selfSpaRed = teamBonuses?.selfSpaReductionPct || 0;
+  const selfAtkSpeed = teamBonuses?.selfAttackSpeedBonus || 0;
+
+  if (teamBonuses?.slotNotes?.length) {
+    passiveNotes.push(...teamBonuses.slotNotes);
+  }
+
+  if (unit.displayName === 'Adam Smasher') {
+    innateDmgBonus += 0.25;
+    innateCritDmg += 0.5;
+    passiveNotes.push('Pasiva innata: +25% DMG, +50% Crit DMG · Inmune a buffs aliados');
+    if (hasStreetkidSet || teamBonuses?.ignoredAllyBuffs) {
+      capAlerts.push({
+        code: 'smasher_buff_immune',
+        es: 'Inmune a buffs aliados: Adam Smasher ignora auras de equipo y el efecto de Streetkid Set.',
+        en: 'Ally-buff immune: Adam Smasher ignores team auras and Streetkid Set bonus.',
+      });
+    }
+  }
+
+  if (isSaitamaSerious) {
+    // Regla oficial de Saitama (Serious): 50% Crit Chance innato que NO puede subirse más (tope duro 50%, o 0% con Berserker Set).
+    innateCritChance += Math.max(0, 0.5 - unit.critChance);
+    passiveNotes.push('Pasiva oficial: 50% Crit innato (TOPE DURO 50% — no puede subirse más)');
+  }
+
+  if (activeTransform) {
+    const tParts: string[] = [];
+    if (activeTransform.dmgBonusPct) {
+      innateDmgBonus += activeTransform.dmgBonusPct;
+      tParts.push(`+${Math.round(activeTransform.dmgBonusPct * 100)}% DMG`);
+    }
+    if (activeTransform.critChanceBonus) {
+      innateCritChance += activeTransform.critChanceBonus;
+      tParts.push(`+${Math.round(activeTransform.critChanceBonus * 100)}% Crit`);
+    }
+    if (activeTransform.critDmgBonus) {
+      innateCritDmg += activeTransform.critDmgBonus;
+      tParts.push(`+${Math.round(activeTransform.critDmgBonus * 100)}% Crit DMG`);
+    }
+    if (activeTransform.bossDmgBonus) {
+      innateBossDmg += activeTransform.bossDmgBonus;
+      tParts.push(`+${Math.round(activeTransform.bossDmgBonus * 100)}% Boss DMG`);
+    }
+    if (tParts.length > 0) {
+      passiveNotes.push(`${activeTransform.name}: ${tParts.join(', ')}`);
+    }
+  }
+
+  if (unit.displayName === 'David (Ts)') {
+    passiveNotes.push('Immunoblockers ignora Ability CDR · Edgerunner tope +100% Crit DMG');
+    if (traitAbilityCd > 0 || accessorySubAbilityCd > 0 || mutation.abilityCdBonus > 0) {
+      capAlerts.push({
+        code: 'david_cdr_ignore',
+        es: 'Immunoblockers ignora Ability CDR: el CDR de habilidad equipado no reduce su enfriamiento.',
+        en: 'Immunoblockers ignores Ability CDR: equipped Ability CDR does not reduce its cooldown.',
+      });
+    }
+  }
+
+  if (unit.displayName === 'Joker (Phantom)') {
+    passiveNotes.push('Nightveil (invocación permanente): copia 50% DMG y CD, NO puede hacer Crítico · The Fool tope +50% DMG');
+  }
+
+  if (unit.displayName === 'Dante') {
+    passiveNotes.push('Style Points tope 100 (SSS = +35% DMG; bajas por DoT no suman) · Jackpot! tope +10%');
+  }
+
+  if (unit.displayName === 'Cha Hae-In') {
+    passiveNotes.push('Sword of Light: tope 30s de duración (+50% Crit DMG a Bosses, +30% ATK Speed)');
+  }
+
+  if (unit.displayName === '2B') {
+    passiveNotes.push('CDR no afecta el enfriamiento de los Pods · Self Destruct stunea 2s a los 2 aliados adyacentes');
+    if (accessorySubAbilityCd > 0) {
+      capAlerts.push({
+        code: '2b_pod_cdr',
+        es: '2B: el Ability CDR NO reduce el enfriamiento interno de cada Pod (solo el cambio de modo).',
+        en: '2B: Ability CDR does NOT reduce individual Pod cooldowns (only mode switching).',
+      });
+    }
+  }
+
+  if (unit.displayName === 'Rengoku') {
+    passiveNotes.push('Ninth Form: auto-stun de 999s (indispelable) · Ablaze tope 3 cargas');
+  }
+
+  if (unit.displayName === 'Zenitsu') {
+    passiveNotes.push('Ataque condicional: no ataca hasta que un enemigo entra a 100 studs de la base (duerme 7s / 3s)');
+  }
 
   // Scenario & Elemental Modifiers
   const scenarioNotes: string[] = [];
@@ -353,9 +530,10 @@ export function calculateSlotDps(
   }
 
   // 1. DAÑO FINAL (Multiplicativo):
-  // Daño Base × Estrellas × Rasgo × Mutación × Accesorios × (1 + Mejora_Unidad [0-5%] + Sinergias_y_Buffs)
+  // Daño Base × Estrellas × Rasgo × Mutación × Accesorios × (1 + Mejora_Unidad [0-5%] + Buffs_Aliados) × (1 + Pasivas_Propias) × Elemento × Zona
   const unitUpgradeDmg = Math.min(0.05, Math.max(0, slot.unitUpgradeDmgPct ?? 0.05));
   const accessoryDmgMult = 1 + accessoryDmgBonus;
+  const innateDmgMult = 1 + innateDmgBonus;
 
   const finalDmg =
     baseDmg *
@@ -363,60 +541,124 @@ export function calculateSlotDps(
     traitDmgMult *
     mutation.dmgMult *
     accessoryDmgMult *
-    (1 + unitUpgradeDmg + effectiveTeamDmg) *
+    (1 + unitUpgradeDmg + effectiveAllyDmg) *
     innateDmgMult *
     elementalMult *
     scenarioDmgTypeMult;
 
-  // 3. SPA FINAL (Multiplicativo):
-  // SPA Base × (1 - Reducción_SPA_Rasgo) × (1 - MainStat_Cooldown_Accesorio) / Mult_Velocidad_Mutación
+  // 2. SPA FINAL (Multiplicativo):
+  // SPA Base × (1 - Reducción_SPA_Rasgos) × (1 - MainStat_CDR_Acc) × (1 - Reducción_SPA_Equipo/Sinergia) / (Mult_Vel_Mutación × (1 + Buff_ATK_Speed))
   const traitSpaFactor = (1 - t1SpaRed) * (1 - t2SpaRed);
   const accSpaFactor = Math.max(0.2, 1 - accessoryMainCdr);
-  const teamSpaFactor = Math.max(0.3, 1 - effectiveTeamSpa);
+  const teamSpaFactor = Math.max(0.15, (1 - effectiveAllySpa) * (1 - selfSpaRed));
+  const totalAtkSpeedDivisor =
+    Math.max(0.1, mutation.attackSpeedMult) * (1 + effectiveAllyAtkSpeed + selfAtkSpeed);
   const finalSpa = Math.max(
-    0.2,
-    (baseSpa * traitSpaFactor * accSpaFactor * teamSpaFactor) / Math.max(0.1, mutation.attackSpeedMult),
+    0.05,
+    (baseSpa * traitSpaFactor * accSpaFactor * teamSpaFactor) / totalAtkSpeedDivisor,
   );
 
-  // 4. CRIT CHANCE (Aditivo):
-  // 10% (base) + Mejora_Crit (hasta +15%) + Rasgo + Mutación + SubStat_Accesorio (5%-15%) + Buffs + Gimmick
+  // 3. CRIT CHANCE (Aditivo + respetando topes oficiales por unidad):
+  // Saitama (Serious): tope duro 50% (0% con Berserker Set)
+  // Guts (Berserk) / Berserker Set: bloqueado en 0%
+  // Resto de unidades: rango natural 0% a 100%
   const unitUpgradeCrit = Math.min(0.15, Math.max(0, slot.unitUpgradeCritPct ?? 0.15));
   const rawCritChance =
-    (isSaitamaSerious ? 0.5 : unit.critChance) +
+    unit.critChance +
+    innateCritChance +
     unitUpgradeCrit +
     traitCritChance +
     mutation.critChanceBonus +
     accessorySubCritChance +
-    effectiveTeamCrit +
+    effectiveAllyCrit +
     scenario.critChanceDelta;
 
-  const finalCritChance = lockZeroCrit
-    ? 0
-    : Math.min(isSaitamaSerious ? 0.5 : 1, Math.max(0, rawCritChance));
+  const critCap = lockZeroCrit ? 0 : isSaitamaSerious ? 0.5 : 1.0;
+  const finalCritChance = Math.min(critCap, Math.max(0, rawCritChance));
 
-  // 5. CRIT MULTIPLIER (Aditivo + Multiplicador final de Mutación):
-  // (1 + 0.25 [base] + Rasgo + MainStat_CritDMG_Accesorio + Buffs) × Mult_Crítico_Mutación (Genio x1.25 / Flor x1.15)
+  if (lockZeroCrit) {
+    if (
+      traitCritChance > 0 ||
+      mutation.critChanceBonus > 0 ||
+      accessorySubCritChance > 0 ||
+      mutation.critDmgMult > 1 ||
+      traitCritDmg > 0 ||
+      accessoryMainCritDmg > 0
+    ) {
+      capAlerts.push({
+        code: 'zero_crit_waste',
+        es: `Crítico bloqueado en 0% (${isGutsBerserk ? 'Guts Berserk' : 'Berserker Set'}): los bonos de Crit Chance / Crit DMG equipados se desperdician.`,
+        en: `Crit locked at 0% (${isGutsBerserk ? 'Guts Berserk' : 'Berserker Set'}): equipped Crit Chance / Crit DMG bonuses are wasted.`,
+      });
+    }
+  } else if (isSaitamaSerious && rawCritChance > 0.505) {
+    const wastedPct = Math.round((rawCritChance - 0.5) * 100);
+    capAlerts.push({
+      code: 'saitama_crit_cap',
+      es: `Tope duro de Saitama (Serious) alcanzado (50% máx.): +${wastedPct}% de Crit Chance excedente no surte efecto. Prioriza Serafín / Psíquico / Despertado / Crit DMG.`,
+      en: `Saitama (Serious) hard cap reached (50% max): +${wastedPct}% excess Crit Chance is wasted. Prioritize Seraphim / Psychic / Awakened / Crit DMG.`,
+    });
+  } else if (!isSaitamaSerious && rawCritChance > 1.005) {
+    const wastedPct = Math.round((rawCritChance - 1.0) * 100);
+    capAlerts.push({
+      code: 'crit_overcap',
+      es: `Tope de Crit Chance (100%): +${wastedPct}% Crit excedente (${Math.round(rawCritChance * 100)}% bruto).`,
+      en: `Crit Chance cap (100%): +${wastedPct}% excess Crit (${Math.round(rawCritChance * 100)}% raw).`,
+    });
+  }
+
+  // 4. CRIT MULTIPLIER (Aditivo + Multiplicador final de Mutación):
+  // (1 + 0.25 [base] + Pasivas/Sinergias + Rasgos + MainStat_CritDMG_Acc + Buffs) × Mult_Crítico_Mutación (Genio x1.25 / Flor x1.15)
   const additiveCritTotal =
     1 +
     unit.critDmg +
     innateCritDmg +
     traitCritDmg +
     accessoryMainCritDmg +
-    effectiveTeamCritDmg;
-  const critMultiplier = additiveCritTotal * mutation.critDmgMult;
+    effectiveAllyCritDmg;
+  const critMultiplier = Math.max(1, additiveCritTotal * mutation.critDmgMult);
 
-  // 6. DPS & BOSS DAMAGE (aplicado DESPUÉS de calcular críticos)
+  // 5. DPS & BOSS DAMAGE (aplicado DESPUÉS de calcular críticos; 0 DPS directo para unidades que no atacan)
   const hitAccuracy = 1 - scenario.basicAttackMissRate;
-  const rawDps = finalSpa > 0 ? (finalDmg / finalSpa) * hitAccuracy : 0;
+  const rawDps = isNonAttacking ? 0 : finalSpa > 0 ? (finalDmg / finalSpa) * hitAccuracy : 0;
   const expectedCritFactor = 1 + finalCritChance * (critMultiplier - 1);
-  const effectiveCritDps = rawDps * expectedCritFactor;
-  const bossDmgBonus = traitBossDmg + accessoryBossBonus;
-  const bossDps = effectiveCritDps * (1 + bossDmgBonus);
+  const effectiveCritDps = isNonAttacking ? 0 : rawDps * expectedCritFactor;
+  const bossDmgBonus = traitBossDmg + accessoryBossBonus + innateBossDmg;
+  const bossDps = isNonAttacking ? 0 : effectiveCritDps * (1 + bossDmgBonus);
 
-  // 7. ABILITY COOLDOWN REDUCTION:
+  if (unit.displayName === 'Griffith') {
+    passiveNotes.push('No ataca en forma base (0 DPS directo) · Aplica Brand of Sacrifice (+15% DMG recibido)');
+    capAlerts.push({
+      code: 'non_attacking_griffith',
+      es: 'Griffith base NO ataca (0 DPS directo): evoluciona a Griffith (Light) o Griffith (Femto).',
+      en: 'Base Griffith CANNOT attack (0 direct DPS): evolve to Griffith (Light) or Griffith (Femto).',
+    });
+  } else if (unit.displayName === 'Sae') {
+    const extraPasses = Math.floor(finalCritChance / 0.5);
+    const flowAtkSpdPct = Math.floor(finalCritChance / 0.25) * 10;
+    passiveNotes.push(
+      `Soporte pasador (0 DPS directo) · Flow State: +${extraPasses} pase(s) extra y +${flowAtkSpdPct}% ATK Speed propio`,
+    );
+    capAlerts.push({
+      code: 'non_attacking_sae',
+      es: `Sae no ataca enemigos (0 DPS directo): aporta World-Class Assist (+${extraPasses} pase extra con ${Math.round(finalCritChance * 100)}% Crit).`,
+      en: `Sae does not attack enemies (0 direct DPS): provides World-Class Assist (+${extraPasses} extra pass at ${Math.round(finalCritChance * 100)}% Crit).`,
+    });
+  }
+
+  // 6. ABILITY COOLDOWN REDUCTION:
   // min(50%, Rasgo_CD + SubStat_AbilityCD) + Mutación_CD (Reconocido 15% / Astral 10%) → tope total 65%
-  const cappedBaseAbilityCd = Math.min(0.5, traitAbilityCd + accessorySubAbilityCd);
+  const rawBaseAbilityCdr = traitAbilityCd + accessorySubAbilityCd;
+  const cappedBaseAbilityCd = Math.min(0.5, rawBaseAbilityCdr);
   const abilityCdr = Math.min(0.65, cappedBaseAbilityCd + mutation.abilityCdBonus);
+
+  if (rawBaseAbilityCdr > 0.505) {
+    capAlerts.push({
+      code: 'abcd_precap',
+      es: `Tope de Ability CDR (50% base): Rasgos + SubStats suman ${Math.round(rawBaseAbilityCdr * 100)}% (solo Reconocido/Astral rompen el 50% hasta 65%).`,
+      en: `Ability CDR cap (50% base): Traits + SubStats total ${Math.round(rawBaseAbilityCdr * 100)}% (only Honored/Astral exceed 50% up to 65%).`,
+    });
+  }
 
   const dotBonusPct = Math.round(accessorySubDot * 100);
 
@@ -425,13 +667,17 @@ export function calculateSlotDps(
     unit,
     finalDmg,
     finalSpa,
+    rawCritChance,
     finalCritChance,
+    critCap,
     critMultiplier,
     abilityCdr,
+    rawBaseAbilityCdr,
     bossDmgBonus,
     rawDps,
     effectiveCritDps,
     bossDps,
+    nonAttacking: isNonAttacking,
     dotBonusPct,
     starMult,
     mutationDmgMult: mutation.dmgMult,
@@ -439,6 +685,8 @@ export function calculateSlotDps(
     elementalMult,
     elementalNote,
     scenarioNotes,
+    passiveNotes,
+    capAlerts,
     setBonusActive,
     exclusiveActive,
     threeStarUnlocked: slot.starLevel >= 3 && Boolean(unit.threeStarPassive),
@@ -457,7 +705,7 @@ const KNOWN_BOND_PAIRS: { a: string; b: string; label: string; effect: string }[
     a: 'Naruto (Six Path)',
     b: 'Sasuke (Susanoo)',
     label: 'Naruto (Six Path) + Sasuke (Susanoo)',
-    effect: '+10% DMG para ambos.',
+    effect: '+10% DMG para ambos (aplicado en calculadora).',
   },
   {
     a: 'Frieren',
@@ -470,7 +718,7 @@ const KNOWN_BOND_PAIRS: { a: string; b: string; label: string; effect: string }[
     a: 'Levi',
     b: 'Mikasa',
     label: 'Levi + Mikasa',
-    effect: 'Levi gana +50% Boss DMG; Mikasa acumula hasta +50% ATK Speed.',
+    effect: 'Levi gana +50% Boss DMG (aplicado en calculadora); Mikasa acumula hasta +50% ATK Speed.',
   },
   {
     a: 'Rin',
@@ -482,7 +730,7 @@ const KNOWN_BOND_PAIRS: { a: string; b: string; label: string; effect: string }[
     a: 'Shidou Ryusei',
     b: 'Sae',
     label: 'Shidou + Sae',
-    effect: 'Pase único de Sae: +70,000% DMG, +125,000% Boss DMG y +10% Crit; Shidou aplica +30% Broken al hacer Crit.',
+    effect: 'Shidou gana +30% Crit Chance (aplicado en calculadora) y aplica +30% Broken al hacer Crit; pase único de Sae (+70,000% DMG / +125,000% Boss DMG).',
   },
   {
     a: 'Eren',
@@ -531,12 +779,12 @@ export function calculateTeamDps(
   const scenario =
     BATTLE_SCENARIOS.find((s) => s.id === scenarioConfig.scenarioId) || BATTLE_SCENARIOS[0];
   const unitById = new Map(db.units.map((u) => [u.id, u]));
-  const activeUnits = slots
-    .map((s) => ({ slot: s, unit: unitById.get(s.unitId) }))
-    .filter((x): x is { slot: TeamSlotConfig; unit: UnitRecord } => Boolean(x.unit));
+  const activeEntries = slots
+    .map((slot, index) => ({ slot, index, unit: unitById.get(slot.unitId) }))
+    .filter((x): x is { slot: TeamSlotConfig; index: number; unit: UnitRecord } => Boolean(x.unit));
 
   const factionUnits = new Map<string, Set<string>>();
-  for (const { unit } of activeUnits) {
+  for (const { unit } of activeEntries) {
     for (const f of unit.factions) {
       if (!factionUnits.has(f)) factionUnits.set(f, new Set());
       factionUnits.get(f)!.add(unit.displayName);
@@ -563,90 +811,310 @@ export function calculateTeamDps(
   }
   synergies.sort((a, b) => Number(b.active) - Number(a.active) || b.count - a.count);
 
-  let teamDmgBonusPct = 0;
-  let teamMagicalBonusPct = 0;
-  let teamSpaReductionPct = 0;
-  let teamCritChanceBonus = 0;
-  let teamCritDmgBonus = 0;
-  const teamBuffNotes: string[] = [];
+  const hasFactionSynergy = (f: string) =>
+    (factionUnits.get(f)?.size || 0) >= 3 ||
+    (f === "Adventurer's Party" && (factionUnits.get("Adventurer’s Party")?.size || 0) >= 3);
 
-  const advActive = (factionUnits.get("Adventurer’s Party")?.size || 0) >= 3;
-  const egoistActive = (factionUnits.get('Egoist')?.size || 0) >= 3;
+  const advActive = hasFactionSynergy("Adventurer's Party");
+  const egoistActive = hasFactionSynergy('Egoist');
+  const egoistCountOnField = activeEntries.filter((e) => e.unit.factions.includes('Egoist')).length;
+  const soulReaperActive = hasFactionSynergy('Soul Reaper');
+  const quincyActive = hasFactionSynergy('Quincy Blood');
+  const team7Active = hasFactionSynergy('Team 7');
+  const levelingActive = hasFactionSynergy('Leveling');
+  const villainActive = hasFactionSynergy('Villain Association');
+  const crossoverActive = hasFactionSynergy('Crossover');
 
-  const seenAuraUnits = new Set<string>();
-  for (const { slot, unit } of activeUnits) {
-    if (seenAuraUnits.has(unit.displayName)) continue;
-    seenAuraUnits.add(unit.displayName);
-
-    if (unit.displayName === 'Hatsune Miku') {
-      const bonus = 0.1 + Math.min(slot.starLevel, 5) * 0.02;
-      teamDmgBonusPct += bonus;
-      teamBuffNotes.push(`Hatsune Miku (${getStarLabel(slot.starLevel)}): +${Math.round(bonus * 100)}% ATK al equipo`);
-    }
-    if (unit.displayName === 'Kasane Teto') {
-      teamDmgBonusPct += 0.15;
-      teamSpaReductionPct += 0.1;
-      teamBuffNotes.push('Kasane Teto: +15% ATK y -10% SPA al equipo');
-    }
-    if (unit.displayName === 'Megumin') {
-      const bonus = advActive ? 0.2 : 0.1;
-      teamMagicalBonusPct += bonus;
-      teamBuffNotes.push(
-        `Megumin: +${Math.round(bonus * 100)}% DMG a unidades Magical${advActive ? ' (Sinergia Adventurer)' : ''}`,
-      );
-    }
-    if (unit.displayName === 'Aqua') {
-      const bonus = advActive ? 0.1 : 0.05;
-      teamSpaReductionPct += bonus;
-      teamBuffNotes.push(
-        `Aqua: -${Math.round(bonus * 100)}% SPA al equipo${advActive ? ' (Sinergia Adventurer)' : ''}`,
-      );
-    }
-    if (unit.displayName === 'Kazuma') {
-      const bonus = advActive ? 0.1 : 0.05;
-      teamCritChanceBonus += bonus;
-      teamBuffNotes.push(
-        `Kazuma: +${Math.round(bonus * 100)}% Crit Chance al equipo${advActive ? ' (Sinergia Adventurer)' : ''}`,
-      );
-    }
-    if (unit.displayName === 'Ness') {
-      teamCritChanceBonus += 0.15;
-      teamBuffNotes.push('Ness (max stacks): +15% Crit Chance al equipo');
-    }
-    if (unit.displayName === 'Griffith (Light)') {
-      teamCritChanceBonus += 0.05;
-      teamCritDmgBonus += 0.35;
-      teamBuffNotes.push('Griffith (Light): +35% Crit DMG y +5% Crit Chance a adyacentes');
-    }
-    if (unit.displayName === 'Joker') {
-      teamDmgBonusPct += 0.05;
-      teamCritDmgBonus += 0.15;
-      teamBuffNotes.push('Joker: +5% DMG y hasta +15% Crit DMG al equipo');
-    }
-  }
-
-  if (egoistActive) {
-    teamDmgBonusPct += 0.25;
-    teamBuffNotes.push('Sinergia Egoist (3+): +10% a +50% DMG al mismo objetivo');
-  }
-
-  const teamNames = new Set(activeUnits.map((x) => x.unit.displayName));
+  const teamNames = new Set(activeEntries.map((x) => x.unit.displayName));
   const bonds: ActiveTeamBond[] = KNOWN_BOND_PAIRS.filter(
     (bp) => teamNames.has(bp.a) && teamNames.has(bp.b),
   ).map((bp) => ({ pair: bp.label, effect: bp.effect }));
 
+  // Build global aura notes & summary metrics
+  let teamDmgBonusPct = 0;
+  let teamSpaReductionPct = 0;
+  let teamAtkSpeedBonusPct = 0;
+  let teamCritChanceBonus = 0;
+  let teamCritDmgBonus = 0;
+  const teamBuffNotes: string[] = [];
+
+  // Track unique aura sources by unit.id (prevents stacking duplicate copies of the same unit)
+  const seenAuraIds = new Set<string>();
+  const mikuEntry = activeEntries.find((e) => e.unit.displayName === 'Hatsune Miku');
+  const tetoEntry = activeEntries.find((e) => e.unit.displayName === 'Kasane Teto');
+  const meguminEntry = activeEntries.find((e) => e.unit.displayName === 'Megumin');
+  const aquaEntry = activeEntries.find((e) => e.unit.displayName === 'Aqua');
+  const kazumaEntry = activeEntries.find((e) => e.unit.displayName === 'Kazuma');
+  const nessEntry = activeEntries.find((e) => e.unit.displayName === 'Ness');
+  const jokerPhantomEntries = activeEntries.filter((e) => e.unit.displayName === 'Joker (Phantom)');
+  const griffithLightEntries = activeEntries.filter((e) => e.unit.displayName === 'Griffith (Light)');
+  const danteEntry = activeEntries.find((e) => e.unit.displayName === 'Dante');
+  const uryuEntry = activeEntries.find((e) => e.unit.displayName === 'Uryu');
+  const sakuraEntry = activeEntries.find((e) => e.unit.displayName === 'Sakura');
+
+  const mikuDmgBonus = mikuEntry
+    ? 0.1 + Math.max(0, Math.min(mikuEntry.slot.starLevel, 10)) * 0.02
+    : 0;
+  if (mikuEntry) {
+    seenAuraIds.add(mikuEntry.unit.id);
+    teamDmgBonusPct += mikuDmgBonus;
+    teamBuffNotes.push(
+      `Hatsune Miku (${getStarLabel(mikuEntry.slot.starLevel)}): +${Math.round(mikuDmgBonus * 100)}% ATK a aliados`,
+    );
+  }
+  if (tetoEntry) {
+    seenAuraIds.add(tetoEntry.unit.id);
+    teamDmgBonusPct += 0.15;
+    teamAtkSpeedBonusPct += 0.1;
+    teamBuffNotes.push('Kasane Teto: +15% ATK y +10% ATK Speed a aliados');
+  }
+  const meguminBonus = meguminEntry ? (advActive ? 0.2 : 0.1) : 0;
+  if (meguminEntry) {
+    seenAuraIds.add(meguminEntry.unit.id);
+    teamBuffNotes.push(
+      `Megumin: +${Math.round(meguminBonus * 100)}% DMG a unidades Magical${advActive ? " (Sinergia Adventurer's Party)" : ''}`,
+    );
+  }
+  const aquaBonus = aquaEntry ? (advActive ? 0.1 : 0.05) : 0;
+  if (aquaEntry) {
+    seenAuraIds.add(aquaEntry.unit.id);
+    teamSpaReductionPct += aquaBonus;
+    teamBuffNotes.push(
+      `Aqua: -${Math.round(aquaBonus * 100)}% SPA al equipo${advActive ? " (Sinergia Adventurer's Party)" : ''}`,
+    );
+  }
+  const kazumaBonus = kazumaEntry ? (advActive ? 0.1 : 0.05) : 0;
+  if (kazumaEntry) {
+    seenAuraIds.add(kazumaEntry.unit.id);
+    teamCritChanceBonus += kazumaBonus;
+    teamBuffNotes.push(
+      `Kazuma: +${Math.round(kazumaBonus * 100)}% Crit Chance al equipo${advActive ? " (Sinergia Adventurer's Party)" : ''}`,
+    );
+  }
+  if (nessEntry) {
+    seenAuraIds.add(nessEntry.unit.id);
+    teamCritChanceBonus += 0.15;
+    teamBuffNotes.push('Ness (max stacks): +15% Crit Chance al equipo');
+  }
+  if (jokerPhantomEntries.length > 0) {
+    teamDmgBonusPct += 0.05;
+    teamCritDmgBonus += 0.15;
+    teamBuffNotes.push(
+      `Joker (Phantom): +5% DMG y hasta +15% Crit DMG a aliados${crossoverActive ? ' · Sinergia: +5% ATK Speed y +5% Crit a adyacentes' : ''}`,
+    );
+  }
+  if (griffithLightEntries.length > 0) {
+    teamBuffNotes.push('Griffith (Light): +35% Crit DMG y +5% Crit Chance a los aliados adyacentes (slots vecinos)');
+  }
+  if (danteEntry && crossoverActive) {
+    teamDmgBonusPct += 0.1;
+    teamBuffNotes.push('Dante (Sinergia Crossover Jackpot!, max stacks): hasta +10% DMG a aliados');
+  }
+  if (egoistActive) {
+    teamBuffNotes.push(
+      `Sinergia Egoist (3+): +25% DMG promedio (+10% a +50%) solo a unidades Egoist · Rin +${egoistCountOnField * 5}% DMG y +${egoistCountOnField * 10}% Crit DMG`,
+    );
+  }
+  if (uryuEntry && quincyActive) {
+    teamBuffNotes.push('Uryu (Sinergia Quincy Blood): +10% ATK Speed a aliados Quincy Blood (+5% a sí mismo)');
+  }
+  if (sakuraEntry && team7Active) {
+    teamBuffNotes.push('Sakura (Sinergia Team 7): +25% Crit DMG a todas las unidades Team 7');
+  }
+
+  // Evaluate each slot with exact per-slot ally, adjacency, synergy, and bond bonuses
   const results: SlotDpsResult[] = [];
-  for (const s of slots) {
+  for (let i = 0; i < slots.length; i++) {
+    const s = slots[i];
+    const unit = unitById.get(s.unitId);
+    if (!unit) continue;
+
+    const leftNeighbor = i > 0 ? unitById.get(slots[i - 1].unitId) : undefined;
+    const rightNeighbor = i < slots.length - 1 ? unitById.get(slots[i + 1].unitId) : undefined;
+    const isAdjacentTo = (name: string) =>
+      leftNeighbor?.displayName === name || rightNeighbor?.displayName === name;
+
+    // 1) Ally-sourced buffs (excluding self for ally-only passives like Miku/Teto/Griffith Light)
+    const unitImmuneToAllyBuffs = /unable to be affected by any ally buffs/i.test(unit.rawDesc);
+    let slotAllyDmg = 0;
+    let slotAllySpaRed = 0;
+    let slotAllyAtkSpd = 0;
+    let slotAllyCrit = 0;
+    let slotAllyCritDmg = 0;
+    const slotNotes: string[] = [];
+
+    if (!unitImmuneToAllyBuffs) {
+      if (mikuEntry && unit.displayName !== 'Hatsune Miku') {
+        slotAllyDmg += mikuDmgBonus;
+      }
+      if (tetoEntry && unit.displayName !== 'Kasane Teto') {
+        slotAllyDmg += 0.15;
+        slotAllyAtkSpd += 0.1;
+      }
+      if (aquaEntry) {
+        slotAllySpaRed += aquaBonus;
+      }
+      if (kazumaEntry) {
+        slotAllyCrit += kazumaBonus;
+      }
+      if (nessEntry) {
+        slotAllyCrit += 0.15;
+      }
+      if (jokerPhantomEntries.length > 0 && unit.displayName !== 'Joker (Phantom)') {
+        slotAllyDmg += 0.05;
+        slotAllyCritDmg += 0.15;
+      }
+      if (danteEntry && crossoverActive && unit.displayName !== 'Dante') {
+        slotAllyDmg += 0.1;
+      }
+      if (isAdjacentTo('Griffith (Light)') && unit.displayName !== 'Griffith (Light)') {
+        slotAllyCrit += 0.05;
+        slotAllyCritDmg += 0.35;
+        slotNotes.push('Adyacente a Griffith (Light): +5% Crit, +35% Crit DMG');
+      }
+      if (crossoverActive && isAdjacentTo('Joker (Phantom)') && unit.displayName !== 'Joker (Phantom)') {
+        slotAllyAtkSpd += 0.05;
+        slotAllyCrit += 0.05;
+        slotNotes.push('Adyacente a Joker (Phantom): +5% ATK Speed, +5% Crit');
+      }
+      if (uryuEntry && quincyActive && unit.factions.includes('Quincy Blood') && unit.displayName !== 'Uryu') {
+        slotAllyAtkSpd += 0.1;
+        slotNotes.push('Sinergia Quincy Blood (Uryu): +10% ATK Speed');
+      }
+      if (sakuraEntry && team7Active && unit.factions.includes('Team 7') && unit.displayName !== 'Sakura') {
+        slotAllyCritDmg += 0.25;
+        slotNotes.push('Sinergia Team 7 (Sakura): +25% Crit DMG');
+      }
+    }
+
+    // 2) Self synergies, bonds, and adjacency passives
+    let selfDmg = 0;
+    let selfSpaRed = 0;
+    let selfAtkSpd = 0;
+    let selfCrit = 0;
+    let selfCritDmg = 0;
+    let selfBossDmg = 0;
+
+    // Egoist synergy applies ONLY to Egoist units
+    if (egoistActive && unit.factions.includes('Egoist')) {
+      if (unit.displayName === 'Rin') {
+        selfDmg += 0.05 * egoistCountOnField;
+        selfCritDmg += 0.1 * egoistCountOnField;
+        slotNotes.push(
+          `Sinergia Egoist (${egoistCountOnField} en campo): +${egoistCountOnField * 5}% DMG, +${egoistCountOnField * 10}% Crit DMG`,
+        );
+      } else if (unit.displayName !== 'Sae') {
+        selfDmg += 0.25;
+        slotNotes.push('Sinergia Egoist: +25% DMG promedio (+10% a +50%)');
+      }
+    }
+
+    // Rin Destroyer Mode passive (Egoist allies on both sides)
+    if (
+      unit.displayName === 'Rin' &&
+      leftNeighbor?.factions.includes('Egoist') &&
+      rightNeighbor?.factions.includes('Egoist')
+    ) {
+      selfDmg += 0.2;
+      selfCritDmg += 0.1;
+      slotNotes.push('Destroyer Mode (2 Egoist adyacentes): +20% DMG, +10% Crit DMG');
+    }
+
+    // Cid ("Atomic") Passive 1 (both adjacent allies are Magical)
+    if (
+      unit.displayName === 'Cid' &&
+      leftNeighbor?.damageType === 'MAGICAL' &&
+      rightNeighbor?.damageType === 'MAGICAL'
+    ) {
+      selfDmg += 0.15;
+      slotNotes.push('Pasiva Atomic (2 Magical adyacentes): +15% DMG');
+    }
+
+    // Soul Reaper synergy — Ichigo (Bloodchains)
+    if (soulReaperActive && unit.displayName === 'Ichigo (Bloodchains)') {
+      selfDmg += 0.25;
+      selfSpaRed += 0.1;
+      slotNotes.push('Sinergia Soul Reaper: +25% DMG, -10% SPA');
+    }
+
+    // Quincy Blood synergy — Uryu self
+    if (quincyActive && unit.displayName === 'Uryu') {
+      selfAtkSpd += 0.05;
+      slotNotes.push('Sinergia Quincy Blood: +5% ATK Speed');
+    }
+
+    // Team 7 synergies
+    if (team7Active) {
+      if (unit.displayName === 'Kakashi') {
+        selfSpaRed += 0.2;
+        slotNotes.push('Sinergia Team 7: -20% SPA');
+      } else if (unit.displayName === 'Naruto') {
+        selfAtkSpd += 0.05;
+        slotNotes.push('Sinergia Team 7: +5% ATK Speed');
+      } else if (unit.displayName === 'Sasuke (Susanoo)') {
+        selfCrit += 0.1;
+        slotNotes.push('Sinergia Team 7: +10% Crit Chance');
+      } else if (unit.displayName === 'Sakura') {
+        selfDmg += 0.025;
+        selfAtkSpd += 0.025;
+        selfCritDmg += 0.25;
+        slotNotes.push('Sinergia Team 7: +2.5% DMG, +2.5% ATK Speed, +25% Crit DMG');
+      }
+    }
+
+    // Leveling synergy — Esil
+    if (levelingActive && unit.displayName === 'Esil') {
+      selfSpaRed += 0.15;
+      slotNotes.push('Sinergia Leveling: -15% SPA');
+    }
+
+    // Villain Association synergy — Sonic
+    if (villainActive && unit.displayName === 'Sonic') {
+      selfCrit += 0.2;
+      slotNotes.push('Sinergia Villain Association: +20% Crit Chance');
+    }
+
+    // Deterministic Bonds
+    if (
+      (unit.displayName === 'Naruto (Six Path)' && teamNames.has('Sasuke (Susanoo)')) ||
+      (unit.displayName === 'Sasuke (Susanoo)' && teamNames.has('Naruto (Six Path)'))
+    ) {
+      selfDmg += 0.1;
+      slotNotes.push('Bond Naruto + Sasuke: +10% DMG');
+    }
+    if (unit.displayName === 'Levi' && teamNames.has('Mikasa')) {
+      selfBossDmg += 0.5;
+      slotNotes.push('Bond Levi + Mikasa: +50% Boss DMG');
+    }
+    if (unit.displayName === 'Shidou Ryusei' && teamNames.has('Sae')) {
+      selfCrit += 0.3;
+      slotNotes.push('Bond Shidou + Sae: +30% Crit Chance');
+    }
+
+    const hasTeamBuffers =
+      Boolean(mikuEntry || tetoEntry || aquaEntry || kazumaEntry || nessEntry || jokerPhantomEntries.length > 0) ||
+      Boolean(danteEntry && crossoverActive) ||
+      Boolean(griffithLightEntries.length > 0 && isAdjacentTo('Griffith (Light)'));
+
     const res = calculateSlotDps(
       s,
       db,
       calibration,
       {
-        dmgBonusPct: teamDmgBonusPct,
-        magicalBonusPct: teamMagicalBonusPct,
-        spaReductionPct: Math.min(teamSpaReductionPct, 0.45),
-        critChanceBonus: teamCritChanceBonus,
-        critDmgBonus: teamCritDmgBonus,
+        dmgBonusPct: slotAllyDmg,
+        magicalBonusPct: meguminBonus,
+        spaReductionPct: slotAllySpaRed,
+        attackSpeedBonus: slotAllyAtkSpd,
+        critChanceBonus: slotAllyCrit,
+        critDmgBonus: slotAllyCritDmg,
+        ignoredAllyBuffs: unitImmuneToAllyBuffs && hasTeamBuffers,
+        selfDmgBonusPct: selfDmg,
+        selfSpaReductionPct: selfSpaRed,
+        selfAttackSpeedBonus: selfAtkSpd,
+        selfCritChanceBonus: selfCrit,
+        selfCritDmgBonus: selfCritDmg,
+        selfBossDmgBonus: selfBossDmg,
+        slotNotes,
       },
       scenarioConfig,
     );
@@ -660,7 +1128,8 @@ export function calculateTeamDps(
     totalBossDps: results.reduce((acc, r) => acc + r.bossDps, 0),
     teamBuffNotes,
     teamDmgBonusPct,
-    teamSpaReductionPct: Math.min(teamSpaReductionPct, 0.45),
+    teamSpaReductionPct,
+    teamAtkSpeedBonusPct,
     teamCritChanceBonus,
     teamCritDmgBonus,
     synergies,

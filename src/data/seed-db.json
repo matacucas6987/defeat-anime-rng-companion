@@ -4,7 +4,7 @@
     "boardName": "DEFEAT ANIME RNG | Official Trello",
     "shortLink": "796b8LJh",
     "dateLastActivity": "2026-12-01T23:46:03.975Z",
-    "parsedAt": "2026-12-02T05:04:08.934Z",
+    "parsedAt": "2026-12-05T02:58:14.941Z",
     "rawCardCount": 453,
     "openCardCount": 426,
     "archivedCardCount": 27,
@@ -55,9 +55,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad79a9fd6122095a3cad40/attachments/6aad79a9fd6122095a3cad57/previews/6aad79aafd6122095a3cadb3/download/image.webp",
       "archived": true,
       "auditWarnings": [],
@@ -113,16 +113,23 @@
       "bonds": [],
       "synergyName": "The Pillars",
       "synergyEffect": "Enemies struck by String Performance become 5% Vulnerable until String Performance ends (not stackable)",
+      "synergies": [
+        {
+          "name": "The Pillars",
+          "effect": "Enemies struck by String Performance become 5% Vulnerable until String Performance ends (not stackable)"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
+        "AoE / Wave Clear",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04ff0092af274e946163/attachments/6b0241c9f85c06924d5b526b/previews/6b0241c9f85c06924d5b527e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -177,6 +184,12 @@
       "bonds": [],
       "synergyName": "Funeral Parlor",
       "synergyEffect": "If Uhato confirms a takedown on an enemy with any Pyro stacks, transfer those stacks to the nearest enemy with no Pyro stacks",
+      "synergies": [
+        {
+          "name": "Funeral Parlor",
+          "effect": "If Uhato confirms a takedown on an enemy with any Pyro stacks, transfer those stacks to the nearest enemy with no Pyro stacks"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
@@ -187,6 +200,7 @@
         "DoT (Burn/Bleed)",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6b04dfd8c7d2653deab9e82c/attachments/6b0a4d20f5bd1d9bb4e7c16e/previews/6b0a4d21f5bd1d9bb4e7c190/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -226,8 +240,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74c3067f1029337258e53/attachments/6aa759c5e5999374ddb79e8e/previews/6aa759c6e5999374ddb79e95/download/image_2026-09-13_221946456.webp",
       "archived": true,
       "auditWarnings": [],
@@ -277,6 +292,12 @@
       "bonds": [],
       "synergyName": "Mysterious Marking",
       "synergyEffect": "After defeating an enemy, Wind gains 25% ATK Speed for 5s",
+      "synergies": [
+        {
+          "name": "Mysterious Marking",
+          "effect": "After defeating an enemy, Wind gains 25% ATK Speed for 5s"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
@@ -286,6 +307,9 @@
         "name": "Wind (Marked)",
         "dmg": 1600000,
         "spa": 6.5,
+        "dmgBonusPct": 0.2,
+        "critChanceBonus": 0.2,
+        "critDmgBonus": 0.2,
         "ability": "Wind (Marked) focuses in on the closest enemy to the base and performs Cold Mountain Wind on them",
         "passives": [
           "Wind (Marked) focuses in and activates his Slayer Mark",
@@ -299,6 +323,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04f31c9ce54163f3390e/attachments/6b003b9ff856ea63238390da/previews/6b003b9ff856ea63238390ed/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -361,6 +386,12 @@
       "bonds": [],
       "synergyName": "The Pillars",
       "synergyEffect": "When Blaze uses Ninth Form: Rengoku, all allied units gain +10% DMG for 60s",
+      "synergies": [
+        {
+          "name": "The Pillars",
+          "effect": "When Blaze uses Ninth Form: Rengoku, all allied units gain +10% DMG for 60s"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
@@ -369,8 +400,15 @@
       "roleTags": [
         "Boss Killer",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "Support / Buff",
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "self_debuff",
+          "es": "Ninth Form: Rengoku aplica auto-stun de 999s (indispelable e inesquivable). Ablaze tope 3 cargas.",
+          "en": "Ninth Form: Rengoku self-stuns for 999s (undispellable & undodgeable). Ablaze stacks cap at 3."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6b003bb910c5cc8cb85f26b3/attachments/6b0248d19e0a9848f55709de/previews/6b0248d19e0a9848f5570a59/download/image.webp",
       "archived": false,
@@ -416,15 +454,21 @@
       ],
       "synergyName": "10 Year Journey",
       "synergyEffect": "If there are at least 3 unique Elf Journey units active, Elf Mage also casts two bolts of Judradjim alongside her basic attack, each dealing 33% of her damage and ignoring shields.",
+      "synergies": [
+        {
+          "name": "10 Year Journey",
+          "effect": "If there are at least 3 unique Elf Journey units active, Elf Mage also casts two bolts of Judradjim alongside her basic attack, each dealing 33% of her damage and ignoring shields."
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f432c4d473b906a27d72"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74cbc0869caabcbef2c36/attachments/6ae75330ab5ff23db1be616d/previews/6ae75331ab5ff23db1be6228/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -482,10 +526,14 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Boss Killer",
-        "CC / Freeze / Stun",
-        "Summoner",
-        "Crit Scaler"
+        "Boss Killer"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Titan Killer: cada jefe derrotado extiende +10s (tope 60s simultáneos).",
+          "en": "Titan Killer: Each Boss kill extends duration by +10s (cap 60s at once)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ad7db2b25a66471a9bc5446/attachments/6ae753a7fe6792872cdea596/previews/6ae753a7fe6792872cdea622/download/image.webp",
       "archived": false,
@@ -538,6 +586,12 @@
       ],
       "synergyName": "Egoist",
       "synergyEffect": "If there are at least 3 unique Egoist units active, for every Egoist on the field Run gains +5% DMG and +10% Crit DMG",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "If there are at least 3 unique Egoist units active, for every Egoist on the field Run gains +5% DMG and +10% Crit DMG"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
@@ -548,6 +602,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada1663f419d047401d4823/attachments/6ae753b66c2eeff1b396db45/previews/6ae753b66c2eeff1b396db58/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -589,6 +644,12 @@
       "bonds": [],
       "synergyName": "Tsukuyomi",
       "synergyEffect": "If there are at least 3 unique Cursed Clan units active, attacking an enemy 5 times applies Tsukuyomi, freezing it for 2 seconds and causing it to take +25% damage for the duration (25s cooldown per enemy - every placed Itachi shares the same 5-hit counter on a given enemy)",
+      "synergies": [
+        {
+          "name": "Tsukuyomi",
+          "effect": "If there are at least 3 unique Cursed Clan units active, attacking an enemy 5 times applies Tsukuyomi, freezing it for 2 seconds and causing it to take +25% damage for the duration (25s cooldown per enemy - every placed Itachi shares the same 5-hit counter on a given enemy)"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -597,9 +658,9 @@
       "roleTags": [
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad9326f52b615eafdf63ca/attachments/6ae753c4c973bbfac05eee8f/previews/6ae753c4c973bbfac05eeea2/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -618,7 +679,7 @@
       "element": "Fire",
       "damageType": "MAGICAL",
       "factions": [
-        "Adventurer’s Party"
+        "Adventurer's Party"
       ],
       "obtainable": true,
       "obtainMethods": [
@@ -641,6 +702,12 @@
       "bonds": [],
       "synergyName": "Adventurer's Party",
       "synergyEffect": "If there are at least 3 members of the adventurer's party present, boost Explosive Boost to 20%.",
+      "synergies": [
+        {
+          "name": "Adventurer's Party",
+          "effect": "If there are at least 3 members of the adventurer's party present, boost Explosive Boost to 20%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a720aac633f37ba18f5"
       ],
@@ -648,8 +715,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74e110e931b1a6b4e34cd/attachments/6ae753e695820821c59e083c/previews/6ae753e695820821c59e0870/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -700,9 +768,9 @@
       "roleTags": [
         "Support / Buff",
         "CC / Freeze / Stun",
-        "Summoner",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74e61aa6db6006d6c8a3d/attachments/6ae753fa2b7edf6dbff3229a/previews/6ae753fa2b7edf6dbff322d5/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -745,15 +813,21 @@
       "bonds": [],
       "synergyName": "True Bankai",
       "synergyEffect": "If there are at least 3 Soul Reapers placed, assisting in killing enemies whilst Fire Bankai is active revives enemies at 50% HP.",
+      "synergies": [
+        {
+          "name": "True Bankai",
+          "effect": "If there are at least 3 Soul Reapers placed, assisting in killing enemies whilst Fire Bankai is active revives enemies at 50% HP."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74f00d25a443b02516fea/attachments/6ae753d7640f98f3e8fff332/previews/6ae753d7640f98f3e8fff345/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -794,9 +868,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74caaa746d38e1c75a32f/attachments/6ae75321691c96c034fd49ce/previews/6ae75322691c96c034fd4aaa/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -845,6 +919,12 @@
       ],
       "synergyName": "Shadow Army",
       "synergyEffect": "Shaman's attacks apply 3 stacks of Spirit Burn to hit enemies, each dealing 10% DMG",
+      "synergies": [
+        {
+          "name": "Shadow Army",
+          "effect": "Shaman's attacks apply 3 stacks of Spirit Burn to hit enemies, each dealing 10% DMG"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -853,9 +933,9 @@
       "roleTags": [
         "DoT (Burn/Bleed)",
         "Support / Buff",
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6af5c924872950c24843c626/attachments/6af90b9aa4cda37c935a775e/previews/6af90b9aa4cda37c935a7771/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -906,7 +986,13 @@
       "threeStarPassive": "Each time Snake strikes an enemy, his snake Kaburamaru analyzes them and grants Snake +10% Crit Chance against that enemy. This resets upon attacking a new enemy, or being attacked",
       "bonds": [],
       "synergyName": "The Pillars",
-      "synergyEffect": "Snake Coil gains additional effects",
+      "synergyEffect": "Snake Coil gains additional effects · Tiny AOE around the target · 100% DMG",
+      "synergies": [
+        {
+          "name": "The Pillars",
+          "effect": "Snake Coil gains additional effects · Tiny AOE around the target · 100% DMG"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
@@ -916,6 +1002,9 @@
         "name": "Snake (Marked)",
         "dmg": 570000,
         "spa": 6,
+        "dmgBonusPct": 0.2,
+        "critChanceBonus": 0.2,
+        "critDmgBonus": 0.2,
         "ability": "Snake (Marked)'s sword glows bright red, gaining new effects for a short period of time",
         "passives": [
           "Snake (Marked) focuses in and activates his Slayer Mark",
@@ -924,11 +1013,10 @@
         "threeStarPassive": "If Snake lands a Critical Hit, the ally to his left's next attack is also guaranteed to be a Critical Hit"
       },
       "roleTags": [
-        "Boss Killer",
-        "Support / Buff",
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04eba9b7d1ebc765df9d/attachments/6afd04eba9b7d1ebc765dfc3/previews/6afd04eca9b7d1ebc765e08d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -983,15 +1071,21 @@
       "bonds": [],
       "synergyName": "The Pillars",
       "synergyEffect": "Wisteria's \"Increases DMG taken from Insect by 3% per Wisteria\" effect also applies to all allied Slayer units",
+      "synergies": [
+        {
+          "name": "The Pillars",
+          "effect": "Wisteria's \"Increases DMG taken from Insect by 3% per Wisteria\" effect also applies to all allied Slayer units"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04a1025c8b0e69f740a4/attachments/6b0248ac232998b9c512736f/previews/6b0248ad232998b9c5127382/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1034,6 +1128,12 @@
       "bonds": [],
       "synergyName": "Horse Race Participant",
       "synergyEffect": "If there are at least 3 unique \"Ball Race\" units active, each Rotation stack grants +3% Attack Speed and +2% Crit Chance during Scan",
+      "synergies": [
+        {
+          "name": "Horse Race Participant",
+          "effect": "If there are at least 3 unique \"Ball Race\" units active, each Rotation stack grants +3% Attack Speed and +2% Crit Chance during Scan"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -1044,6 +1144,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6acd57bc93e9c6a367591b6d/attachments/6ae752507dfad34c5251e596/previews/6ae752507dfad34c5251e5a9/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1086,16 +1187,22 @@
       ],
       "bonds": [],
       "synergyName": "Sternritter",
-      "synergyEffect": "If there are at least 3 Quincy Blood units active, Bombardment now applies Reverb to the 3 extra targets",
+      "synergyEffect": "If there are at least 3 Quincy Blood units active, Bombardment now applies Reverb to the 3 extra targets · The next attack on the enemy deals +25% DMG (allies included)",
+      "synergies": [
+        {
+          "name": "Sternritter",
+          "effect": "If there are at least 3 Quincy Blood units active, Bombardment now applies Reverb to the 3 extra targets · The next attack on the enemy deals +25% DMG (allies included)"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa750f1dee37c14a9da8273/attachments/6ae75293b75ad1413b09f39b/previews/6ae75293b75ad1413b09f3ae/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1144,15 +1251,21 @@
       ],
       "synergyName": "Netrunner",
       "synergyEffect": "If there are at least 3 unique Choom units active, Moon now has a button to lock in the current status effect for Download",
+      "synergies": [
+        {
+          "name": "Netrunner",
+          "effect": "If there are at least 3 unique Choom units active, Moon now has a button to lock in the current status effect for Download"
+        }
+      ],
       "synergyGroupIds": [
         "6aebf1f9515d826cdbaeaca7"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aeca7b62c070a15bec0f941/attachments/6af07d9329f2dbcc33017d7a/previews/6af07d9429f2dbcc33017d8d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1192,6 +1305,12 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "If there are at least 3 unique Leveling units active, Flame Annihilation sets the whole zone on fire for 10 seconds. Every enemy in it takes 3 ticks of Burn, each dealing 60% of his damage (once per enemy).",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "If there are at least 3 unique Leveling units active, Flame Annihilation sets the whole zone on fire for 10 seconds. Every enemy in it takes 3 ticks of Burn, each dealing 60% of his damage (once per enemy)."
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -1199,10 +1318,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
-        "Summoner",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa7507ff8841a61860393ab/attachments/6ae75269919bfb716adcb81e/previews/6ae7526a919bfb716adcb831/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1256,6 +1374,12 @@
       "bonds": [],
       "synergyName": "Hollow’s Instinct",
       "synergyEffect": "If there are at least 3 Hollows placed, using Cero Doble with 7+ Doble Charge refunds 2 Doble Charge instantly",
+      "synergies": [
+        {
+          "name": "Hollow’s Instinct",
+          "effect": "If there are at least 3 Hollows placed, using Cero Doble with 7+ Doble Charge refunds 2 Doble Charge instantly"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -1263,9 +1387,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada1676c71e298233be7613/attachments/6ae7528672ade59ac9443fc8/previews/6ae7528672ade59ac9443fdb/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -1312,9 +1436,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa7504ab74a26ba1d712f0a/attachments/6ae752b3f8672b56ee7050da/previews/6ae752b3f8672b56ee7050ed/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1376,7 +1500,13 @@
       "threeStarPassive": "Each Bullet Bera shoots has a chance to have a different effect",
       "bonds": [],
       "synergyName": "Edgerunner",
-      "synergyEffect": "If there are at least 3 unique Choom units active, when Bera loads her gun with Explosive Bullets via Exploding Ammunition, the last bullet she shoots out has new effects",
+      "synergyEffect": "If there are at least 3 unique Choom units active, when Bera loads her gun with Explosive Bullets via Exploding Ammunition, the last bullet she shoots out has new effects · Huge AOE · 150% DMG · Leaves enemies Cauterized",
+      "synergies": [
+        {
+          "name": "Edgerunner",
+          "effect": "If there are at least 3 unique Choom units active, when Bera loads her gun with Explosive Bullets via Exploding Ammunition, the last bullet she shoots out has new effects · Huge AOE · 150% DMG · Leaves enemies Cauterized"
+        }
+      ],
       "synergyGroupIds": [
         "6aebf1f9515d826cdbaeaca7"
       ],
@@ -1385,9 +1515,9 @@
       "roleTags": [
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aeca75997f90d0ebb1860e6/attachments/6af07453272ca4f454ec7666/previews/6af07453272ca4f454ec7679/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1427,15 +1557,21 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa7508ae6db48d803f6994b/attachments/6ae75278682a67c420f60875/previews/6ae75279682a67c420f6088a/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1475,14 +1611,21 @@
       "bonds": [],
       "synergyName": "10 Year Journey",
       "synergyEffect": "If there are at least 3 unique Elf Journey units active, each basic attack performs 2 additional bonus attacks. Bonus attack damage is lowered by 33%",
+      "synergies": [
+        {
+          "name": "10 Year Journey",
+          "effect": "If there are at least 3 unique Elf Journey units active, each basic attack performs 2 additional bonus attacks. Bonus attack damage is lowered by 33%"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f432c4d473b906a27d72"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ab7f3de415d1073eecbdb1e/attachments/6ae7521c7babdb5e82ea182d/previews/6ae7521d7babdb5e82ea1840/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1529,6 +1672,12 @@
       "bonds": [],
       "synergyName": "S-Class Hero",
       "synergyEffect": "If there are at least 3 unique Hero Association units active, Psychic Suspension's Slam now does 150% DMG",
+      "synergies": [
+        {
+          "name": "S-Class Hero",
+          "effect": "If there are at least 3 unique Hero Association units active, Psychic Suspension's Slam now does 150% DMG"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -1536,8 +1685,14 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Psychic Suspension: +5% DMG recibido por enemigo suspendido (tope +50% DMG).",
+          "en": "Psychic Suspension: +5% DMG taken per suspended enemy (cap +50% DMG)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ae27f5e7418d0dd3b290c0a/attachments/6ae27f5e7418d0dd3b290c1e/previews/6ae27f5e7418d0dd3b290c25/download/image.webp",
       "archived": false,
@@ -1603,12 +1758,15 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Boss Killer",
-        "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
         "Support / Buff",
-        "CC / Freeze / Stun",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "no_attack",
+          "es": "Soporte pasador (no ataca enemigos): pasa a aliados; en Flow State gana +1 pase por cada 50% Crit y +10% ATK Speed por cada 25% Crit.",
+          "en": "Pure passer support (does not attack enemies): Passes to allies; Flow State adds +1 Ball per 50% Crit & +10% ATK Speed per 25% Crit."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ada165b67634edb66c94eb0/attachments/6ae752a7b97cc32362cfe3f7/previews/6ae752a8b97cc32362cfe40a/download/image.webp",
       "archived": false,
@@ -1654,6 +1812,12 @@
       "bonds": [],
       "synergyName": "Horse Race Participant",
       "synergyEffect": "If there are at least 3 unique \"Ball Race\" units active, Dino does +50% DMG to any bleeding enemy",
+      "synergies": [
+        {
+          "name": "Horse Race Participant",
+          "effect": "If there are at least 3 unique \"Ball Race\" units active, Dino does +50% DMG to any bleeding enemy"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -1661,9 +1825,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6acd80d3d1be2c1bb664808c/attachments/6ae7522b1868f920a5fe5b22/previews/6ae7522b1868f920a5fe5bb3/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1703,10 +1867,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Summoner",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74fb3bf087296e7e1008b/attachments/6ae7520104b4e00d226d8e59/previews/6ae7520104b4e00d226d8e7f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1756,6 +1919,12 @@
       "bonds": [],
       "synergyName": "Red Clouds",
       "synergyEffect": "If there are at least 3 unique Akatsuki units active, all Akatsuki units, including Shark, are granted +30% Crit Chance when attacking an enemy currently standing in a Water Jutsu Pool, or trapped in a Water Prison",
+      "synergies": [
+        {
+          "name": "Red Clouds",
+          "effect": "If there are at least 3 unique Akatsuki units active, all Akatsuki units, including Shark, are granted +30% Crit Chance when attacking an enemy currently standing in a Water Jutsu Pool, or trapped in a Water Prison"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -1766,6 +1935,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada0fc5484ac669b006ebd5/attachments/6ae7520e053564dfb2431a4d/previews/6ae7520e053564dfb2431a60/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1806,6 +1976,12 @@
       "bonds": [],
       "synergyName": "Sternritter",
       "synergyEffect": "If there are at least 3 Quincy Blood units active, UwU grants +10% ATK Speed to all Quincy Blood allies, and +5% ATK Speed to himself",
+      "synergies": [
+        {
+          "name": "Sternritter",
+          "effect": "If there are at least 3 Quincy Blood units active, UwU grants +10% ATK Speed to all Quincy Blood allies, and +5% ATK Speed to himself"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -1814,9 +1990,9 @@
       "roleTags": [
         "AoE / Wave Clear",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74fabb5b470394a99c7cf/attachments/6ae7523953c633b3493e500e/previews/6ae7523953c633b3493e502d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1858,15 +2034,11 @@
       "evolvesIntoIds": [
         "6aa74d367e96bffb1dd73ce8"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa74120995ee6da874c98fa",
-          "name": "Shadow"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75bcc326ae0ac41c1a1c4/attachments/6ae751bce772077224bb72db/previews/6ae751bce772077224bb7366/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1907,6 +2079,12 @@
       "bonds": [],
       "synergyName": "Egoist",
       "synergyEffect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%.",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
@@ -1915,6 +2093,7 @@
       "roleTags": [
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75bd8f282ed1e700fc5e6/attachments/6ae750ecc83e53a3d1960ac4/previews/6ae750ecc83e53a3d1960b0c/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -1953,16 +2132,11 @@
       "evolvesIntoIds": [
         "6aa74da476b4782e5f8a3b74"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa74122375c2a626c43d790",
-          "name": "Fruit"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75bef45072daf1160c898/attachments/6ae751650253ed10e28ee0d4/previews/6ae751650253ed10e28ee0f1/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2001,21 +2175,23 @@
       "bonds": [],
       "synergyName": "Rookie Edgerunner",
       "synergyEffect": "If there are at least 3 unique Choom units active, Streetkid will Follow-Up with another basic attack after every third basic attack. This Follow-Up has +30% Crit Chance",
+      "synergies": [
+        {
+          "name": "Rookie Edgerunner",
+          "effect": "If there are at least 3 unique Choom units active, Streetkid will Follow-Up with another basic attack after every third basic attack. This Follow-Up has +30% Crit Chance"
+        }
+      ],
       "synergyGroupIds": [
         "6aebf1f9515d826cdbaeaca7"
       ],
       "evolvesIntoIds": [
         "6aeca76915ae2f0ff2f62b67"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aee224f3191d2f958e76182",
-          "name": "Maine's Arm"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aeca7335136972c33d76933/attachments/6af07d8692441018918d36c7/previews/6af07d8792441018918d36e4/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2056,15 +2232,21 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75bf5e006518b3b21ef04/attachments/6ae751db54a261833da0d109/previews/6ae751dc54a261833da0d146/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2105,6 +2287,12 @@
       "bonds": [],
       "synergyName": "The Doves",
       "synergyEffect": "If there are at least 3 unique \"Ghoul Investigator\" units active, when following up with Scorpion Knives, throw out 4 extra knives that target random enemies, applying the same effects",
+      "synergies": [
+        {
+          "name": "The Doves",
+          "effect": "If there are at least 3 unique \"Ghoul Investigator\" units active, when following up with Scorpion Knives, throw out 4 extra knives that target random enemies, applying the same effects"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
@@ -2112,9 +2300,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abc65db0187a48f49250f53/attachments/6ae7513aaa611bda50142467/previews/6ae7513baa611bda501424bd/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2155,9 +2343,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75bff6717ccd3cbede029/attachments/6ae7515048026db517634b3b/previews/6ae7515148026db517634baa/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2203,8 +2391,14 @@
       "evolutionNote": "Evolution requires Guts | \"Slayer\" to have both Berserker Helmet and Berserker Armor equipped · (CANNOT UNEQUIP ACCESSORIES ANYMORE AFTER EVOLVING IT)",
       "roleTags": [
         "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
+      ],
+      "specialRules": [
+        {
+          "kind": "locked_gear",
+          "es": "Accesorios bloqueados al evolucionar: una vez evoluciona a Guts (Berserk) no se pueden desequipar.",
+          "en": "Locked Gear on Evo: Once evolved to Guts (Berserk), accessories can no longer be unequipped."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ac26f05fcd5cd50d9209972/attachments/6ae7512619a65db61f9e381f/previews/6ae7512719a65db61f9e3955/download/image.webp",
       "archived": false,
@@ -2245,6 +2439,12 @@
       "bonds": [],
       "synergyName": "Sternritter",
       "synergyEffect": "If there are at least 3 Quincy Blood units active, every 5 Hype stacks also gain 5% Crit Damage (cap 35%)",
+      "synergies": [
+        {
+          "name": "Sternritter",
+          "effect": "If there are at least 3 Quincy Blood units active, every 5 Hype stacks also gain 5% Crit Damage (cap 35%)"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -2252,6 +2452,13 @@
       "evolutionMaterials": [],
       "roleTags": [
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Hype: +5% DMG por cada 5 cargas (tope +35% permanente; +35% Crit DMG adicional con sinergia Quincy Blood).",
+          "en": "Hype: +5% DMG per 5 stacks (permanent cap +35%; extra +35% Crit DMG cap with Quincy Blood synergy)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ada169f4e431f2bd7f96fc8/attachments/6ae75114ab5ff23db1bb6c18/previews/6ae75114ab5ff23db1bb6d43/download/image.webp",
       "archived": false,
@@ -2291,21 +2498,23 @@
       "bonds": [],
       "synergyName": "Blood Frenzy",
       "synergyEffect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%",
+      "synergies": [
+        {
+          "name": "Blood Frenzy",
+          "effect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
       "evolvesIntoIds": [
         "6aa74e500bbfb36cebe73715"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa741259b57d65b60adec18",
-          "name": "Bomb Pin"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c04f3f24a5927e678cc/attachments/6ae750810be2eee809993d8b/previews/6ae750820be2eee809993e7a/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2348,20 +2557,21 @@
         "6ac8fa2f78402c7de9226c63",
         "6ac92a0e9885b175576c13f3"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6ac92bfb3ab4692447082d9d",
-          "name": "Badge"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "Support / Buff"
+      ],
+      "specialRules": [
+        {
+          "kind": "no_attack",
+          "es": "No ataca en forma base: solo aplica Brand of Sacrifice (+15% DMG recibido a 3 enemigos). Requiere evolución.",
+          "en": "Cannot attack in base form: Only applies Brand of Sacrifice (+15% DMG taken to 3 enemies). Evolution required."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ac26f0c8233af52bab90a8d/attachments/6ae750a9b5607e48d44ce17f/previews/6ae750aab5607e48d44ce1a6/download/image.webp",
       "archived": false,
       "auditWarnings": [],
-      "rawDesc": "#### DMG: 4\n\n#### SPA: 4.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Griffon marks 3 random enemies with Brand of Sacrifice. The enemies take 15% more damage\n\n#### [PASSIVE] - Griffon is unable to attack in his current state. An evolution is required to unlock his full potential\n\n#### CATEGORY: MAGICAL\n\n### Evolves into: [https://trello.com/c/fODIJxxn/66-griffith-light-griffon-light](https://trello.com/c/fODIJxxn/66-griffith-light-griffon-light \"smartCard-inline\")and[https://trello.com/c/LuoXKn37/69-griffith-femto-griffon-dark](https://trello.com/c/LuoXKn37/69-griffith-femto-griffon-dark \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6ac26f0c8233af52bab90a8d/attachments/6acbaae4dd2ce506e89dad03/previews/6acbaae4dd2ce506e89dad20/download/image.webp)\n\n![image.webp](https://trello.com/1/cards/6ac26f0c8233af52bab90a8d/attachments/6b04e84746d046c9873fc860/previews/6b04e84746d046c9873fc95b/download/image.webp)",
-      "exclusiveAccessoryId": "6ac818ae31b52739784a3271"
+      "rawDesc": "#### DMG: 4\n\n#### SPA: 4.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Griffon marks 3 random enemies with Brand of Sacrifice. The enemies take 15% more damage\n\n#### [PASSIVE] - Griffon is unable to attack in his current state. An evolution is required to unlock his full potential\n\n#### CATEGORY: MAGICAL\n\n### Evolves into: [https://trello.com/c/fODIJxxn/66-griffith-light-griffon-light](https://trello.com/c/fODIJxxn/66-griffith-light-griffon-light \"smartCard-inline\")and[https://trello.com/c/LuoXKn37/69-griffith-femto-griffon-dark](https://trello.com/c/LuoXKn37/69-griffith-femto-griffon-dark \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6ac26f0c8233af52bab90a8d/attachments/6acbaae4dd2ce506e89dad03/previews/6acbaae4dd2ce506e89dad20/download/image.webp)\n\n![image.webp](https://trello.com/1/cards/6ac26f0c8233af52bab90a8d/attachments/6b04e84746d046c9873fc860/previews/6b04e84746d046c9873fc95b/download/image.webp)"
     },
     {
       "id": "6ae27e77cd56e0c914151836",
@@ -2399,6 +2609,12 @@
       "bonds": [],
       "synergyName": "Demon Level Threat",
       "synergyEffect": "If there are at least 3 unique Villain Association units active, Sonic gains +25% Dodge Chance as well as +20% Crit Chance",
+      "synergies": [
+        {
+          "name": "Demon Level Threat",
+          "effect": "If there are at least 3 unique Villain Association units active, Sonic gains +25% Dodge Chance as well as +20% Crit Chance"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -2407,6 +2623,7 @@
       "roleTags": [
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae27e77cd56e0c914151836/attachments/6ae27e77cd56e0c914151857/previews/6ae27e78cd56e0c91415194e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2456,13 +2673,26 @@
       "bonds": [],
       "synergyName": "Rookie Slayers",
       "synergyEffect": "Thunder stays asleep for 3s instead of 7s",
+      "synergies": [
+        {
+          "name": "Rookie Slayers",
+          "effect": "Thunder stays asleep for 3s instead of 7s"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "Boss Killer"
+      ],
+      "specialRules": [
+        {
+          "kind": "no_attack",
+          "es": "Ataque condicional: no ataca por defecto; duerme 7s (3s con sinergia Rookie Slayers) cuando un enemigo entra a 100 studs de la base y lanza 1000% DMG.",
+          "en": "Conditional attacker: Does not attack by default; sleeps 7s (3s with Rookie Slayers synergy) when enemies enter 100 studs of base, then unleashes 1000% DMG."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6afd04b33b5aa8d2dd5caf23/attachments/6affb7c0badef01edea56e1d/previews/6affb7c0badef01edea56e30/download/image.webp",
       "archived": false,
@@ -2505,17 +2735,11 @@
       ],
       "synergyGroupIds": [],
       "evolvesIntoIds": [],
-      "evolutionMaterials": [
-        {
-          "materialId": "6af90f19ba254b62b0b69d73",
-          "name": "Fang"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Boss Killer",
-        "Summoner",
-        "Crit Scaler"
+        "Boss Killer"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6adc0e7d2f2b7f7362e7e8fe/attachments/6ae750964c902498daace5c2/previews/6ae750974c902498daace690/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2553,22 +2777,23 @@
       "bonds": [],
       "synergyName": "C-Class Hero",
       "synergyEffect": "If there are at least 3 unique Hero Association units active, Bald deals +20% DMG to enemies above 50% HP",
+      "synergies": [
+        {
+          "name": "C-Class Hero",
+          "effect": "If there are at least 3 unique Hero Association units active, Bald deals +20% DMG to enemies above 50% HP"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
       "evolvesIntoIds": [
         "6ae27f107c4b59dc2cf28139"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6ae6357cb6f3474541f758aa",
-          "name": "Dumbbell"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Boss Killer",
-        "Crit Scaler"
+        "Boss Killer"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae27e31ba6a91f75e83cf5a/attachments/6ae27e31ba6a91f75e83cf6e/previews/6ae27e31ba6a91f75e83cfbb/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -2609,15 +2834,21 @@
       "bonds": [],
       "synergyName": "10 Year Journey",
       "synergyEffect": "If there are at least 3 unique Elf Journey units active, basic attacks stun for 1 second (3s cooldown)",
+      "synergies": [
+        {
+          "name": "10 Year Journey",
+          "effect": "If there are at least 3 unique Elf Journey units active, basic attacks stun for 1 second (3s cooldown)"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f432c4d473b906a27d72"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ab7f4ffcefe91dea140ee8f/attachments/6ae750c76862a486094f8392/previews/6ae750c86862a486094f8467/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2660,8 +2891,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c0a4bdb162c98709acc/attachments/6ae750d6876c0453409d18ed/previews/6ae750d7876c0453409d1900/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2701,16 +2933,22 @@
       "passives": [],
       "bonds": [],
       "synergyName": "Red Clouds",
-      "synergyEffect": "Requires 3 Akatsuki units placed (0/3 placed)If there are at least 3 unique Akatsuki units active, enemies that Paper's clones hit explode on impact in a medium AOE",
+      "synergyEffect": "If there are at least 3 unique Akatsuki units active, enemies that Paper's clones hit explode on impact in a medium AOE",
+      "synergies": [
+        {
+          "name": "Red Clouds",
+          "effect": "If there are at least 3 unique Akatsuki units active, enemies that Paper's clones hit explode on impact in a medium AOE"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6adac75f1e81d4affb062eb4/attachments/6ae749d2a0f93639caaf1add/previews/6ae749d3a0f93639caaf1b5f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2756,9 +2994,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6adc0e63b2caf45000c6dcf2/attachments/6ae7499b1606f345476ca964/previews/6ae7499b1606f345476ca9ca/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2798,15 +3036,21 @@
       "bonds": [],
       "synergyName": "Rookie Slayers",
       "synergyEffect": "Boar's attacks leave enemies Bleeding for 3 ticks, each dealing 5% DMG",
+      "synergies": [
+        {
+          "name": "Rookie Slayers",
+          "effect": "Boar's attacks leave enemies Bleeding for 3 ticks, each dealing 5% DMG"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04ce4296d604f288e472/attachments/6afd04ce4296d604f288e4de/previews/6afd04cf4296d604f288e4fa/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2825,7 +3069,7 @@
       "element": "Ice",
       "damageType": "MAGICAL",
       "factions": [
-        "Adventurer’s Party"
+        "Adventurer's Party"
       ],
       "obtainable": true,
       "obtainMethods": [
@@ -2847,15 +3091,21 @@
       "bonds": [],
       "synergyName": "Adventurer's Party",
       "synergyEffect": "If there are at least 3 members of the adventurer's party present, boost Speedy Boost to -10%.",
+      "synergies": [
+        {
+          "name": "Adventurer's Party",
+          "effect": "If there are at least 3 members of the adventurer's party present, boost Speedy Boost to -10%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a720aac633f37ba18f5"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c21812f139c82d2b8f9/attachments/6ae749a93a68a173439c7bf4/previews/6ae749ab3a68a173439c7c07/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2894,8 +3144,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c2c241e9dc102bc8dd2/attachments/6ae749c0bef8fad35bb64457/previews/6ae749c0bef8fad35bb6446a/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -2913,7 +3164,9 @@
       "rarity": "Mythic",
       "element": "Light",
       "damageType": "UNKNOWN",
-      "factions": [],
+      "factions": [
+        "Leveling"
+      ],
       "obtainable": true,
       "obtainMethods": [
         "Rollable"
@@ -2946,15 +3199,21 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "If there are at least 3 unique \"Leveling\" units active, when starting a match, Healer chooses a random Elemental Splendor to bless the party with",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "If there are at least 3 unique \"Leveling\" units active, when starting a match, Healer chooses a random Elemental Splendor to bless the party with"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6af5c8937ad68448c4aa0e21/attachments/6af90ba8835cca86d998afc0/previews/6af90ba9835cca86d998afd3/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -2967,7 +3226,7 @@
       "shortLink": "FSuLRN1w",
       "idShort": 144,
       "name": "Joker | \"Clown\"",
-      "displayName": "Joker",
+      "displayName": "Joker (Clown)",
       "alias": "Clown",
       "listName": "Rollable & Event Units",
       "section": "Mythic",
@@ -2995,8 +3254,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c351b25839a1cf8e4d8/attachments/6ae749e08822c4076a9ba896/previews/6ae749e18822c4076a9ba92f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3035,14 +3295,21 @@
       "bonds": [],
       "synergyName": "Destined Team",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, -20% SPA",
+      "synergies": [
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, -20% SPA"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aae04bfa238d3e60666edcf/attachments/6ae7497aebff1bec3babb8fe/previews/6ae7497bebff1bec3babb957/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3081,14 +3348,21 @@
       "bonds": [],
       "synergyName": "Tokyo’s Hunger",
       "synergyEffect": "If there are at least 3 unique Ghoul units active, Rabbit's kagune fires twice as many shards",
+      "synergies": [
+        {
+          "name": "Tokyo’s Hunger",
+          "effect": "If there are at least 3 unique Ghoul units active, Rabbit's kagune fires twice as many shards"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abc65e1cb1b0bfdf9fd6ec9/attachments/6ae7496d4e70d1f088f5641a/previews/6ae7496d4e70d1f088f565bc/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3127,15 +3401,21 @@
       "bonds": [],
       "synergyName": "Devil Intel",
       "synergyEffect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters",
+      "synergies": [
+        {
+          "name": "Devil Intel",
+          "effect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c48c3747c0f8c389833/attachments/6ae74a048b77835065ffaaf1/previews/6ae74a048b77835065ffab62/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3176,15 +3456,21 @@
       "bonds": [],
       "synergyName": "Egoist",
       "synergyEffect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%.",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c4ebf36c881dcc6ea88/attachments/6ae7498b54a261833d95327d/previews/6ae7498b54a261833d953290/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3224,15 +3510,25 @@
       "bonds": [],
       "synergyName": "Blood Frenzy",
       "synergyEffect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%",
+      "synergies": [
+        {
+          "name": "Blood Frenzy",
+          "effect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%"
+        },
+        {
+          "name": "Devil Intel",
+          "effect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c5308ffcb5d11636493/attachments/6ae749f6bd3207d753933962/previews/6ae749f6bd3207d753933b2e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3270,22 +3566,23 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [
         "6aa75011c20a17641d4daa6e"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa740d7e99d65ac8ada47be",
-          "name": "Six Eyes"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c5e2f4b628f09ae971c/attachments/6ae747383eb5def796ffabc3/previews/6ae747383eb5def796ffacf0/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -3330,15 +3627,11 @@
       "evolvesIntoIds": [
         "6ae4bed6799e1cdfdef07be7"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6ae4bfb16ae890b779a3c1e9",
-          "name": "Core"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae4beba76aebfa76a4951c2/attachments/6ae62d2bc2f63334b29a5892/previews/6ae62d2bc2f63334b29a58af/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3375,21 +3668,23 @@
       "bonds": [],
       "synergyName": "Egoist",
       "synergyEffect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%.",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
       "evolvesIntoIds": [
         "6aa74fcbb1d16e819c3649cd"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa740d923b7a0278fa4db6f",
-          "name": "Puzzle"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c6525aec12e25d4796b/attachments/6ae7474432527d474c0c8a6c/previews/6ae7474532527d474c0c8af1/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -3430,22 +3725,23 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "If there are at least 3 unique “Leveling” units active, basic attacks apply 5% Slow for 5s",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "If there are at least 3 unique “Leveling” units active, basic attacks apply 5% Slow for 5s"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
       "evolvesIntoIds": [
         "6af912edf3b0f054827d4467"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6af90f19ba254b62b0b69d73",
-          "name": "Fang"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6af5c8f11b37e859afa38d2c/attachments/6af7cf0b50ec549284149d7f/previews/6af7cf0b50ec549284149d97/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3484,14 +3780,21 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c6d5e6d1f7fbd20c140/attachments/6ae74717e5e0d96959790cc1/previews/6ae74717e5e0d96959790ce2/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3531,9 +3834,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c750e36b5134686f412/attachments/6ae74708663fe01225f84446/previews/6ae74709663fe01225f84624/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3575,9 +3878,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c7b5b148b0e4eca6c3a/attachments/6ae747248790417edde663bf/previews/6ae747248790417edde664cc/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -3618,8 +3921,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c904bf019307167e57a/attachments/6ae748a1897cbc04888fdaa2/previews/6ae748a1897cbc04888fdab5/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3662,15 +3966,11 @@
       "evolvesIntoIds": [
         "6afd04d99daa6b77fee11f85"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6b02429a8662ec3fbf9b6435",
-          "name": "Slayer Mask"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd053228a9ec610488f6e2/attachments/6afd053228a9ec610488f715/previews/6afd053228a9ec610488f80b/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3709,15 +4009,11 @@
       "evolvesIntoIds": [
         "6aa759985daf851c4165dabc"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa73fc6d54364b3f127c14d",
-          "name": "Grimoire"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75c962de171f6b5377798/attachments/6ae748b03ba26f77821e347b/previews/6ae748b03ba26f77821e3498/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3756,14 +4052,21 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "If there are at least 3 unique Leveling units active, -15% SPA",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "If there are at least 3 unique Leveling units active, -15% SPA"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75cc2b6431e268f3e0c64/attachments/6ae748c2e4d7daad3d9ba371/previews/6ae748c2e4d7daad3d9ba3df/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3802,8 +4105,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75cca3b145eb86d05c23f/attachments/6ae748d6c2705f443cd81af7/previews/6ae748d8c2705f443cd81b75/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3842,26 +4146,23 @@
       "bonds": [],
       "synergyName": "Destined Team",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, +5% Attack Speed. Summons 2 shadow clones instead of 1",
+      "synergies": [
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, +5% Attack Speed. Summons 2 shadow clones instead of 1"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
       "evolvesIntoIds": [
         "6aae70937ecefb459be326c8"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aaf669dfbc94589271ee827",
-          "name": "Fox Core"
-        },
-        {
-          "materialId": "6aad9076768d68a8e25ae233",
-          "name": "Scroll"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad9236a6714d03b7a5abfe/attachments/6ae7485af1f479667ac9471b/previews/6ae7485bf1f479667ac9486e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -3901,26 +4202,23 @@
       "bonds": [],
       "synergyName": "Destined Team",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, +5% Attack Speed. Summons 2 shadow clones instead of 1",
+      "synergies": [
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, +5% Attack Speed. Summons 2 shadow clones instead of 1"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
       "evolvesIntoIds": [
         "6aad9296c73c49a32e1a18fb"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aaf668a85f5f8d76195ec2b",
-          "name": "Rebirth Eye"
-        },
-        {
-          "materialId": "6aad90996901476f6bf8aeee",
-          "name": "Coat"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad9245a753e50e3b9255e7/attachments/6ae7483297813990fca0eceb/previews/6ae7483397813990fca0eda3/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -3961,8 +4259,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75cd1f56eb3b0c73b2265/attachments/6ae7481e294a16631aae1657/previews/6ae7481e294a16631aae16c3/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4008,8 +4307,9 @@
       "evolutionMaterials": [],
       "evolutionNote": "How to evolve? · Place him in Infinite Tower: his takedowns and assists on waves 100-199 evolve him into Garou | \"Hunter (Monster)\" , right where he stands",
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae4c3debadc38f563c31ae2/attachments/6ae4c3debadc38f563c31af6/previews/6ae4c3dfbadc38f563c31afd/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4048,8 +4348,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75ce3e0f7c81fb29fe1de/attachments/6ae746e781fcb78e200622db/previews/6ae746e881fcb78e2006234e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4093,15 +4394,11 @@
       "evolvesIntoIds": [
         "6acd8819a2bf4389551e5c40"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6ad23b15f66fd867616f376b",
-          "name": "Totako's Hat"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75ceabdf7f2620bcb6e64/attachments/6ae746d5aa28e0bcd18c1067/previews/6ae746d6aa28e0bcd18c1084/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4140,8 +4437,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75cf51df93a0cafd2f65e/attachments/6ae746c1a94e00693bf7bb8d/previews/6ae746c2a94e00693bf7bbac/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4180,8 +4478,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d116ba9773b050110af/attachments/6ae746b456166729ddf74cb8/previews/6ae746b556166729ddf74d31/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4222,6 +4521,12 @@
       ],
       "synergyName": "Egoist",
       "synergyEffect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%.",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
@@ -4231,6 +4536,7 @@
         "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d1e78385fa4f133677d/attachments/6ae7468be68d723956eaaae9/previews/6ae7468ce68d723956eab53d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4269,15 +4575,21 @@
       "bonds": [],
       "synergyName": "Tail Guild",
       "synergyEffect": "If there are at least 3 unique Fairy Tail units active, Salamander's attacks apply 2 ticks of Burn, dealing 33% DMG each",
+      "synergies": [
+        {
+          "name": "Tail Guild",
+          "effect": "If there are at least 3 unique Fairy Tail units active, Salamander's attacks apply 2 ticks of Burn, dealing 33% DMG each"
+        }
+      ],
       "synergyGroupIds": [
         "6ada34668a8b40532aae3300"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada161b1dbbba0e49b9e355/attachments/6ae7469c7a295e35b81a3922/previews/6ae7469d7a295e35b81a3935/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4316,6 +4628,12 @@
       "bonds": [],
       "synergyName": "Destined Team",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, +2.5% Damage, +2.5% Attack Speed. Exposes the enemy's weak point, increasing the Critical Strike Damage of all Team 7 units by +25%.",
+      "synergies": [
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, +2.5% Damage, +2.5% Attack Speed. Exposes the enemy's weak point, increasing the Critical Strike Damage of all Team 7 units by +25%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -4324,6 +4642,7 @@
       "roleTags": [
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad91d9b937515c46f7b375/attachments/6aad91d9b937515c46f7b38c/previews/6aad91dab937515c46f7b393/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4371,16 +4690,12 @@
       "evolvesIntoIds": [
         "6acfe2f91215f87f9a37e01d"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6acfe78470bbc5e7254bf454",
-          "name": "Corpse Part (Act 2)"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
         "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ace605debb6d47da7ac395a/attachments/6ae746659fd29e2976ea9f06/previews/6ae746659fd29e2976eaa0e1/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4419,8 +4734,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d34183d468d401865e5/attachments/6ae7464f876c0453408d5550/previews/6ae7464f876c0453408d55a3/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4459,15 +4775,21 @@
       "bonds": [],
       "synergyName": "Tail Guild",
       "synergyEffect": "If there are at least 3 unique Fairy Tail units active, Queen's attacks apply 2 ticks of Bleed, dealing 10% DMG each",
+      "synergies": [
+        {
+          "name": "Tail Guild",
+          "effect": "If there are at least 3 unique Fairy Tail units active, Queen's attacks apply 2 ticks of Bleed, dealing 10% DMG each"
+        }
+      ],
       "synergyGroupIds": [
         "6ada34668a8b40532aae3300"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada162969faf32e798405cb/attachments/6ae7463c9fddf40d0345e320/previews/6ae7463d9fddf40d0345e461/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4506,14 +4828,21 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d3abf36c881dcc85bad/attachments/6ae7462c871a2b48024c82d8/previews/6ae7462d871a2b48024c89d1/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4573,9 +4902,9 @@
       "evolutionMaterials": [],
       "evolutionNote": "(Mab needs to have Psychic Trait to evolve into Mab 100%) · CATEGORY: PHYSICAL",
       "roleTags": [
-        "Boss Killer",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ade4efd1df761b5cef59c44/attachments/6ae746171a46ff12f9a84852/previews/6ae746171a46ff12f9a84865/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4614,8 +4943,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d48fea72bef3a60b9bf/attachments/6ae74607c88c283fc5029750/previews/6ae74608c88c283fc5029763/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4654,14 +4984,21 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d5478178598eb291a88/attachments/6ae745f8373f6f87a1d09ece/previews/6ae745f8373f6f87a1d09f2d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4700,14 +5037,21 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d5d0bd4d4ae1c98acec/attachments/6ae745b08e4e0b37b3b7ebda/previews/6ae745b18e4e0b37b3b7ecfe/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4747,15 +5091,25 @@
       "bonds": [],
       "synergyName": "Blood Frenzy",
       "synergyEffect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%",
+      "synergies": [
+        {
+          "name": "Blood Frenzy",
+          "effect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%"
+        },
+        {
+          "name": "Devil Intel",
+          "effect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d65ec09e040051594dd/attachments/6ae745a44206c5cdaa770556/previews/6ae745a54206c5cdaa770569/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4794,21 +5148,23 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
       "evolvesIntoIds": [
         "6aa75a54d34ae70857ff279c"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa73fcfd14b6632adfe04cb",
-          "name": "Dragon Ball"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d6df42d85b725bf99af/attachments/6ae74595b172af317bf0eb58/previews/6ae74596b172af317bf0ecf4/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4826,7 +5182,9 @@
       "rarity": "Common",
       "element": "Ice",
       "damageType": "UNKNOWN",
-      "factions": [],
+      "factions": [
+        "Fairy Tail"
+      ],
       "obtainable": true,
       "obtainMethods": [
         "Rollable"
@@ -4845,6 +5203,12 @@
       "bonds": [],
       "synergyName": "Tail Guild",
       "synergyEffect": "If there are at least 3 unique Fairy Tail units active, every third attack Grey lands on an enemy Freezes it for 2s",
+      "synergies": [
+        {
+          "name": "Tail Guild",
+          "effect": "If there are at least 3 unique Fairy Tail units active, every third attack Grey lands on an enemy Freezes it for 2s"
+        }
+      ],
       "synergyGroupIds": [
         "6ada34668a8b40532aae3300"
       ],
@@ -4853,6 +5217,7 @@
       "roleTags": [
         "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d73d8e3f1e4bddd43a6/attachments/6ae74582082485e1ca4bcebd/previews/6ae74582082485e1ca4bced0/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -4897,23 +5262,11 @@
       "evolvesIntoIds": [
         "6aa75a630c49bbfc653d2a81"
       ],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa7412a164d94483b380ce8",
-          "name": "Severed Chain"
-        },
-        {
-          "materialId": "6aa740b0a3c61a3ab7e9b804",
-          "name": "Abyss Fang"
-        },
-        {
-          "materialId": "6aa740895d888db5459d156d",
-          "name": "Hollow Mask"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d7e7db397b8dd9600b0/attachments/6ae74570ffc18dab8f0c7539/previews/6ae74571ffc18dab8f0c7556/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -4952,8 +5305,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75d841206594a1b715911/attachments/6ae7456421589853d0ff4a82/previews/6ae7456421589853d0ff4a97/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5007,10 +5361,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
-        "Support / Buff",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad0f0796a4e2334855d5ded/attachments/6ae74d7bf3fe5d658ffa21f1/previews/6ae74d7cf3fe5d658ffa2299/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5058,6 +5411,12 @@
       "bonds": [],
       "synergyName": "Hollow’s Instinct",
       "synergyEffect": "If there are at least 3 unique \"Hollow\" units active, each Takedown gives 2 Resurreccion Energy instead of 1",
+      "synergies": [
+        {
+          "name": "Hollow’s Instinct",
+          "effect": "If there are at least 3 unique \"Hollow\" units active, each Takedown gives 2 Resurreccion Energy instead of 1"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -5067,6 +5426,7 @@
         "AoE / Wave Clear",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad0f07164b048770922d1c4/attachments/6ae74d87207c2cd56074ec11/previews/6ae74d88207c2cd56074ed1f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5123,16 +5483,11 @@
       ],
       "synergyGroupIds": [],
       "evolvesIntoIds": [],
-      "evolutionMaterials": [
-        {
-          "materialId": "6aa73fc6d54364b3f127c14d",
-          "name": "Grimoire"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad0f04d8dd7254d067cc1f2/attachments/6ae74d9561ff82651d1ae680/previews/6ae74d9661ff82651d1ae693/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5192,11 +5547,10 @@
       "roleTags": [
         "Boss Killer",
         "AoE / Wave Clear",
-        "Support / Buff",
         "CC / Freeze / Stun",
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad7db19d9250f9901513cf4/attachments/6ae74d5f4d2c8b406350886a/previews/6ae74d604d2c8b406350887d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5247,6 +5601,7 @@
         "AoE / Wave Clear",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad7dafb38b1bfffeb58112d/attachments/6ae74d4e990b082d6c259748/previews/6ae74d4f990b082d6c2597fc/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5300,6 +5655,12 @@
       "bonds": [],
       "synergyName": "Filthy Acts at a Reasonable Price",
       "synergyEffect": "If there are at least 3 unique \"Ball Race\" units active, while Love Train is active allies within 1 tile of President on both sides gain +50% Dodge Chance and +20% ATK Speed",
+      "synergies": [
+        {
+          "name": "Filthy Acts at a Reasonable Price",
+          "effect": "If there are at least 3 unique \"Ball Race\" units active, while Love Train is active allies within 1 tile of President on both sides gain +50% Dodge Chance and +20% ATK Speed"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -5309,9 +5670,9 @@
         "Boss Killer",
         "Support / Buff",
         "CC / Freeze / Stun",
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ada16cd68d9987a1ba3ae97/attachments/6ae74d3e2052336656fba8ba/previews/6ae74d3e2052336656fba966/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5362,6 +5723,12 @@
       "bonds": [],
       "synergyName": "Shikai Mastery",
       "synergyEffect": "If there are at least 3 unique Soul Reapers active, Petal Cascade becomes Empowered",
+      "synergies": [
+        {
+          "name": "Shikai Mastery",
+          "effect": "If there are at least 3 unique Soul Reapers active, Petal Cascade becomes Empowered"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -5369,9 +5736,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad7db12e2dec4734526258c/attachments/6ae74d2a92952d2c9c08bd90/previews/6ae74d2c92952d2c9c08bda3/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5418,15 +5785,21 @@
       "bonds": [],
       "synergyName": "Red Clouds",
       "synergyEffect": "If there are at least 3 unique \"Akatsuki\" units active, enemies hit by Clay Mines become Exposed, taking 5% more Magical Damage for 15s",
+      "synergies": [
+        {
+          "name": "Red Clouds",
+          "effect": "If there are at least 3 unique \"Akatsuki\" units active, enemies hit by Clay Mines become Exposed, taking 5% more Magical Damage for 15s"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad7db08bf1883c7226b393c/attachments/6ae74d198f807befcc7155e9/previews/6ae74d1a8f807befcc7156f8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5437,7 +5810,7 @@
       "shortLink": "dxbKHqn4",
       "idShort": 470,
       "name": "Tanjiro | \"Tonjira (Sun)\"",
-      "displayName": "Tanjiro",
+      "displayName": "Tanjiro (Sun)",
       "alias": "Tonjira (Sun)",
       "listName": "Craftable & Exclusive Units",
       "section": "Craftable Cosmics",
@@ -5479,6 +5852,12 @@
       "bonds": [],
       "synergyName": "Demon Corps",
       "synergyEffect": "Hinokami Kagura now lasts for 60s, and Tonjira (Sun) gains +5% DMG while in it",
+      "synergies": [
+        {
+          "name": "Demon Corps",
+          "effect": "Hinokami Kagura now lasts for 60s, and Tonjira (Sun) gains +5% DMG while in it"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
@@ -5488,6 +5867,9 @@
         "name": "Tonjira (Marked)",
         "dmg": 1600000,
         "spa": 5,
+        "dmgBonusPct": 0.2,
+        "critChanceBonus": 0.2,
+        "critDmgBonus": 0.2,
         "ability": "Tonjira (Marked) dances between all enemies, striking each of them",
         "passives": [
           "Tonjira (Marked) focuses in and activates his Slayer Mark",
@@ -5499,10 +5881,10 @@
         "Boss Killer",
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "Support / Buff",
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd0512de553a718bb61e39/attachments/6b003b73dfd2c1bdd4584314/previews/6b003b73dfd2c1bdd4584327/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5556,7 +5938,13 @@
       "threeStarPassive": "Whenever Hunter (Cosmic) copies an ability, he gains 1 Cosmic Knowledge (cap 5). At max stacks his next attack has additional effects",
       "bonds": [],
       "synergyName": "God Level Threat",
-      "synergyEffect": "If there are at least 3 unique Villain Association units active, 2 enemies now get marked with Subspace Portals",
+      "synergyEffect": "If there are at least 3 unique Villain Association units active, 2 enemies now get marked with Subspace Portals · Additionally, if an ally is to hit an enemy marked with a Subspace Portal, Hunter (Cosmic) will instantly follow-up on that enemy with Roaring Aura Sky Ripple",
+      "synergies": [
+        {
+          "name": "God Level Threat",
+          "effect": "If there are at least 3 unique Villain Association units active, 2 enemies now get marked with Subspace Portals · Additionally, if an ally is to hit an enemy marked with a Subspace Portal, Hunter (Cosmic) will instantly follow-up on that enemy with Roaring Aura Sky Ripple"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -5567,6 +5955,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae27e06f5f803960bd2124a/attachments/6ae73a764d3f2758db69556c/previews/6ae73a764d3f2758db695727/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5629,7 +6018,13 @@
       "threeStarPassive": "Whenever Bald (Serious) or a Hero Association ally is attacked by an enemy, Bald (Serious) counters with a Serious Chop",
       "bonds": [],
       "synergyName": "Z-Class Hero",
-      "synergyEffect": "If there are at least 3 unique Hero Association units active, every 20 takedowns Bald (Serious) confirms, he performs a random move from Killer Move: Serious Series at half strength",
+      "synergyEffect": "If there are at least 3 unique Hero Association units active, every 20 takedowns Bald (Serious) confirms, he performs a random move from Killer Move: Serious Series at half strength · Doesn't affect the ability's cooldown (Doesn't include Serious Chop)",
+      "synergies": [
+        {
+          "name": "Z-Class Hero",
+          "effect": "If there are at least 3 unique Hero Association units active, every 20 takedowns Bald (Serious) confirms, he performs a random move from Killer Move: Serious Series at half strength · Doesn't affect the ability's cooldown (Doesn't include Serious Chop)"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -5643,13 +6038,21 @@
       "roleTags": [
         "Boss Killer",
         "AoE / Wave Clear",
-        "Support / Buff",
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [
+        {
+          "kind": "crit_cap",
+          "es": "Tope duro de Crítico: 50% Crit Chance innato que NO puede subirse más (solo baja a 0% con Berserker Set).",
+          "en": "Hard Crit Cap: Innate 50% Crit Chance that CANNOT be raised higher (only drops to 0% with Berserker Set)."
+        }
+      ],
       "imageUrl": "https://trello.com/1/cards/6ae27f107c4b59dc2cf28139/attachments/6ae27f107c4b59dc2cf2815e/previews/6ae27f107c4b59dc2cf2836f/download/image.webp",
       "archived": false,
-      "auditWarnings": [],
+      "auditWarnings": [
+        "Regla oficial: 50% Crit Chance innato con tope estricto del 50% (NO puede subirse más; solo baja a 0% con Berserker Set)."
+      ],
       "rawDesc": "#### DMG: 3m\n\n#### SPA: 12.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Bald (Serious) chooses a move from his Serious Series based on the situation\n\n### Omnidirectional Serious Punch:\n\n**If a Boss-Class enemy is in front of all other enemies, or there are only Boss-Class enemies on the field:**\n\n- Single target (Boss-Class only)\n- 600% DMG\n\n### Serious Sneeze:\n\n**If an enemy is within 30 studs of the base:**\n\n- Giant cone AOE\n- 100% DMG\n- 2s of Walking Backwards to every enemy hit\n\n### Serious Table Flip:\n\n**If there are 15+ enemies on the field:**\n\n- Full map AOE\n- 150% DMG to every enemy hit\n\n### Serious Side Hops:\n\n**If no other requirement is met:**\n\n- Self buff (not stackable)\n- +25% ATK Speed and +25% DMG for 15s\n\n#### [PASSIVE] - Bald (Serious) has an innate 50% Crit Chance that cannot be raised higher. After landing 10 Crits, Bald (Serious) performs a random move from Killer Move: Serious Series at half strength\n\n- Doesn't affect the ability's cooldown (Doesn't include Serious Chop)\n\n#### [3★ Stars Passive] - Whenever Bald (Serious) or a Hero Association ally is attacked by an enemy, Bald (Serious) counters with a Serious Chop\n\n### Serious Chop:\n\n- Single target\n- 200% DMG\n- Stuns the enemy for 3s (20s Cooldown)\n\n#### CATEGORY: PHYSICAL / Hero Association\n\n#### **Synergy | Z-Class Hero**\n\n#### If there are at least 3 unique Hero Association units active, every 20 takedowns Bald (Serious) confirms, he performs a random move from Killer Move: Serious Series at half strength\n\n- Doesn't affect the ability's cooldown (Doesn't include Serious Chop)\n\n#### [https://trello.com/c/NogPSa02/177-imagepng](https://trello.com/c/NogPSa02/177-imagepng \"smartCard-inline\")",
       "evolvesFromId": "6ae27e31ba6a91f75e83cf5a"
     },
@@ -5713,6 +6116,12 @@
       ],
       "synergyName": "Edgerunner",
       "synergyEffect": "If there are at least 3 unique Choom units active, each consecutive Critical Strike that Streetkid (Ts) lands grants +1% Crit DMG (cap 100%). This resets if Streetkid (Ts) fails to land a Critical Strike",
+      "synergies": [
+        {
+          "name": "Edgerunner",
+          "effect": "If there are at least 3 unique Choom units active, each consecutive Critical Strike that Streetkid (Ts) lands grants +1% Crit DMG (cap 100%). This resets if Streetkid (Ts) fails to land a Critical Strike"
+        }
+      ],
       "synergyGroupIds": [
         "6aebf1f9515d826cdbaeaca7"
       ],
@@ -5725,8 +6134,19 @@
       ],
       "roleTags": [
         "Boss Killer",
-        "CC / Freeze / Stun",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "cdr_ignore",
+          "es": "Immunoblockers ignora Ability CDR; Cyberpsychosis dura 12 min (al llegar a 0 ataca aliados con 40% chance y los stunea 5s).",
+          "en": "Immunoblockers ignores Ability CDR; 12m Cyberpsychosis timer (at 0 permanently turns Cyberpsycho with 40% ally-stun chance)."
+        },
+        {
+          "kind": "stack_cap",
+          "es": "Sinergia Edgerunner: acumula +1% Crit DMG por crítico consecutivo (tope 100%, reinicia al fallar crítico).",
+          "en": "Edgerunner Synergy: Stacks +1% Crit DMG per consecutive Crit (cap 100%, resets on non-crit)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6aeca76915ae2f0ff2f62b67/attachments/6af0e3faed66cf17d1fa6876/previews/6af0e3faed66cf17d1fa6889/download/image.webp",
       "archived": false,
@@ -5808,8 +6228,14 @@
         "Boss Killer",
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "Support / Buff",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "buff_immune",
+          "es": "Inmune a buffs y debuffs aliados (+25% DMG y +50% Crit DMG innatos; Streetkid Set y buffers de equipo NO le afectan).",
+          "en": "Immune to all ally buffs & debuffs (+25% DMG & +50% Crit DMG innate; Streetkid Set and team buffers have NO effect)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6aeca7d12460d8333c1b7829/attachments/6aeca7d12460d8333c1b783d/previews/6aeca7d22460d8333c1b7920/download/image.webp",
       "archived": false,
@@ -5862,17 +6288,28 @@
       "bonds": [],
       "synergyName": "Horse Race Participant",
       "synergyEffect": "If there are at least 3 unique \"Ball Race\" units active, each tick of Infinite Spin makes the enemy take 1% more DMG from \"Ball Race\" units (cap 20%)",
+      "synergies": [
+        {
+          "name": "Horse Race Participant",
+          "effect": "If there are at least 3 unique \"Ball Race\" units active, each tick of Infinite Spin makes the enemy take 1% more DMG from \"Ball Race\" units (cap 20%)"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
       "evolvesIntoIds": [],
-      "evolutionMaterials": [],
+      "evolutionMaterials": [
+        {
+          "materialId": "6acfe7ae062c42e43e861772",
+          "name": "Corpse Part (Act 4)"
+        }
+      ],
       "roleTags": [
         "DoT (Burn/Bleed)",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ad0e6f745366a36ae253b4b/attachments/6ae74cafd26c59116f31f523/previews/6ae74cafd26c59116f31f536/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -5919,28 +6356,36 @@
         "AT 100% REJECTION: Each time he strikes an enemy, they become +1% Vulnerable (cap 25%)",
         "AT 100% ANIMOSITY: Each time he strikes an enemy, gain +1% Crit DMG (cap 25%)",
         "AT 100% ECSTASY: Each time he strikes an enemy, gain +1% ATK Speed (cap 25%)",
-        "AT 100% COURAGE: Each time he strikes an enemy, gain +1% Boss DMG (cap 25%)",
-        "First Explosion:",
-        "x3 DMG",
-        "Second Explosion:",
-        "x2 DMG",
-        "All enemies Walk Backwards for 3s",
-        "Third Explosion:"
+        "AT 100% COURAGE: Each time he strikes an enemy, gain +1% Boss DMG (cap 25%)"
       ],
-      "passives": [
-        "A timer counts while Mab (???%) is in this form. After Mab (???%) uses his active ability 3 times, he falls unconscious for a time equal to the count of the timer. Once he wakes up, he reverts back to Mab (100%)"
-      ],
+      "passives": [],
       "threeStarPassive": "Mab (100%) gains buffs when reaching 100% of an Emotion Bar",
       "bonds": [],
       "synergyGroupIds": [],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
+      "transformation": {
+        "name": "Mab (???%)",
+        "dmg": 1200000,
+        "spa": 5,
+        "ability": "Mab (???%) explodes his psychic energy on the battlefield, hitting every enemy once (can't be dodged or blocked by shields)",
+        "passives": [
+          "A timer counts while Mab (???%) is in this form. After Mab (???%) uses his active ability 3 times, he falls unconscious for a time equal to the count of the timer. Once he wakes up, he reverts back to Mab (100%)"
+        ]
+      },
       "roleTags": [
         "Boss Killer",
         "AoE / Wave Clear",
         "Support / Buff",
         "CC / Freeze / Stun",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "5 Barras de Emoción (tope 100% c/u): Anger (+25% DMG cap), Rejection (+25% Vuln cap), Animosity (+25% Crit DMG cap).",
+          "en": "5 Emotion Bars (cap 100% each): Anger (+25% DMG cap), Rejection (+25% Vuln cap), Animosity (+25% Crit DMG cap)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ad7db238226f102874d5e41/attachments/6ae752fc30d9fb04dafa07ef/previews/6ae752fc30d9fb04dafa080e/download/image.webp",
       "archived": false,
@@ -5991,7 +6436,14 @@
         "Boss Killer",
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "Support / Buff"
+      ],
+      "specialRules": [
+        {
+          "kind": "no_crit",
+          "es": "Sin Crítico (0% fijo): Berserker Set bloqueado permanentemente (+30% DMG, 0% Crit Chance).",
+          "en": "No Crit (Locked 0%): Permanently locked Berserker Set (+30% DMG, 0% Crit Chance)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ac81aa57c7ffdf6292293d4/attachments/6ae74ca08822c4076a9fbe23/previews/6ae74ca28822c4076a9fc5bd/download/image.webp",
       "archived": false,
@@ -6044,11 +6496,13 @@
       ],
       "roleTags": [
         "Boss Killer",
+        "AoE / Wave Clear",
         "Support / Buff",
         "CC / Freeze / Stun",
         "Summoner",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ac92a0e9885b175576c13f3/attachments/6ae74c8e2c060bf15f4cc0bc/previews/6ae74c8f2c060bf15f4cc0d9/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6103,9 +6557,9 @@
       ],
       "roleTags": [
         "AoE / Wave Clear",
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ac8fa2f78402c7de9226c63/attachments/6ae74c7e12a25625ced4d5be/previews/6ae74c7e12a25625ced4d7a8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6150,6 +6604,12 @@
       "bonds": [],
       "synergyName": "Tokyo’s Hunger",
       "synergyEffect": "If there are at least 3 unique Ghoul units active, Bloodlusted Frenzy instantly gains 50 Hunger instead of 30, plus +10% Damage for 10s",
+      "synergies": [
+        {
+          "name": "Tokyo’s Hunger",
+          "effect": "If there are at least 3 unique Ghoul units active, Bloodlusted Frenzy instantly gains 50 Hunger instead of 30, plus +10% Damage for 10s"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
@@ -6167,6 +6627,13 @@
       "roleTags": [
         "DoT (Burn/Bleed)",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Hunger: máx. 120 (+1/s, -10 por baja). A 100+ Hunger: +100% DMG, +100% Crit Chance, +50% Crit DMG.",
+          "en": "Hunger: Max 120 (+1/s, -10 per kill). At 100+ Hunger: +100% DMG, +100% Crit Chance, +50% Crit DMG."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6abe98c2978f793b7a5d84ac/attachments/6ae74c5995a58c08652ff198/previews/6ae74c5a95a58c08652ff1b5/download/image.webp",
       "archived": false,
@@ -6211,6 +6678,12 @@
       "bonds": [],
       "synergyName": "The Doves",
       "synergyEffect": "If there are at least 3 unique \"Ghoul Investigator\" units active, One-Eyed Investigator is empowered: the Kagune hits 3 times for 125% Damage (total), and all of his hits execute enemies that are Hemorrhaged or Bleeding and under 5% HP (bosses included)",
+      "synergies": [
+        {
+          "name": "The Doves",
+          "effect": "If there are at least 3 unique \"Ghoul Investigator\" units active, One-Eyed Investigator is empowered: the Kagune hits 3 times for 125% Damage (total), and all of his hits execute enemies that are Hemorrhaged or Bleeding and under 5% HP (bosses included)"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
@@ -6228,9 +6701,9 @@
       "roleTags": [
         "Boss Killer",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abeba676298c3abffb070ce/attachments/6ae74c474914261fdad88169/previews/6ae74c484914261fdad8821d/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6272,6 +6745,12 @@
       "bonds": [],
       "synergyName": "True Bankai",
       "synergyEffect": "If there are at least 3 Soul Reapers placed, gain 25% DMG and -10% SPA",
+      "synergies": [
+        {
+          "name": "True Bankai",
+          "effect": "If there are at least 3 Soul Reapers placed, gain 25% DMG and -10% SPA"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -6287,13 +6766,14 @@
         }
       ],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74ce4d25a443b024dd55f/attachments/6ae74c37a008ff1381c90311/previews/6ae74c37a008ff1381c9032e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
-      "rawDesc": "#### DMG: 1.3m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Unleashes a devastating slash, hitting every enemy on the map - 4x his normal attack damage against his current target, 2x against every other enemy\n\n#### CATEGORY: PHYSICAL / Soul Reaper\n\n#### **Synergy | True Bankai**\n\n#### If there are at least 3 Soul Reapers placed, gain 25% DMG and -10% SPA\n\n#### [https://trello.com/c/rRCX10pd/219-bleach-synergies](https://trello.com/c/rRCX10pd/219-bleach-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aa74ce4d25a443b024dd55f/attachments/6ab042b585f5f8d761ca0cf2/previews/6ab042b685f5f8d761ca0d0f/download/image.webp)\n\n[https://trello.com/c/3lZkTszk/50-severed-chain](https://trello.com/c/3lZkTszk/50-severed-chain \"smartCard-block\")\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")"
+      "rawDesc": "#### DMG: 1.3m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Unleashes a devastating slash, hitting every enemy on the map - 4x his normal attack damage against his current target, 2x against every other enemy\n\n#### CATEGORY: PHYSICAL / Soul Reaper\n\n#### **Synergy | True Bankai**\n\n#### If there are at least 3 Soul Reapers placed, gain 25% DMG and -10% SPA\n\n#### [https://trello.com/c/rRCX10pd/219-bleach-synergies](https://trello.com/c/rRCX10pd/219-bleach-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aa74ce4d25a443b024dd55f/attachments/6ab042b585f5f8d761ca0cf2/previews/6ab042b685f5f8d761ca0d0f/download/image.webp)\n\n[https://trello.com/c/3lZkTszk/50-severed-chain](https://trello.com/c/3lZkTszk/50-severed-chain \"smartCard-block\")\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")",
+      "evolvesFromId": "6aa75a35952450a21f56d7e3"
     },
     {
       "id": "6aad93901d4ab6aef8466f03",
@@ -6336,6 +6816,16 @@
       ],
       "synergyName": "Will of Power",
       "synergyEffect": "If there are at least 3 unique Cursed Clan units active, his basic attacks apply Amaterasu if Rinnegan is active (3% of his Damage stat per tick, permanent)",
+      "synergies": [
+        {
+          "name": "Will of Power",
+          "effect": "If there are at least 3 unique Cursed Clan units active, his basic attacks apply Amaterasu if Rinnegan is active (3% of his Damage stat per tick, permanent)"
+        },
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, gain 10% Crit Rate"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -6353,13 +6843,14 @@
       "roleTags": [
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "Summoner",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad93901d4ab6aef8466f03/attachments/6ae74bec70502ee6dcdb5f47/previews/6ae74bed70502ee6dcdb5f64/download/image.webp",
       "archived": false,
       "auditWarnings": [],
-      "rawDesc": "#### DMG: 1.5m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Summons Susanoo and fires an arrow, dealing 300% of his Damage to every enemy in the area\n\n#### [PASSIVE] - After using his ability, activates the Rinnegan for 30 seconds: +10% Crit Rate, +20% Crit Damage, +15% Damage\n\n#### [3★ Stars Passive] - Activates the 6 Tomoe Rinnegan - Rinnegan's own bonuses become +20% Crit Rate, +30% Crit Damage, +25% Damage\n\n#### CATEGORY: MAGICAL / Cursed Clan / Team 7\n\n#### [BOND] - If Maturo (Fox) is also placed, gain 10% Damage\n\n#### **Synergy 1 | Will of Power**\n\n#### If there are at least 3 unique Cursed Clan units active, his basic attacks apply Amaterasu if Rinnegan is active (3% of his Damage stat per tick, permanent)\n\n#### **Synergy 2 | Destined Team**\n\n#### If there are at least 3 unique Team 7 units active, gain 10% Crit Rate\n\n#### [https://trello.com/c/zV9hhydm/217-naruto-synergies](https://trello.com/c/zV9hhydm/217-naruto-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aad93901d4ab6aef8466f03/attachments/6ab04371a0d8c8b7dd476d7a/previews/6ab04371a0d8c8b7dd476d98/download/image.webp)\n\n[https://trello.com/c/8nyQGME8/251-rebirth-eye](https://trello.com/c/8nyQGME8/251-rebirth-eye \"smartCard-block\")\n\n‌\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")"
+      "rawDesc": "#### DMG: 1.5m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Summons Susanoo and fires an arrow, dealing 300% of his Damage to every enemy in the area\n\n#### [PASSIVE] - After using his ability, activates the Rinnegan for 30 seconds: +10% Crit Rate, +20% Crit Damage, +15% Damage\n\n#### [3★ Stars Passive] - Activates the 6 Tomoe Rinnegan - Rinnegan's own bonuses become +20% Crit Rate, +30% Crit Damage, +25% Damage\n\n#### CATEGORY: MAGICAL / Cursed Clan / Team 7\n\n#### [BOND] - If Maturo (Fox) is also placed, gain 10% Damage\n\n#### **Synergy 1 | Will of Power**\n\n#### If there are at least 3 unique Cursed Clan units active, his basic attacks apply Amaterasu if Rinnegan is active (3% of his Damage stat per tick, permanent)\n\n#### **Synergy 2 | Destined Team**\n\n#### If there are at least 3 unique Team 7 units active, gain 10% Crit Rate\n\n#### [https://trello.com/c/zV9hhydm/217-naruto-synergies](https://trello.com/c/zV9hhydm/217-naruto-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aad93901d4ab6aef8466f03/attachments/6ab04371a0d8c8b7dd476d7a/previews/6ab04371a0d8c8b7dd476d98/download/image.webp)\n\n[https://trello.com/c/8nyQGME8/251-rebirth-eye](https://trello.com/c/8nyQGME8/251-rebirth-eye \"smartCard-block\")\n\n‌\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")",
+      "evolvesFromId": "6aad9296c73c49a32e1a18fb"
     },
     {
       "id": "6aaef79064051e4c85272f9a",
@@ -6401,6 +6892,12 @@
       ],
       "synergyName": "Destined Team",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, truthseeker orbs also apply Slow for 2 seconds",
+      "synergies": [
+        {
+          "name": "Destined Team",
+          "effect": "If there are at least 3 unique Team 7 units active, truthseeker orbs also apply Slow for 2 seconds"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -6416,14 +6913,16 @@
         }
       ],
       "roleTags": [
+        "AoE / Wave Clear",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aaef79064051e4c85272f9a/attachments/6ae74c0caed7c62ee5891bbe/previews/6ae74c0caed7c62ee5891c68/download/image.webp",
       "archived": false,
       "auditWarnings": [],
-      "rawDesc": "#### DMG: 1.5m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Massive AOE - deals 150% of his Damage stat to the target and 100% to everyone within 40 studs of it, stunning all of them for 2 seconds\n\n#### [PASSIVE] - Enemies hit by his truthseeker orbs are Exposed. Exposed enemies take 10% more magic damage\n\n#### [3★ Stars Passive] - Fox Shuriken transforms into Destructive Shuriken, dealing 25% more damage and stunning enemies for 3 seconds instead of 2\n\n#### CATEGORY: PHYSICAL / Team 7\n\n#### [BOND] - If Tasuke (Susan) is also placed, gain 10% Damage\n\n#### **Synergy | Destined Team**\n\n#### If there are at least 3 unique Team 7 units active, truthseeker orbs also apply Slow for 2 seconds\n\n#### [https://trello.com/c/zV9hhydm/217-naruto-synergies](https://trello.com/c/zV9hhydm/217-naruto-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aaef79064051e4c85272f9a/attachments/6ab04354388472a7370840af/previews/6ab04354388472a7370840c2/download/image.webp)\n\n[https://trello.com/c/5NJiNewN/252-imagepng](https://trello.com/c/5NJiNewN/252-imagepng \"smartCard-block\")\n\n‌\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")"
+      "rawDesc": "#### DMG: 1.5m\n\n#### SPA: 6.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Massive AOE - deals 150% of his Damage stat to the target and 100% to everyone within 40 studs of it, stunning all of them for 2 seconds\n\n#### [PASSIVE] - Enemies hit by his truthseeker orbs are Exposed. Exposed enemies take 10% more magic damage\n\n#### [3★ Stars Passive] - Fox Shuriken transforms into Destructive Shuriken, dealing 25% more damage and stunning enemies for 3 seconds instead of 2\n\n#### CATEGORY: PHYSICAL / Team 7\n\n#### [BOND] - If Tasuke (Susan) is also placed, gain 10% Damage\n\n#### **Synergy | Destined Team**\n\n#### If there are at least 3 unique Team 7 units active, truthseeker orbs also apply Slow for 2 seconds\n\n#### [https://trello.com/c/zV9hhydm/217-naruto-synergies](https://trello.com/c/zV9hhydm/217-naruto-synergies \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6aaef79064051e4c85272f9a/attachments/6ab04354388472a7370840af/previews/6ab04354388472a7370840c2/download/image.webp)\n\n[https://trello.com/c/5NJiNewN/252-imagepng](https://trello.com/c/5NJiNewN/252-imagepng \"smartCard-block\")\n\n‌\n\n[https://trello.com/c/5xFqphaP/59-cosmic-essence](https://trello.com/c/5xFqphaP/59-cosmic-essence \"smartCard-block\")",
+      "evolvesFromId": "6aae70937ecefb459be326c8"
     },
     {
       "id": "6aa74d367e96bffb1dd73ce8",
@@ -6462,6 +6961,12 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "If there are at least 3 unique Leveling units active, each takedown Beru, Igris, or a Shadow Soldier confirms adds 1 Shadow (cap 10). At 10 Shadows, his next ability use also summons 3 bonus Shadow Soldiers of the weakest enemy in the zone, then the counter resets.",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "If there are at least 3 unique Leveling units active, each takedown Beru, Igris, or a Shadow Soldier confirms adds 1 Shadow (cap 10). At 10 Shadows, his next ability use also summons 3 bonus Shadow Soldiers of the weakest enemy in the zone, then the counter resets."
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -6478,9 +6983,9 @@
       ],
       "roleTags": [
         "AoE / Wave Clear",
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74d367e96bffb1dd73ce8/attachments/6afcf295532ea7303cc52a91/previews/6afcf296532ea7303cc52c8f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6525,6 +7030,12 @@
       "bonds": [],
       "synergyName": "Birthmark",
       "synergyEffect": "If there are at least 3 unique \"Joestar\" units active, the cap of Time Experience increases to 150 and another tier is revealed",
+      "synergies": [
+        {
+          "name": "Birthmark",
+          "effect": "If there are at least 3 unique \"Joestar\" units active, the cap of Time Experience increases to 150 and another tier is revealed"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -6536,9 +7047,14 @@
         }
       ],
       "roleTags": [
-        "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Time Experience: tope 100 (150 con sinergia Joestar) · Bonus ATK Speed máx. +25%.",
+          "en": "Time Experience: Cap 100 (150 with Joestar synergy) · ATK Speed bonus caps at +25%."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6acd8819a2bf4389551e5c40/attachments/6ae74bd196d7abba7e25a152/previews/6ae74bd196d7abba7e25a165/download/image.webp",
       "archived": false,
@@ -6583,6 +7099,12 @@
       "bonds": [],
       "synergyName": "Blood Frenzy",
       "synergyEffect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%",
+      "synergies": [
+        {
+          "name": "Blood Frenzy",
+          "effect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
@@ -6598,9 +7120,9 @@
         }
       ],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74e500bbfb36cebe73715/attachments/6ae74b9b2d8e56148ed3509b/previews/6ae74b9c2d8e56148ed350b8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6651,9 +7173,9 @@
         }
       ],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74da476b4782e5f8a3b74/attachments/6ae74bacc237d6dfc5a96c4b/previews/6ae74badc237d6dfc5a96c68/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6700,12 +7222,17 @@
       ],
       "passives": [
         "While Joe (Act 3) is active: for every 30 minutes he is placed, a random zone you have unlocked becomes Golden for 5 minutes. While you are in that zone, every 10s Joe (Act 3) rolls a 0.5% chance to dig up 1 Corpse Part (Act 4) - the evolution material for Joe (Act 4)",
-        "Joe shoots nails that deal 100% DMG each. Attacking a Boss grants 1 Dark Determination (cap 10); each stack grants +4% DMG to Bosses",
         "Joe shoots nails that deal 100% DMG each. Attacking a Boss grants 1 Dark Determination (cap 10); each stack grants +4% DMG to Bosses"
       ],
       "bonds": [],
       "synergyName": "Birthmark",
       "synergyEffect": "If there are at least 3 unique \"Joestar\" units active, Tusk's Wormhole becomes Empowered",
+      "synergies": [
+        {
+          "name": "Birthmark",
+          "effect": "If there are at least 3 unique \"Joestar\" units active, Tusk's Wormhole becomes Empowered"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -6714,8 +7241,8 @@
       ],
       "evolutionMaterials": [
         {
-          "materialId": "6acfe7ae062c42e43e861772",
-          "name": "Corpse Part (Act 4)"
+          "materialId": "6acfe7a3d7075dfcab892f10",
+          "name": "Corpse Part (Act 3)"
         }
       ],
       "roleTags": [
@@ -6723,10 +7250,11 @@
         "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6acfe3914bdde2aed37fa260/attachments/6ae744fc82795c8efcc7db4e/previews/6ae744fc82795c8efcc7db77/download/image.webp",
       "archived": false,
       "auditWarnings": [
-        "Alerta Trello: [PASSIVE 2] y [PASSIVE 3] tienen texto duplicado en el Trello original."
+        "Alerta Trello: [PASSIVE 2] y [PASSIVE 3] tienen texto duplicado en el Trello original (deduplicado)."
       ],
       "rawDesc": "#### DMG: 328k\n\n#### SPA: 4.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Joe drinks Herbal Tea, granting himself and allies within 3 tile of him on both sides +10% ATK Speed and +15% Crit Chance for 10s. Herbal Tea Regeneration cannot stack\n\n#### [PASSIVE 1] - While Joe (Act 3) is active: for every 30 minutes he is placed, a random zone you have unlocked becomes Golden for 5 minutes. While you are in that zone, every 10s Joe (Act 3) rolls a 0.5% chance to dig up 1 Corpse Part (Act 4) - the evolution material for Joe (Act 4)\n\n#### [PASSIVE 2] - Joe shoots nails that deal 100% DMG each. Attacking a Boss grants 1 Dark Determination (cap 10); each stack grants +4% DMG to Bosses\n\n#### [PASSIVE 3] - Joe shoots nails that deal 100% DMG each. Attacking a Boss grants 1 Dark Determination (cap 10); each stack grants +4% DMG to Bosses\n\n### Wormhole Nails:\n\n\\- Deal 50% DMG each\n\n\\- Leave the enemy 3% Critically Vulnerable per shot for 30s (not stackable via more Wormhole Nails)\n\n### Empowered Wormhole Nails (REQUIRES SYNERGY):\n\n\\- Deal 75% DMG each\n\n\\- Leave the enemy 5% Critically Vulnerable per shot permanently (not stackable via more Wormhole Nails)\n\n#### CATEGORY: MAGICAL / Joestar / Ball race\n\n#### **Synergy | Birthmark**\n\n#### If there are at least 3 unique \"Joestar\" units active, Tusk's Wormhole becomes Empowered\n\n#### [https://trello.com/c/f83OPAni/62-jojo-synergy](https://trello.com/c/f83OPAni/62-jojo-synergy \"smartCard-inline\")\n\n#### Evolves into: [https://trello.com/c/KqJiydse/114-imagepng](https://trello.com/c/KqJiydse/114-imagepng \"smartCard-inline\")\n\n![image.webp](https://trello.com/1/cards/6acfe3914bdde2aed37fa260/attachments/6ada15994c4f3683c634f92f/previews/6ada15994c4f3683c634f956/download/image.webp)",
       "evolvesFromId": "6acfe2f91215f87f9a37e01d"
@@ -6736,7 +7264,7 @@
       "shortLink": "QJ0yhPmW",
       "idShort": 410,
       "name": "Genos | \"Cyborg (Tanktop)\"",
-      "displayName": "Genos",
+      "displayName": "Genos (Tanktop)",
       "alias": "Cyborg (Tanktop)",
       "listName": "Craftable & Exclusive Units",
       "section": "Craftable Divines",
@@ -6770,6 +7298,12 @@
       "bonds": [],
       "synergyName": "S-Class Hero",
       "synergyEffect": "If there are at least 3 unique Hero Association units active, Cyborg (Tanktop) deals +30% DMG to enemies that are Stunned, Slowed, Suspended, Walking Backwards, or afflicted by any other type of CC",
+      "synergies": [
+        {
+          "name": "S-Class Hero",
+          "effect": "If there are at least 3 unique Hero Association units active, Cyborg (Tanktop) deals +30% DMG to enemies that are Stunned, Slowed, Suspended, Walking Backwards, or afflicted by any other type of CC"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -6782,9 +7316,9 @@
       ],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae4bed6799e1cdfdef07be7/attachments/6ae62d15f3a354d4f0515d59/previews/6ae62d15f3a354d4f0515dee/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6796,7 +7330,7 @@
       "shortLink": "pk8yNAQN",
       "idShort": 458,
       "name": "Baek Yoonho | Tiger (Beast)",
-      "displayName": "Baek Yoonho",
+      "displayName": "Baek Yoonho (Beast)",
       "alias": "Tiger (Beast)",
       "listName": "Craftable & Exclusive Units",
       "section": "Craftable Divines",
@@ -6835,6 +7369,12 @@
       "bonds": [],
       "synergyName": "Dungeon Expert",
       "synergyEffect": "On the last attack of Beast Rage, Tiger (Beast) applies 15% Slow for 5s and 5% Broken",
+      "synergies": [
+        {
+          "name": "Dungeon Expert",
+          "effect": "On the last attack of Beast Rage, Tiger (Beast) applies 15% Slow for 5s and 5% Broken"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -6851,6 +7391,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6af912edf3b0f054827d4467/attachments/6afcf282f1cacbff1b400a85/previews/6afcf282f1cacbff1b400ae4/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -6894,6 +7435,12 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
@@ -6910,9 +7457,9 @@
       ],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75011c20a17641d4daa6e/attachments/6ae7450e65939fd7e2394cac/previews/6ae7450f65939fd7e2394da9/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6954,6 +7501,12 @@
       "bonds": [],
       "synergyName": "Egoist",
       "synergyEffect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%.",
+      "synergies": [
+        {
+          "name": "Egoist",
+          "effect": "Requires 3 Egoists placed, attacks against the same enemy increase all Egoist character's DMG by 10% for 10 seconds, up to 50%."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9b1e93e6392ee5b2499a"
       ],
@@ -6969,8 +7522,10 @@
         }
       ],
       "roleTags": [
+        "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74fcbb1d16e819c3649cd/attachments/6ae745253471bf280bc1a538/previews/6ae745263471bf280bc1a5c8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -6982,7 +7537,7 @@
       "shortLink": "GlxiBZ4l",
       "idShort": 467,
       "name": "Tanjiro | \"Tonjira (Water)\"",
-      "displayName": "Tanjiro",
+      "displayName": "Tanjiro (Water)",
       "alias": "Tonjira (Water)",
       "listName": "Craftable & Exclusive Units",
       "section": "Craftable Secrets",
@@ -7012,6 +7567,12 @@
       "bonds": [],
       "synergyName": "Rookie Slayers",
       "synergyEffect": "Tonjira (Water)'s attacks do +10% DMG to enemies under 30% HP",
+      "synergies": [
+        {
+          "name": "Rookie Slayers",
+          "effect": "Tonjira (Water)'s attacks do +10% DMG to enemies under 30% HP"
+        }
+      ],
       "synergyGroupIds": [
         "6afd06283f72daf995cf3d7e"
       ],
@@ -7026,8 +7587,9 @@
       ],
       "evolutionNote": "Can evolve into: Tanjiro | \"Tonjira (Sun)\" by having 2500 Takedowns/assists with him on waves 150-300 at the Infinite Tower",
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6afd04d99daa6b77fee11f85/attachments/6b01c75164d6e26adfe5cb6b/previews/6b01c75164d6e26adfe5cc0c/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7039,7 +7601,7 @@
       "shortLink": "vxozIhFH",
       "idShort": 412,
       "name": "Garou | \"Hunter (Monster)\"",
-      "displayName": "Garou",
+      "displayName": "Garou (Monster)",
       "alias": "Hunter (Monster)",
       "listName": "Craftable & Exclusive Units",
       "section": "Craftable Secrets",
@@ -7069,6 +7631,12 @@
       "bonds": [],
       "synergyName": "Dragon Level Threat",
       "synergyEffect": "If there are at least 3 unique Villain Association units active, Hunter (Monster) has a 50% chance to Follow-Up with a basic attack after Water Stream Rock Smashing Fist",
+      "synergies": [
+        {
+          "name": "Dragon Level Threat",
+          "effect": "If there are at least 3 unique Villain Association units active, Hunter (Monster) has a 50% chance to Follow-Up with a basic attack after Water Stream Rock Smashing Fist"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -7078,9 +7646,9 @@
       "evolutionMaterials": [],
       "evolutionNote": "How to evolve? · Place him in Infinite Tower: his takedowns and assists on waves 200-300 evolve him into Garou (Cosmic) | \"Hunter (Cosmic)\" , right where he stands",
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ae27e5774826ff901386192/attachments/6ae74e1e198e71d98ab017d2/previews/6ae74e1f198e71d98ab017e5/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7123,10 +7691,18 @@
       "bonds": [],
       "synergyName": "Rogue Shinobi",
       "synergyEffect": "If there are at least 3 unique Cursed Clan units active, Sasuke (Ts) builds Chakra per takedown. After 50 takedowns, activates Curse Mark for 120 seconds (+15% Damage, +15% Crit Damage), then resets Chakra back to 0",
+      "synergies": [
+        {
+          "name": "Rogue Shinobi",
+          "effect": "If there are at least 3 unique Cursed Clan units active, Sasuke (Ts) builds Chakra per takedown. After 50 takedowns, activates Curse Mark for 120 seconds (+15% Damage, +15% Crit Damage), then resets Chakra back to 0"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
-      "evolvesIntoIds": [],
+      "evolvesIntoIds": [
+        "6aad93901d4ab6aef8466f03"
+      ],
       "evolutionMaterials": [
         {
           "materialId": "6aad90996901476f6bf8aeee",
@@ -7141,6 +7717,7 @@
         "DoT (Burn/Bleed)",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aad9296c73c49a32e1a18fb/attachments/6ae744d4936a2d5e26002b77/previews/6ae744d4936a2d5e26002b94/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7182,10 +7759,18 @@
       "bonds": [],
       "synergyName": "Team 7",
       "synergyEffect": "If there are at least 3 unique Team 7 units active, Naruto (Sage) starts building up Chakra after deployment. After 500 seconds have passed, enters Sage Mode for 120 seconds (-10% Attack Speed, +10% Crit Chance), then Chakra drops back to 0",
+      "synergies": [
+        {
+          "name": "Team 7",
+          "effect": "If there are at least 3 unique Team 7 units active, Naruto (Sage) starts building up Chakra after deployment. After 500 seconds have passed, enters Sage Mode for 120 seconds (-10% Attack Speed, +10% Crit Chance), then Chakra drops back to 0"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
-      "evolvesIntoIds": [],
+      "evolvesIntoIds": [
+        "6aaef79064051e4c85272f9a"
+      ],
       "evolutionMaterials": [
         {
           "materialId": "6aad9076768d68a8e25ae233",
@@ -7200,6 +7785,7 @@
         "Summoner",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aae70937ecefb459be326c8/attachments/6ae744afc88c283fc50068ab/previews/6ae744b0c88c283fc5006949/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7242,7 +7828,9 @@
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
-      "evolvesIntoIds": [],
+      "evolvesIntoIds": [
+        "6aa74ce4d25a443b024dd55f"
+      ],
       "evolutionMaterials": [
         {
           "materialId": "6aa740b0a3c61a3ab7e9b804",
@@ -7254,13 +7842,14 @@
         }
       ],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75a35952450a21f56d7e3/attachments/6ae74483f1e2a80850cdfb7b/previews/6ae74484f1e2a80850cdfc48/download/image.webp",
       "archived": false,
       "auditWarnings": [],
-      "rawDesc": "#### DMG: 250k\n\n#### SPA: 5.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Fires a 213-stud piercing beam, dealing 500% of his Damage stat to every enemy in its path\n\n#### CATEGORY: PHYSICAL / Soul Reaper\n\n![image.webp](https://trello.com/1/cards/6aa75a35952450a21f56d7e3/attachments/6ab0415f35cefaadd99758e7/previews/6ab0415f35cefaadd997590e/download/image.webp)\n\n[https://trello.com/c/D1nuKjlU/44-abyss-fang](https://trello.com/c/D1nuKjlU/44-abyss-fang \"smartCard-block\")\n\n[https://trello.com/c/kjw1MTuu/61-secret-essence](https://trello.com/c/kjw1MTuu/61-secret-essence \"smartCard-block\")"
+      "rawDesc": "#### DMG: 250k\n\n#### SPA: 5.0s\n\n#### CRIT: 10%\n\n#### CRIT DMG: 25%\n\n#### [ABILITY] - Fires a 213-stud piercing beam, dealing 500% of his Damage stat to every enemy in its path\n\n#### CATEGORY: PHYSICAL / Soul Reaper\n\n![image.webp](https://trello.com/1/cards/6aa75a35952450a21f56d7e3/attachments/6ab0415f35cefaadd99758e7/previews/6ab0415f35cefaadd997590e/download/image.webp)\n\n[https://trello.com/c/D1nuKjlU/44-abyss-fang](https://trello.com/c/D1nuKjlU/44-abyss-fang \"smartCard-block\")\n\n[https://trello.com/c/kjw1MTuu/61-secret-essence](https://trello.com/c/kjw1MTuu/61-secret-essence \"smartCard-block\")",
+      "evolvesFromId": "6aa75a630c49bbfc653d2a81"
     },
     {
       "id": "6aa759985daf851c4165dabc",
@@ -7305,8 +7894,9 @@
         }
       ],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa759985daf851c4165dabc/attachments/6ae7449fddab519c67fecdfa/previews/6ae744a0ddab519c67fecefc/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7357,14 +7947,15 @@
       ],
       "evolutionMaterials": [
         {
-          "materialId": "6acfe7a3d7075dfcab892f10",
-          "name": "Corpse Part (Act 3)"
+          "materialId": "6acfe78470bbc5e7254bf454",
+          "name": "Corpse Part (Act 2)"
         }
       ],
       "roleTags": [
         "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6acfe2f91215f87f9a37e01d/attachments/6ae7443a294a16631aa81cf2/previews/6ae7443b294a16631aa81dd0/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7407,7 +7998,9 @@
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
-      "evolvesIntoIds": [],
+      "evolvesIntoIds": [
+        "6aa75a35952450a21f56d7e3"
+      ],
       "evolutionMaterials": [
         {
           "materialId": "6aa740895d888db5459d156d",
@@ -7415,8 +8008,9 @@
         }
       ],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75a630c49bbfc653d2a81/attachments/6ae743e702922266dd1a0025/previews/6ae743e802922266dd1a0042/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7457,6 +8051,12 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
@@ -7468,8 +8068,9 @@
         }
       ],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75a54d34ae70857ff279c/attachments/6ae743f9aa29b37c118f19ca/previews/6ae743f9aa29b37c118f19e7/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7515,9 +8116,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa747dc0dcbba8cc103a727/attachments/6ae743b7e4e2465d5218b464/previews/6ae743b8e4e2465d5218b4f2/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7560,14 +8161,21 @@
       "bonds": [],
       "synergyName": "Limit Break",
       "synergyEffect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed.",
+      "synergies": [
+        {
+          "name": "Limit Break",
+          "effect": "If at least 3 Super Warriors are active, every 25 seconds a random Super Warrior enters Limit Break for 10 seconds, gaining 50% DMG and 15% Attack Speed."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a796e2019b55560b386"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "Boss Killer"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa7483673785835b6be52a0/attachments/6ae743948d71b48793a9ed53/previews/6ae743948d71b48793a9ed86/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7613,9 +8221,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa747cf4d022c48b8e5d274/attachments/6ae743a7fbfe77346b463fb5/previews/6ae743a7fbfe77346b463fc8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7659,8 +8267,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa748309b15748286928fd1/attachments/6ae74380424cb85cca2611c9/previews/6ae74381424cb85cca2612b1/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7704,8 +8313,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74841cc1400bb46a7e7aa/attachments/6ae74366b7cbd033f14b6042/previews/6ae74366b7cbd033f14b6170/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7748,15 +8358,21 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa747d2bccf936213625da5/attachments/6ae743460276d65b1f619acc/previews/6ae743460276d65b1f619adf/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7800,9 +8416,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa7483cebb5954f7bc89791/attachments/6ae7433997813990fc985825/previews/6ae7433997813990fc985838/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7848,8 +8464,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa748202dae21e28a0b8edf/attachments/6ae7432ab15b7af98b6fb00e/previews/6ae7432ab15b7af98b6fb021/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -7860,7 +8477,7 @@
       "shortLink": "uQbZgZuc",
       "idShort": 483,
       "name": "Joker | \"Phantom\"",
-      "displayName": "Joker",
+      "displayName": "Joker (Phantom)",
       "alias": "Phantom",
       "listName": "Gamemodes & Limited Units",
       "section": "Raids",
@@ -7914,6 +8531,12 @@
       "bonds": [],
       "synergyName": "With The Stars And Us",
       "synergyEffect": "The two allies adjacent to Phantom gain +5% ATK Speed and +5% Crit Chance",
+      "synergies": [
+        {
+          "name": "With The Stars And Us",
+          "effect": "The two allies adjacent to Phantom gain +5% ATK Speed and +5% Crit Chance"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
@@ -7927,6 +8550,18 @@
         "CC / Freeze / Stun",
         "Summoner",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "no_crit",
+          "es": "Invocación Nightveil: copia 50% de DMG y CD de Phantom, es intargeteable y NO puede hacer Crítico.",
+          "en": "Nightveil Summon: Copies 50% of Phantom’s DMG & CD, untargetable, and CANNOT Crit."
+        },
+        {
+          "kind": "stack_cap",
+          "es": "Topes de kit: Arcana The Fool máx. 100% Hope (+50% DMG); buff de Crit DMG aliado máx. +15% por partida.",
+          "en": "Kit Caps: The Fool Arcana caps at 100% Hope (+50% DMG); ally Crit DMG buff caps at +15% per run."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6b04dff44eaab9587561643e/attachments/6b0c44911ba06126443b724c/previews/6b0c44931ba06126443b73a9/download/image.webp",
       "archived": false,
@@ -7983,6 +8618,12 @@
       "bonds": [],
       "synergyName": "Bury The Light",
       "synergyEffect": "Whenever Vincent triggers Judgement Cut, Freeze the enemy for 2s. Any additional Judgement Cut triggers refreshes this Freeze duration",
+      "synergies": [
+        {
+          "name": "Bury The Light",
+          "effect": "Whenever Vincent triggers Judgement Cut, Freeze the enemy for 2s. Any additional Judgement Cut triggers refreshes this Freeze duration"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
@@ -7990,9 +8631,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6b04dfd015b9399e1e583fdf/attachments/6b0a4d117f6c52a8e565834c/previews/6b0a4d127f6c52a8e5658428/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8056,7 +8697,13 @@
       "threeStarPassive": "Whenever Pod Program performs an action, 4A has a 50% Chance to Follow-Up with a basic attack that deals 40% DMG",
       "bonds": [],
       "synergyName": "Flowers For Machines",
-      "synergyEffect": "Unlock a new active button titled Self Destruct",
+      "synergyEffect": "Unlock a new active button titled Self Destruct · Self Destruct: · Channels for 5s · Releases a massive Full Map AOE explosion dealing 500% DMG · Self-stuns for 5s, and Stuns the two allies adjacent to you for 2s · 35% DMG for 120s",
+      "synergies": [
+        {
+          "name": "Flowers For Machines",
+          "effect": "Unlock a new active button titled Self Destruct · Self Destruct: · Channels for 5s · Releases a massive Full Map AOE explosion dealing 500% DMG · Self-stuns for 5s, and Stuns the two allies adjacent to you for 2s · 35% DMG for 120s"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
@@ -8064,9 +8711,19 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "cdr_ignore",
+          "es": "CDR NO afecta al enfriamiento interno de cada Pod (solo al cambio de modo).",
+          "en": "CD Reduction does NOT affect each Pod’s internal cooldown (only the mode-switch ability)."
+        },
+        {
+          "kind": "self_debuff",
+          "es": "Sinergia Self Destruct: se auto-stunea 5s, stunea a los 2 aliados adyacentes 2s y aplica -35% DMG por 120s.",
+          "en": "Self Destruct Synergy: Self-stuns 5s, stuns both adjacent allies 2s, and applies -35% DMG for 120s."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6b04dfe231289a0e8b20ca03/attachments/6b0a4cef299898a5439f3561/previews/6b0a4cef299898a5439f3582/download/image.webp",
       "archived": false,
@@ -8124,16 +8781,23 @@
       "bonds": [],
       "synergyName": "Viscount of New York",
       "synergyEffect": "When enemies are within 50 Studs of the base, every 10s Love will use Rake, slashing forward with her umbrella in a large cone AOE, dealing 500% DMG and building 30% Love Bites",
+      "synergies": [
+        {
+          "name": "Viscount of New York",
+          "effect": "When enemies are within 50 Studs of the base, every 10s Love will use Rake, slashing forward with her umbrella in a large cone AOE, dealing 500% DMG and building 30% Love Bites"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
+        "Boss Killer",
         "AoE / Wave Clear",
-        "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6b04dfea3f9135d6cc894eec/attachments/6b0a4d00eda843c977fce60c/previews/6b0a4d00eda843c977fce61f/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8180,6 +8844,12 @@
       ],
       "synergyName": "Shadow Army",
       "synergyEffect": "When Crimson damages an enemy inflicted by any type of DOT, apply 20% Slow for 5s",
+      "synergies": [
+        {
+          "name": "Shadow Army",
+          "effect": "When Crimson damages an enemy inflicted by any type of DOT, apply 20% Slow for 5s"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -8188,8 +8858,14 @@
       "roleTags": [
         "AoE / Wave Clear",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Extensión de Slow: +1s por ataque a enemigos ralentizados (tope +10s por instancia/enemigo).",
+          "en": "Slow Extension: +1s per attack on Slowed enemies (cap +10s per instance/enemy)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6af5c850f0a5032ae0e75d46/attachments/6af90bb9d0bc26070144214f/previews/6af90bbbd0bc26070144229f/download/image.webp",
       "archived": false,
@@ -8246,17 +8922,24 @@
       "bonds": [],
       "synergyName": "Joestar Hater",
       "synergyEffect": "If there are at least 3 unique \"Brando\" units active, Za Warudo becomes Empowered (10s cooldown)",
+      "synergies": [
+        {
+          "name": "Joestar Hater",
+          "effect": "If there are at least 3 unique \"Brando\" units active, Za Warudo becomes Empowered (10s cooldown)"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
+        "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
         "CC / Freeze / Stun",
-        "Summoner",
-        "Crit Scaler"
+        "Summoner"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6acd57ca7a0b44cd96b078d0/attachments/6ae7478a224f4b507dac8adf/previews/6ae7478b224f4b507dac8c67/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8298,6 +8981,12 @@
       "bonds": [],
       "synergyName": "Tokyo’s Hunger",
       "synergyEffect": "If there are at least 3 unique Ghoul units active, redirected attacks apply Bleed for 3 ticks for 15% damage each",
+      "synergies": [
+        {
+          "name": "Tokyo’s Hunger",
+          "effect": "If there are at least 3 unique Ghoul units active, redirected attacks apply Bleed for 3 ticks for 15% damage each"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
@@ -8308,9 +8997,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abe9472439c020657e18cc7/attachments/6ae7479c07ff6fd8679bd6b5/previews/6ae7479c07ff6fd8679bd6e8/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8372,17 +9061,28 @@
       "bonds": [],
       "synergyName": "Jackpot!",
       "synergyEffect": "Whenever Daniel switches styles all allied units gain +1% DMG for 10s (cap 10%)",
+      "synergies": [
+        {
+          "name": "Jackpot!",
+          "effect": "Whenever Daniel switches styles all allied units gain +1% DMG for 10s (cap 10%)"
+        }
+      ],
       "synergyGroupIds": [
         "6b04e0af786c83a8c56e5b06"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Boss Killer",
         "DoT (Burn/Bleed)",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Style Points (tope 100, Rango SSS = +35% DMG; decae 1/s tras 2s sin baja; bajas por DoT no suman) · Jackpot! tope +10% DMG aliado.",
+          "en": "Style Points (cap 100, SSS Rank = +35% DMG; decays 1/s after 2s; DoT kills grant 0) · Jackpot! caps at +10% ally DMG."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6affb83e53b21b9bf07d47e7/attachments/6b09b61bbd63bddd0602b260/previews/6b09b61cbd63bddd0602b273/download/image.webp",
       "archived": false,
@@ -8430,8 +9130,14 @@
       "evolutionMaterials": [],
       "roleTags": [
         "Boss Killer",
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Minigun: +5% ATK Speed por ataque hasta 6 acumulaciones (tope +30%, se reinicia tras 3s sin atacar).",
+          "en": "Minigun: +5% ATK Speed per attack up to 6 stacks (cap +30%, resets after 3s idle)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6af5c8a5908c0980c85fdf26/attachments/6b0c8ef7816e15ff7fcfcca4/previews/6b0c8ef8816e15ff7fcfce0a/download/image.webp",
       "archived": false,
@@ -8481,20 +9187,28 @@
       "threeStarPassive": "If Light confirms a takedown while Sword of Light is active, she instantly follows up on the nearest Boss-Class enemy with a basic attack",
       "bonds": [],
       "synergyName": "Dungeon Experts",
-      "synergyEffect": "If there are at least 3 unique Leveling units active, when using Sword of Light:",
+      "synergyEffect": "If there are at least 3 unique Leveling units active, when using Sword of Light: · 15% DMG · Basic attack multi-hits increase from 8 -> 15",
+      "synergies": [
+        {
+          "name": "Dungeon Experts",
+          "effect": "If there are at least 3 unique Leveling units active, when using Sword of Light: · 15% DMG · Basic attack multi-hits increase from 8 -> 15"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
       "evolvesIntoIds": [],
-      "evolutionMaterials": [
-        {
-          "materialId": "6ac92bfb3ab4692447082d9d",
-          "name": "Badge"
-        }
-      ],
+      "evolutionMaterials": [],
       "roleTags": [
         "Boss Killer",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Sword of Light: +3s de duración por baja hasta un tope de 30s activos simultáneos (+50% Crit DMG a Bosses, +30% ATK Speed).",
+          "en": "Sword of Light: +3s duration per takedown capped at 30s at once (+50% Crit DMG vs Bosses, +30% ATK Speed)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ac928d69e4cdd33efd3c10e/attachments/6b0c8ed2aaa5e0d8d7a7054f/previews/6b0c8ed2aaa5e0d8d7a70692/download/image.webp",
       "archived": false,
@@ -8541,9 +9255,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ab7f64716e176263fa7afcf/attachments/6b0c8ec3b7cf13184b182eab/previews/6b0c8ec3b7cf13184b182ebe/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8585,6 +9299,12 @@
       "bonds": [],
       "synergyName": "True Bankai",
       "synergyEffect": "If there are at least 3 Soul Reapers placed, heal all summons for 50% of damage done whilst Blood Bankai is active",
+      "synergies": [
+        {
+          "name": "True Bankai",
+          "effect": "If there are at least 3 Soul Reapers placed, heal all summons for 50% of damage done whilst Blood Bankai is active"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a587353f7c34b40d1a3"
       ],
@@ -8592,10 +9312,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "DoT (Burn/Bleed)",
-        "Support / Buff",
-        "Summoner",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74c5720894744f83f2e54/attachments/6b0c8eaadf4d6b0ad9e1e2e0/previews/6b0c8eabdf4d6b0ad9e1e2f3/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8646,6 +9365,12 @@
       ],
       "synergyName": "Shadow Army",
       "synergyEffect": "If there are at least 3 unique \"Monarch Servant\" units active, whenever Ant applies Fear, Ant gains +5% ATK Speed for 10s (cap 15%)",
+      "synergies": [
+        {
+          "name": "Shadow Army",
+          "effect": "If there are at least 3 unique \"Monarch Servant\" units active, whenever Ant applies Fear, Ant gains +5% ATK Speed for 10s (cap 15%)"
+        }
+      ],
       "synergyGroupIds": [
         "6ab7f4c71615a01574784b25"
       ],
@@ -8653,8 +9378,16 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
+        "Support / Buff",
         "CC / Freeze / Stun",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Bond Jin-Woo: +0.015% DMG por crítico (tope 83.33%) · Sinergia Monarch Servant: +5% ATK Speed por Fear (tope 15%).",
+          "en": "Jin-Woo Bond: +0.015% DMG per Crit (cap 83.33%) · Monarch Servant Synergy: +5% ATK Speed on Fear (cap 15%)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6af5c86714645dde085a41aa/attachments/6af90b84726bc562af7c24e7/previews/6af90b85726bc562af7c252a/download/image.webp",
       "archived": false,
@@ -8700,9 +9433,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "AoE / Wave Clear",
-        "DoT (Burn/Bleed)",
-        "Crit Scaler"
+        "DoT (Burn/Bleed)"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abc666e88479e239faffd29/attachments/6ae742e2e343e74da4036d76/previews/6ae742e2e343e74da4036e0e/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8745,9 +9478,9 @@
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "AoE / Wave Clear",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74ef7881557fbaad5a96e/attachments/6ae7428d8c816d5c5b27182d/previews/6ae7428e8c816d5c5b271840/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8788,6 +9521,12 @@
       "bonds": [],
       "synergyName": "Devil Intel",
       "synergyEffect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters",
+      "synergies": [
+        {
+          "name": "Devil Intel",
+          "effect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
@@ -8795,9 +9534,9 @@
       "evolutionMaterials": [],
       "roleTags": [
         "Boss Killer",
-        "Support / Buff",
-        "Crit Scaler"
+        "Support / Buff"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74cb4e7d8c9db00369fb7/attachments/6ae742d240b119f5cc5691eb/previews/6ae742d240b119f5cc569244/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8838,15 +9577,21 @@
       "bonds": [],
       "synergyName": "Black Flash",
       "synergyEffect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage.",
+      "synergies": [
+        {
+          "name": "Black Flash",
+          "effect": "If there are at least 3 Jujutsu Sorcerers placed, have a 30% chance to follow your attack up with a Black Flash, dealing 50% of your damage."
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a542f7393ca142e95fd"
       ],
       "evolvesIntoIds": [],
       "evolutionMaterials": [],
       "roleTags": [
-        "Summoner",
-        "Crit Scaler"
+        "AoE / Wave Clear"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74fc026084c0d26881c35/attachments/6ae742af2b8068ec142292ad/previews/6ae742b02b8068ec14229360/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8865,7 +9610,7 @@
       "element": "Light",
       "damageType": "PHYSICAL",
       "factions": [
-        "Adventurer’s Party"
+        "Adventurer's Party"
       ],
       "obtainable": true,
       "obtainMethods": [
@@ -8889,6 +9634,12 @@
       "bonds": [],
       "synergyName": "Adventurer's Party",
       "synergyEffect": "If there are at least 3 members of the adventurer's party present, boost Lucky Boost to 10%",
+      "synergies": [
+        {
+          "name": "Adventurer's Party",
+          "effect": "If there are at least 3 members of the adventurer's party present, boost Lucky Boost to 10%"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a720aac633f37ba18f5"
       ],
@@ -8898,6 +9649,7 @@
         "Support / Buff",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa75be9657242b1161271b5/attachments/6ae742c1c5184ae96d23c112/previews/6ae742c1c5184ae96d23c20b/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -8941,6 +9693,12 @@
       "bonds": [],
       "synergyName": "Snake Nation Survivor",
       "synergyEffect": "If there are at least 3 unique Choom units active, each time Nomad applies Stun via Neural Overload, he has a 2% Chance to apply Confusion to that enemy",
+      "synergies": [
+        {
+          "name": "Snake Nation Survivor",
+          "effect": "If there are at least 3 unique Choom units active, each time Nomad applies Stun via Neural Overload, he has a 2% Chance to apply Confusion to that enemy"
+        }
+      ],
       "synergyGroupIds": [
         "6aebf1f9515d826cdbaeaca7"
       ],
@@ -8954,15 +9712,16 @@
           "Nomad (Capri)'s targeting settings aren't able to be switched / changed in this form",
           "After 50s have passed from being in this mode, Nomad (Capri) strikes a random enemy down for +600% DMG, then reverts back to Nomad",
           "Each attack Nomad (Capri) performs has a 25% Chance to Follow-Up with a huge explosion, applying 2 ticks of Burn that deal 75% DMG each"
-        ]
+        ],
+        "synergyEffect": "If there are at least 3 unique Choom units active, each takedown Nomad (Capri) confirms on an enemy adds 1s to the timer Psychosis is counting down on"
       },
       "roleTags": [
         "Boss Killer",
         "DoT (Burn/Bleed)",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aeca7a0f585fee988524bd6/attachments/6aef248f472448a7b942870e/previews/6aef248f472448a7b9428739/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -9010,6 +9769,12 @@
       "bonds": [],
       "synergyName": "God Level Threat",
       "synergyEffect": "If there are at least 3 unique Villain Association units active, whenever Dominator secures a takedown on an enemy with his own Burn applied, that Burn spreads to the closest enemy, which takes the exact amount of Burn left over",
+      "synergies": [
+        {
+          "name": "God Level Threat",
+          "effect": "If there are at least 3 unique Villain Association units active, whenever Dominator secures a takedown on an enemy with his own Burn applied, that Burn spreads to the closest enemy, which takes the exact amount of Burn left over"
+        }
+      ],
       "synergyGroupIds": [
         "6ae27fee8cad222c9b689e01"
       ],
@@ -9019,6 +9784,7 @@
         "name": "Dominator (White)",
         "dmg": 1700000,
         "spa": 7,
+        "bossDmgBonus": 0.3,
         "ability": "Dominator (White) rises into the air and begins charging 2 Energy per second (cap 60). The ability can be recast at any point during the charging period, with different effects based on the Energy count. When recast, Dominator (White) uses all of the stored Energy and unleashes a massive line AOE beam, piercing through every enemy it touches",
         "passives": [
           "Dominator (White)'s attacks in this form deal +30% DMG to Boss-Class enemies"
@@ -9029,8 +9795,14 @@
         "Boss Killer",
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "True Power tope 60 cargas (activa Meteoric Burst); en forma White carga Energía hasta tope 60.",
+          "en": "True Power caps at 60 charges (unlocks Meteoric Burst); White form charges Energy up to cap 60."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6ae27d3bd023576a87ffa99f/attachments/6ae62ce831b6d9f97253d6a6/previews/6ae62ce831b6d9f97253d6cc/download/image.webp",
       "archived": false,
@@ -9089,6 +9861,12 @@
       "bonds": [],
       "synergyName": "Manipulator of Fate",
       "synergyEffect": "If there are at least 3 unique \"Time Stand User\" units active, when an enemy comes closer than 36 studs to Rio (Heaven), instantly Time Stop the battlefield for 3.6s and deal 140% DMG to that enemy. (1436s global cooldown)",
+      "synergies": [
+        {
+          "name": "Manipulator of Fate",
+          "effect": "If there are at least 3 unique \"Time Stand User\" units active, when an enemy comes closer than 36 studs to Rio (Heaven), instantly Time Stop the battlefield for 3.6s and deal 140% DMG to that enemy. (1436s global cooldown)"
+        }
+      ],
       "synergyGroupIds": [
         "6ac84def61d7514b848a25ae"
       ],
@@ -9102,6 +9880,7 @@
         "CC / Freeze / Stun",
         "Crit Scaler"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6ace60502290473b8bfae779/attachments/6ae741da9fd29e2976e30562/previews/6ae741da9fd29e2976e30575/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -9154,9 +9933,9 @@
       "roleTags": [
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6adc0e995aa1dd1f3fdae83a/attachments/6ae74777f2701ff474223b45/previews/6ae74778f2701ff474223bf5/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -9202,6 +9981,12 @@
       "bonds": [],
       "synergyName": "The Doves",
       "synergyEffect": "If there are at least 3 unique \"Ghoul Investigator\" units active, White Reaper uses both IXA and Narukami at the same time (the passive switch still applies to basic attacks and Quinque Mastery",
+      "synergies": [
+        {
+          "name": "The Doves",
+          "effect": "If there are at least 3 unique \"Ghoul Investigator\" units active, White Reaper uses both IXA and Narukami at the same time (the passive switch still applies to basic attacks and Quinque Mastery"
+        }
+      ],
       "synergyGroupIds": [
         "6abc69e1f54e1d83fda20714"
       ],
@@ -9210,9 +9995,9 @@
       "roleTags": [
         "Boss Killer",
         "DoT (Burn/Bleed)",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6abeba723508effe1ae31c0c/attachments/6ae74235a91cc2807bb2a3d6/previews/6ae74236a91cc2807bb2a3e9/download/image.webp",
       "archived": false,
       "auditWarnings": [
@@ -9261,6 +10046,12 @@
       "bonds": [],
       "synergyName": "Catastrophe",
       "synergyEffect": "If there are at least 3 unique Cursed Clan units active, Madara's ability is casted again after a 1 second delay",
+      "synergies": [
+        {
+          "name": "Catastrophe",
+          "effect": "If there are at least 3 unique Cursed Clan units active, Madara's ability is casted again after a 1 second delay"
+        }
+      ],
       "synergyGroupIds": [
         "6aad9a4e8984c192dcb5e80f"
       ],
@@ -9270,6 +10061,13 @@
         "AoE / Wave Clear",
         "DoT (Burn/Bleed)",
         "Crit Scaler"
+      ],
+      "specialRules": [
+        {
+          "kind": "stack_cap",
+          "es": "Bloodlust: tope 50 (se reinicia tras 10s sin baja; hitos a 25 y 50 Bloodlust).",
+          "en": "Bloodlust: Cap 50 (resets after 10s without a takedown; milestones at 25 and 50 Bloodlust)."
+        }
       ],
       "imageUrl": "https://trello.com/1/cards/6aad92e01d4ab6aef845222a/attachments/6ae74210e3539ecca438e038/previews/6ae74210e3539ecca438e061/download/image.webp",
       "archived": false,
@@ -9314,6 +10112,16 @@
       "bonds": [],
       "synergyName": "Blood Frenzy",
       "synergyEffect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%",
+      "synergies": [
+        {
+          "name": "Blood Frenzy",
+          "effect": "If there are at least 3 devils active, killing an enemy boosts DMG by 5% for 10 seconds, up to 35%"
+        },
+        {
+          "name": "Devil Intel",
+          "effect": "If there are at least 3 Devil Hunters active, enemies that survive for 15 seconds become Exposed, taking 25% increased DMG from devil hunters"
+        }
+      ],
       "synergyGroupIds": [
         "6aaf4f6d8414fee95ff0b81c"
       ],
@@ -9322,9 +10130,9 @@
       "roleTags": [
         "AoE / Wave Clear",
         "Support / Buff",
-        "CC / Freeze / Stun",
-        "Crit Scaler"
+        "CC / Freeze / Stun"
       ],
+      "specialRules": [],
       "imageUrl": "https://trello.com/1/cards/6aa74c3b3585427567f2fe63/attachments/6ae7420389129964fd795759/previews/6ae7420489129964fd7957fa/download/image.webp",
       "archived": false,
       "auditWarnings": [],
@@ -9346,7 +10154,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6acfe3914bdde2aed37fa260"
+        "6ad0e6f745366a36ae253b4b"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6acfe7ae062c42e43e861772/attachments/6ad2390c3eb34840d3ad7fad/previews/6ad2390c3eb34840d3ad804f/download/image.webp"
@@ -9377,9 +10185,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6ac8fa2f78402c7de9226c63",
-        "6ac26f0c8233af52bab90a8d",
-        "6ac928d69e4cdd33efd3c10e"
+        "6ac8fa2f78402c7de9226c63"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6ac92bfb3ab4692447082d9d/attachments/6ac92bfb3ab4692447082db1/previews/6ac92bfc3ab4692447082ddd/download/image.webp"
@@ -9410,7 +10216,6 @@
         }
       ],
       "usedForUnitIds": [
-        "6ae27e31ba6a91f75e83cf5a",
         "6ae27f107c4b59dc2cf28139"
       ],
       "usedForAccessoryIds": [],
@@ -9427,7 +10232,7 @@
           "type": "Raid",
           "name": "Tree Hideout",
           "targetId": "6abd353b20d9ab9ee28687e0",
-          "note": "https://trello.com/c/GpL4zuzH/27-11th-ward-raid \"smartCard-inline\""
+          "note": "Extreme Difficulty"
         },
         {
           "type": "Raid Shop",
@@ -9530,8 +10335,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aad93901d4ab6aef8466f03",
-        "6aad9245a753e50e3b9255e7"
+        "6aad93901d4ab6aef8466f03"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aaf668a85f5f8d76195ec2b/attachments/6aaf668a85f5f8d76195eca9/previews/6aaf668b85f5f8d76195ed80/download/image.webp"
@@ -9562,8 +10366,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aaef79064051e4c85272f9a",
-        "6aad9236a6714d03b7a5abfe"
+        "6aaef79064051e4c85272f9a"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aaf669dfbc94589271ee827/attachments/6aaf669dfbc94589271ee83f/previews/6aaf669efbc94589271ee846/download/image.webp"
@@ -9594,8 +10397,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa74ce4d25a443b024dd55f",
-        "6aa75d7e7db397b8dd9600b0"
+        "6aa74ce4d25a443b024dd55f"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa7412a164d94483b380ce8/attachments/6aa741eb8ef011e6e3b2b64a/previews/6aa741ec8ef011e6e3b2b651/download/image_2026-09-13_203759919.webp"
@@ -9626,8 +10428,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa74e500bbfb36cebe73715",
-        "6aa75c04f3f24a5927e678cc"
+        "6aa74e500bbfb36cebe73715"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa741259b57d65b60adec18/attachments/6aa741d33e7eead4e4c88f64/previews/6aa741d43e7eead4e4c89003/download/image_2026-09-13_203736247.webp"
@@ -9643,7 +10444,7 @@
           "type": "Raid",
           "name": "Rio's Mansion",
           "targetId": "6acfe041c53bcb6113b0bd4e",
-          "note": "https://trello.com/c/8MV5Swuh/104-egypt-raid \"smartCard-inline\""
+          "note": "Extreme Difficulty"
         },
         {
           "type": "Raid Shop",
@@ -9652,7 +10453,6 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa75ceabdf7f2620bcb6e64",
         "6acd8819a2bf4389551e5c40"
       ],
       "usedForAccessoryIds": [],
@@ -9684,8 +10484,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa74da476b4782e5f8a3b74",
-        "6aa75bef45072daf1160c898"
+        "6aa74da476b4782e5f8a3b74"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa74122375c2a626c43d790/attachments/6aa741c0d5688cac32bed71c/previews/6aa741c1d5688cac32bed7ed/download/image_2026-09-13_203717625.webp"
@@ -9716,8 +10515,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa74d367e96bffb1dd73ce8",
-        "6aa75bcc326ae0ac41c1a1c4"
+        "6aa74d367e96bffb1dd73ce8"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa74120995ee6da874c98fa/attachments/6aa74140d1113541d71e82ad/previews/6aa74141d1113541d71e82fa/download/image_2026-09-13_203509327.webp"
@@ -9808,7 +10606,6 @@
         }
       ],
       "usedForUnitIds": [
-        "6aeca7335136972c33d76933",
         "6aeca76915ae2f0ff2f62b67"
       ],
       "usedForAccessoryIds": [],
@@ -9864,8 +10661,7 @@
         {
           "type": "Raid",
           "name": "Crimson Gate Raid",
-          "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "targetId": "6af90d819b0d7985a39b84be"
         },
         {
           "type": "Raid Shop",
@@ -9945,8 +10741,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa75011c20a17641d4daa6e",
-        "6aa75c5e2f4b628f09ae971c"
+        "6aa75011c20a17641d4daa6e"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa740d7e99d65ac8ada47be/attachments/6aa740dedfc2e1ec91835ef4/previews/6aa740dfdfc2e1ec91836084/download/image_2026-09-13_203331507.webp"
@@ -9965,7 +10760,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6acfe2f91215f87f9a37e01d"
+        "6acfe3914bdde2aed37fa260"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6acfe7a3d7075dfcab892f10/attachments/6acfe7a4d7075dfcab892f24/previews/6acfe7a4d7075dfcab892f46/download/image.webp"
@@ -9984,7 +10779,6 @@
         }
       ],
       "usedForUnitIds": [
-        "6ae4beba76aebfa76a4951c2",
         "6ae4bed6799e1cdfdef07be7"
       ],
       "usedForAccessoryIds": [],
@@ -10033,12 +10827,10 @@
           "type": "Raid",
           "name": "Crimson Gate Raid",
           "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "note": "C, B and A-Ranks"
         }
       ],
       "usedForUnitIds": [
-        "6adc0e7d2f2b7f7362e7e8fe",
-        "6af5c8f11b37e859afa38d2c",
         "6af912edf3b0f054827d4467"
       ],
       "usedForAccessoryIds": [],
@@ -10101,8 +10893,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa74fcbb1d16e819c3649cd",
-        "6aa75c6525aec12e25d4796b"
+        "6aa74fcbb1d16e819c3649cd"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa740d923b7a0278fa4db6f/attachments/6aa740ed9f5a32d08d52249f/previews/6aa740ee9f5a32d08d5224a6/download/image_2026-09-13_203346258.webp"
@@ -10132,7 +10923,6 @@
         }
       ],
       "usedForUnitIds": [
-        "6afd053228a9ec610488f6e2",
         "6afd04d99daa6b77fee11f85"
       ],
       "usedForAccessoryIds": [],
@@ -10164,8 +10954,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aad9296c73c49a32e1a18fb",
-        "6aad9245a753e50e3b9255e7"
+        "6aad9296c73c49a32e1a18fb"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aad90996901476f6bf8aeee/attachments/6aad90996901476f6bf8af39/previews/6aad909a6901476f6bf8af40/download/image.webp"
@@ -10196,8 +10985,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aae70937ecefb459be326c8",
-        "6aad9236a6714d03b7a5abfe"
+        "6aae70937ecefb459be326c8"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aad9076768d68a8e25ae233/attachments/6aad9076768d68a8e25ae332/previews/6aad9077768d68a8e25ae643/download/image.webp"
@@ -10227,8 +11015,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa75a35952450a21f56d7e3",
-        "6aa75d7e7db397b8dd9600b0"
+        "6aa75a35952450a21f56d7e3"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa740b0a3c61a3ab7e9b804/attachments/6aa740b6709e7abf04e94ce1/previews/6aa740b6709e7abf04e94dad/download/image_2026-09-13_203250903.webp"
@@ -10354,9 +11141,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa759985daf851c4165dabc",
-        "6aa75c962de171f6b5377798",
-        "6ad0f04d8dd7254d067cc1f2"
+        "6aa759985daf851c4165dabc"
       ],
       "usedForAccessoryIds": [
         "6acfc4a7c5c9aff4064f9fd1",
@@ -10378,7 +11163,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6ace605debb6d47da7ac395a"
+        "6acfe2f91215f87f9a37e01d"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6acfe78470bbc5e7254bf454/attachments/6acfe78470bbc5e7254bf468/previews/6acfe78570bbc5e7254bf4c1/download/image.webp"
@@ -10441,8 +11226,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa75a630c49bbfc653d2a81",
-        "6aa75d7e7db397b8dd9600b0"
+        "6aa75a630c49bbfc653d2a81"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa740895d888db5459d156d/attachments/6aa7408e7acdae7b25326bbc/previews/6aa7408f7acdae7b25326bd2/download/image_2026-09-13_203211393.webp"
@@ -10473,8 +11257,7 @@
         }
       ],
       "usedForUnitIds": [
-        "6aa75a54d34ae70857ff279c",
-        "6aa75d6df42d85b725bf99af"
+        "6aa75a54d34ae70857ff279c"
       ],
       "usedForAccessoryIds": [],
       "imageUrl": "https://trello.com/1/cards/6aa73fcfd14b6632adfe04cb/attachments/6aa7403ef9e85c4cdf37bb16/previews/6aa7403ff9e85c4cdf37bb1d/download/image_2026-09-13_203050713.webp"
@@ -10928,8 +11711,7 @@
         {
           "type": "Raid",
           "name": "Crimson Gate Raid",
-          "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "targetId": "6af90d819b0d7985a39b84be"
         }
       ],
       "usedForUnitIds": [],
@@ -10946,8 +11728,7 @@
         {
           "type": "Raid",
           "name": "Crimson Gate Raid",
-          "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "targetId": "6af90d819b0d7985a39b84be"
         }
       ],
       "usedForUnitIds": [],
@@ -10964,8 +11745,7 @@
         {
           "type": "Raid",
           "name": "Crimson Gate Raid",
-          "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "targetId": "6af90d819b0d7985a39b84be"
         }
       ],
       "usedForUnitIds": [],
@@ -10980,11 +11760,10 @@
       "description": "Opens a C-Rank Crimson Gate",
       "sources": [
         {
-          "type": "Raid",
+          "type": "Zone",
           "name": "Dungeon - Zone 13",
           "targetId": "6aad85be53bfd7cd477cbbe1",
-          "dropRatePct": 0.01,
-          "note": "https://trello.com/c/KVEEKYuW/194-dungeon-zone-13 \"smartCard-inline\""
+          "dropRatePct": 0.01
         }
       ],
       "usedForUnitIds": [],
@@ -11209,7 +11988,7 @@
       "shortLink": "Q7Cb2TTY",
       "name": "Instant Clear Ticket",
       "category": "Miscellaneous Items",
-      "description": "Consume for a Free Infinite Tower Instant Clear, clears up to your highest wave.\nObtainable from:\n- Buying with Robux",
+      "description": "Consume for a Free Infinite Tower Instant Clear, clears up to your highest wave.",
       "sources": [
         {
           "type": "Infinite Tower",
@@ -11319,7 +12098,7 @@
       "shortLink": "eS6pWT7R",
       "name": "Blood Vial",
       "category": "Currencies",
-      "description": "Raid currency earned from clearing Rio’s Mansion Raid, can be used on the Blood Vial Shop Can be dropped from:\n- Rio's Mansion",
+      "description": "Raid currency earned from clearing Rio’s Mansion Raid, can be used on the Blood Vial Shop",
       "sources": [
         {
           "type": "Raid Shop",
@@ -11329,8 +12108,7 @@
         {
           "type": "Raid",
           "name": "Rio's Mansion",
-          "targetId": "6acfe041c53bcb6113b0bd4e",
-          "note": "https://trello.com/c/8MV5Swuh/104-egypt-raid \"smartCard-inline\""
+          "targetId": "6acfe041c53bcb6113b0bd4e"
         }
       ],
       "usedForUnitIds": [],
@@ -11342,7 +12120,7 @@
       "shortLink": "XtEP05dC",
       "name": "RC Cells",
       "category": "Currencies",
-      "description": "Raid currency earned from clearing Tree Hideout Raid, can be used on the RC Cells Shop Can be dropped from:\n- Tree Hideout",
+      "description": "Raid currency earned from clearing Tree Hideout Raid, can be used on the RC Cells Shop",
       "sources": [
         {
           "type": "Raid Shop",
@@ -11352,8 +12130,7 @@
         {
           "type": "Raid",
           "name": "Tree Hideout",
-          "targetId": "6abd353b20d9ab9ee28687e0",
-          "note": "https://trello.com/c/GpL4zuzH/27-11th-ward-raid \"smartCard-inline\""
+          "targetId": "6abd353b20d9ab9ee28687e0"
         }
       ],
       "usedForUnitIds": [],
@@ -11365,7 +12142,7 @@
       "shortLink": "z2wAg6eH",
       "name": "Shadow Energy",
       "category": "Currencies",
-      "description": "Raid currency earned from Crimson Gate Raid, can be used on the Shadow Energy Shop Can be dropped from:\n- Crimson Gate Raid",
+      "description": "Raid currency earned from Crimson Gate Raid, can be used on the Shadow Energy Shop",
       "sources": [
         {
           "type": "Raid Shop",
@@ -11375,8 +12152,7 @@
         {
           "type": "Raid",
           "name": "Crimson Gate Raid",
-          "targetId": "6af90d819b0d7985a39b84be",
-          "note": "https://trello.com/c/C1jAmy3q/216-crimson-gate-raid \"smartCard-inline\""
+          "targetId": "6af90d819b0d7985a39b84be"
         }
       ],
       "usedForUnitIds": [],
@@ -13012,31 +13788,31 @@
           "itemId": "6af90f34651104138aefb6d6",
           "itemName": "The System",
           "cost": "50000 Shadow Energies",
-          "stock": "https://trello.com/c/s2XcKtvn/220-imagepng \"smartCard-inline\""
+          "stock": "Unlimited Stock"
         },
         {
           "itemId": "6af90fa6eabd811e641db9a9",
           "itemName": "Crimson's Sword",
           "cost": "25000 Shadow Energies",
-          "stock": "https://trello.com/c/cMVrpuyR/221-crimsons-sword \"smartCard-inline\""
+          "stock": "1"
         },
         {
           "itemId": "6af910f0f59ef2692265a6c9",
           "itemName": "Crimson's Helmet",
           "cost": "800 Shadow Energies",
-          "stock": "https://trello.com/c/Spwjniro/222-imagepng \"smartCard-inline\""
+          "stock": "10"
         },
         {
           "itemId": "6af9111164826fdbec695bad",
           "itemName": "Crimson's Armor",
           "cost": "800 Shadow Energies",
-          "stock": "https://trello.com/c/qCZvX9Ee/223-imagepng \"smartCard-inline\""
+          "stock": "10"
         },
         {
           "itemId": "6aa742ef3d190c225509aa5a",
           "itemName": "Trait Shard",
           "cost": "10 Shadow Energies",
-          "stock": "https://trello.com/c/KBGjkIZh/56-trait-shard \"smartCard-inline\""
+          "stock": "100"
         }
       ],
       "imageUrl": "https://trello.com/1/cards/6af90e21710ac8772791404e/attachments/6af90e21710ac87727914081/previews/6af90e21710ac87727914b88/download/image.webp",
@@ -13065,31 +13841,31 @@
           "itemId": "6acd57ca7a0b44cd96b078d0",
           "itemName": "Dio | \"Rio\"",
           "cost": "1000 Blood Vials",
-          "stock": "https://trello.com/c/D6ivpuL6/79-dio-rio \"smartCard-inline\""
+          "stock": "3"
         },
         {
           "itemId": "6ad23b15f66fd867616f376b",
           "itemName": "Totako's Hat",
           "cost": "2500 Blood Vials",
-          "stock": "https://trello.com/c/zdeIAUX3/121-totakos-hat \"smartCard-inline\""
+          "stock": "Unlimited Stock"
         },
         {
           "itemId": "6acfc489d6520b5ae04e9369",
           "itemName": "Rio's Headband",
           "cost": "300 Blood Vials",
-          "stock": "https://trello.com/c/sDtscRAr/87-rios-headband \"smartCard-inline\""
+          "stock": "5"
         },
         {
           "itemId": "6acfc519c22964bea88996d2",
           "itemName": "Rio's Belt",
           "cost": "300 Blood Vials",
-          "stock": "https://trello.com/c/so0azWjM/96-rios-belt \"smartCard-inline\""
+          "stock": "5"
         },
         {
           "itemId": "6aa742ef3d190c225509aa5a",
           "itemName": "Trait Shard",
           "cost": "10 Blood Vials",
-          "stock": "https://trello.com/c/KBGjkIZh/56-trait-shard \"smartCard-inline\""
+          "stock": "100"
         }
       ],
       "imageUrl": "https://trello.com/1/cards/6ad239f8bde5a00baf6fe50f/attachments/6ad269642cdab53a1e66120e/previews/6ad269652cdab53a1e661392/download/image.webp",
@@ -13118,31 +13894,31 @@
           "itemId": "6abe9472439c020657e18cc7",
           "itemName": "Kaneki | \"Ken\"",
           "cost": "1000 RC Cells",
-          "stock": "https://trello.com/c/JvZneYQG/30-imagepng \"smartCard-inline\""
+          "stock": "3"
         },
         {
           "itemId": "6abe92263d5aed1824f77f9e",
           "itemName": "Centipede",
           "cost": "600 RC Cells",
-          "stock": "https://trello.com/c/koIywTlt/29-imagepng \"smartCard-inline\""
+          "stock": "Unlimited Stock"
         },
         {
           "itemId": "6abc64dd930a3a402cb7991c",
           "itemName": "Ken Mask",
           "cost": "300 RC Cells",
-          "stock": "https://trello.com/c/plrd7pNs/3-kaneki-mask \"smartCard-inline\""
+          "stock": "5"
         },
         {
           "itemId": "6abc64f1d7a48f4cea7c6993",
           "itemName": "Ken Kagune",
           "cost": "300 RC Cells",
-          "stock": "https://trello.com/c/ZhHPiHQ5/4-kaneki-kagune \"smartCard-inline\""
+          "stock": "5"
         },
         {
           "itemId": "6aa742ef3d190c225509aa5a",
           "itemName": "Trait Shard",
           "cost": "10 RC Cells",
-          "stock": "https://trello.com/c/KBGjkIZh/56-trait-shard \"smartCard-inline\""
+          "stock": "100"
         }
       ],
       "imageUrl": "https://trello.com/1/cards/6abe9b69ae03c33e334dcba0/attachments/6ad239cabe3999f63da64da3/previews/6ad239cabe3999f63da64dca/download/image.webp",
@@ -14150,7 +14926,7 @@
       {
         "materialId": "6aa74340527fe7ac51203bdc",
         "materialName": "Cosmic Essence",
-        "dropRatePct": 50,
+        "dropRatePct": 0.07,
         "note": "Floor 50+ 0.07 + Increases the chance every floor"
       },
       {
@@ -14167,19 +14943,19 @@
       },
       {
         "materialName": "Egg | Special Accessory",
-        "dropRatePct": 150,
+        "dropRatePct": 0.07,
         "note": "Floor 150+ (0.07%)"
       },
       {
         "materialId": "6aa740b0a3c61a3ab7e9b804",
         "materialName": "Abyss Fang",
-        "dropRatePct": 50,
+        "dropRatePct": 6.67,
         "note": "Floor 50+ (6.67%)"
       },
       {
         "materialId": "6aa74276509e878117756edc",
         "materialName": "Time Potion",
-        "dropRatePct": 50,
+        "dropRatePct": 1.33,
         "note": "Floor 50+ (1.33%)"
       },
       {

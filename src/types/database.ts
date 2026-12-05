@@ -1,4 +1,22 @@
+export type Language = 'es' | 'en';
+
 export type ElementType = 'Fire' | 'Ice' | 'Wind' | 'Earth' | 'Light' | 'Dark' | 'Unknown';
+
+export type UnitSpecialRuleKind =
+  | 'crit_cap'
+  | 'no_crit'
+  | 'no_attack'
+  | 'buff_immune'
+  | 'cdr_ignore'
+  | 'stack_cap'
+  | 'self_debuff'
+  | 'locked_gear';
+
+export interface UnitSpecialRule {
+  kind: UnitSpecialRuleKind;
+  es: string;
+  en: string;
+}
 
 export type DamageCategory = 'PHYSICAL' | 'MAGICAL' | 'UNKNOWN';
 
@@ -32,9 +50,19 @@ export interface UnitTransformation {
   name: string;
   dmg: number;
   spa: number;
+  dmgBonusPct?: number; // e.g. 0.20 from Slayer Mark (+20% DMG)
+  critChanceBonus?: number; // e.g. 0.20 from Slayer Mark (+20% Crit Chance)
+  critDmgBonus?: number; // e.g. 0.20 from Slayer Mark (+20% Crit DMG)
+  bossDmgBonus?: number; // e.g. 0.30 from Dominator (White) (+30% Boss DMG)
   ability?: string;
   passives: string[];
   threeStarPassive?: string;
+  synergyEffect?: string;
+}
+
+export interface UnitSynergyEntry {
+  name: string;
+  effect: string;
 }
 
 export interface UnitRecord {
@@ -66,6 +94,7 @@ export interface UnitRecord {
   bonds: string[];
   synergyName?: string;
   synergyEffect?: string;
+  synergies?: UnitSynergyEntry[];
   synergyGroupIds: string[];
   evolvesFromId?: string;
   evolvesIntoIds: string[];
@@ -74,6 +103,7 @@ export interface UnitRecord {
   exclusiveAccessoryId?: string;
   transformation?: UnitTransformation;
   roleTags: UnitRoleTag[];
+  specialRules?: UnitSpecialRule[];
   imageUrl?: string;
   archived: boolean;
   auditWarnings: string[];
@@ -372,4 +402,19 @@ export interface EvolutionChecklistEntry {
     owned: number;
   }[];
   createdAt: string;
+}
+
+export interface InventoryUnitEntry extends TeamSlotConfig {
+  nickname?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type AutoTeamGoal = 'tower' | 'crusher' | 'boss' | 'elemental_zone';
+
+export interface AppVersionManifest {
+  version: string;
+  builtAt: string;
+  highlightsEs: string[];
+  highlightsEn: string[];
 }

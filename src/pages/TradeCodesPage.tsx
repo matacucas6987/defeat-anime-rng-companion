@@ -11,12 +11,20 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import type { CalibrationConfig, NormalizedDatabase, UnitRecord } from '../types/database';
-import { getStarLabel } from '../utils/dpsEngine';
 import { RarityBadge } from '../components/Badges';
+import {
+  getMutationName,
+  getStarLabelLocalized,
+  getTraitName,
+  useI18n,
+} from '../i18n/I18nContext';
+import { soundEngine } from '../audio/soundEngine';
 
 interface TradeCodesPageProps {
   db: NormalizedDatabase;
   calibration: CalibrationConfig;
+  onNotify?: (msg: string) => void;
+  embedded?: boolean;
 }
 
 interface TradeOfferEntry {
@@ -52,7 +60,6 @@ function computeTradeValue(
   calibration: CalibrationConfig,
 ): { total: number; scarcityMult: number; mutMult: number; starMult: number; traitBonus: number } {
   const base = RARITY_BASE_VALUE[unit.rarity] || 100;
-  // Unobtainable units carry huge scarcity premium over permanently Rollable units
   let scarcityMult = 1.0;
   if (!unit.obtainable) scarcityMult = 2.6;
   else if (unit.obtainMethods.includes('Robux Only')) scarcityMult = 1.8;
@@ -79,7 +86,7 @@ function computeTradeValue(
   };
   const starMult = starMap[entry.starLevel] ?? 1.0;
 
-  const trait = calibration.traits.find((t) => t.id === entry.traitId);
+  const trait = calibration.traits.find((tr) => tr.id === entry.traitId);
   let traitBonus = 0;
   if (trait && trait.id !== 'none') {
     if (trait.bossTier === 'S+' || trait.aoeTier === 'S+') traitBonus = 450;
@@ -93,7 +100,13 @@ function computeTradeValue(
   return { total, scarcityMult, mutMult, starMult, traitBonus };
 }
 
-export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
+export function TradeCodesPage({
+  db,
+  calibration,
+  onNotify,
+  embedded = false,
+}: TradeCodesPageProps) {
+  const { lang, t } = useI18n();
   const tradeableUnits = useMemo(
     () =>
       db.units
@@ -122,6 +135,7 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
   const addEntry = (side: 'yours' | 'theirs') => {
     const u = tradeableUnits[0];
     if (!u) return;
+    soundEngine.playClick();
     const item: TradeOfferEntry = {
       id: `${side}-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
       unitId: u.id,
@@ -144,15 +158,34 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
     return acc + (u ? computeTradeValue(e, u, calibration).total : 0);
   }, 0);
 
-  const diffPct = yourTotal > 0 ? ((theirTotal - yourTotal) / yourTotal) * 100 : 0;
-  const verdict =
+  const diffPct =
+    yourTotal > 0
+      ? ((theirTotal - yourTotal) / yourTotal) * 100
+      : theirTotal > 0
+        ? 100
+        : 0;
+
+  const verdictKind =
     yourTotal === 0 && theirTotal === 0
       ? 'NEUTRAL'
-      : diffPct >= 12
-        ? 'WIN (Ganas valor)'
-        : diffPct <= -12
-          ? 'LOSS (Pierdes valor)'
-          : 'FAIR (Intercambio justo)';
+      : yourTotal === 0 && theirTotal > 0
+        ? 'WIN'
+        : theirTotal === 0 && yourTotal > 0
+          ? 'LOSS'
+          : diffPct >= 12
+            ? 'WIN'
+            : diffPct <= -12
+              ? 'LOSS'
+              : 'FAIR';
+
+  const verdictLabel =
+    verdictKind === 'WIN'
+      ? t('GANAS (WIN)', 'WIN (Gain Value)')
+      : verdictKind === 'LOSS'
+        ? t('PIERDES (LOSS)', 'LOSS (Lose Value)')
+        : verdictKind === 'FAIR'
+          ? t('JUSTO (FAIR)', 'FAIR (Balanced Trade)')
+          : t('NEUTRAL', 'NEUTRAL');
 
   const givingUnobForRollable =
     yourOffer.some((e) => {
@@ -169,12 +202,18 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
   const historicalCodes = useMemo(() => db.codes.filter((c) => !c.active), [db.codes]);
 
   const copyText = async (key: string, text: string) => {
+    soundEngine.playChime();
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      // ignore clipboard errors in restricted frames
+      // ignore
     }
     setCopiedCode(key);
+    onNotify?.(
+      key === '__all__'
+        ? t('¡Todos los códigos activos copiados!', 'All active codes copied!')
+        : t(`Código "${text}" copiado`, `Code "${text}" copied`),
+    );
     setTimeout(() => setCopiedCode(null), 1800);
   };
 
@@ -194,10 +233,10 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
         </div>
         <button
           onClick={() => addEntry(side)}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-bold text-white cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
-          Añadir Unidad
+          {t('Añadir Unidad', 'Add Unit')}
         </button>
       </div>
 
@@ -210,9 +249,10 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
               <div className="flex items-center justify-between gap-2">
                 <select
                   value={entry.unitId}
-                  onChange={(e) =>
-                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, unitId: e.target.value } : x)))
-                  }
+                  onChange={(e) => {
+                    soundEngine.playClick();
+                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, unitId: e.target.value } : x)));
+                  }}
                   className="flex-1 min-w-0 px-2 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-xs font-bold text-white"
                 >
                   {tradeableUnits.map((unit) => (
@@ -223,7 +263,10 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
                   ))}
                 </select>
                 <button
-                  onClick={() => setEntries(entries.filter((x) => x.id !== entry.id))}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setEntries(entries.filter((x) => x.id !== entry.id));
+                  }}
                   className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -233,46 +276,49 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
               <div className="grid grid-cols-3 gap-1.5 text-[11px]">
                 <select
                   value={entry.mutationId}
-                  onChange={(e) =>
-                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, mutationId: e.target.value } : x)))
-                  }
+                  onChange={(e) => {
+                    soundEngine.playClick();
+                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, mutationId: e.target.value } : x)));
+                  }}
                   className="px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-200"
                 >
                   {calibration.mutations.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.name} ({m.valueMult}x)
+                      {getMutationName(m, lang)} ({m.valueMult}x)
                     </option>
                   ))}
                 </select>
 
                 <select
                   value={entry.starLevel}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    soundEngine.playClick();
                     setEntries(
                       entries.map((x) =>
                         x.id === entry.id ? { ...x, starLevel: parseInt(e.target.value, 10) } : x,
                       ),
-                    )
-                  }
+                    );
+                  }}
                   className="px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-200"
                 >
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((st) => (
                     <option key={st} value={st}>
-                      {getStarLabel(st)}
+                      {getStarLabelLocalized(st, lang)}
                     </option>
                   ))}
                 </select>
 
                 <select
                   value={entry.traitId}
-                  onChange={(e) =>
-                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, traitId: e.target.value } : x)))
-                  }
+                  onChange={(e) => {
+                    soundEngine.playClick();
+                    setEntries(entries.map((x) => (x.id === entry.id ? { ...x, traitId: e.target.value } : x)));
+                  }}
                   className="px-2 py-1 rounded-lg bg-slate-900 border border-white/10 text-slate-200"
                 >
-                  {calibration.traits.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name}
+                  {calibration.traits.map((tr) => (
+                    <option key={tr.id} value={tr.id}>
+                      {getTraitName(tr, lang)}
                     </option>
                   ))}
                 </select>
@@ -289,19 +335,20 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
                           : 'bg-rose-500/20 text-rose-200 border border-rose-500/40'
                       }`}
                     >
-                      {u.obtainable ? 'Obtainable' : 'UNOBTAINABLE (2.6x)'}
+                      {u.obtainable ? t('Obtenible', 'Obtainable') : 'UNOBTAINABLE (2.6x)'}
                     </span>
                     <label className="inline-flex items-center gap-1 text-slate-400 cursor-pointer ml-1">
                       <input
                         type="checkbox"
                         checked={entry.doubleTrait}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          soundEngine.playToggle(e.target.checked);
                           setEntries(
                             entries.map((x) =>
                               x.id === entry.id ? { ...x, doubleTrait: e.target.checked } : x,
                             ),
-                          )
-                        }
+                          );
+                        }}
                         className="accent-fuchsia-500"
                       />
                       2x Trait
@@ -321,39 +368,46 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
-          <Scale className="w-6 h-6 text-rose-300" />
-          Validador de Tradeos & Códigos Activos
-        </h1>
-        <p className="text-xs text-slate-400 mt-1">
-          Evalúa intercambios diferenciando unidades <strong>Unobtainable</strong> vs. <strong>Rollable</strong> + valor de mutación, estrellas y traits, y copia los códigos activos en un clic.
-        </p>
-      </div>
+      {!embedded && (
+        <div>
+          <h1 className="text-2xl font-black text-white flex items-center gap-2">
+            <Scale className="w-6 h-6 text-rose-300" />
+            {t('Validador de Tradeos & Códigos Activos', 'Trade Value Checker & Active Codes')}
+          </h1>
+          <p className="text-xs text-slate-400 mt-1">
+            {t(
+              'Evalúa intercambios diferenciando unidades Unobtainable vs. Rollable + valor de mutación, estrellas y traits.',
+              'Evaluate trades weighting Unobtainable vs. Rollable scarcity + mutation, star, and trait value.',
+            )}
+          </p>
+        </div>
+      )}
 
       {/* Trade Verdict Banner */}
       <section
         className={`glass-panel rounded-2xl p-5 border ${
-          verdict.startsWith('WIN')
-            ? 'border-emerald-400/45 bg-emerald-500/5'
-            : verdict.startsWith('LOSS')
-              ? 'border-rose-400/45 bg-rose-500/5'
-              : 'border-amber-400/40 bg-amber-500/5'
+          verdictKind === 'WIN'
+            ? 'border-emerald-400/50 bg-emerald-500/5'
+            : verdictKind === 'LOSS'
+              ? 'border-rose-400/50 bg-rose-500/5'
+              : 'border-amber-400/45 bg-amber-500/5'
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-[11px] font-bold uppercase text-slate-400">Veredicto del Intercambio</div>
+            <div className="text-[11px] font-bold uppercase text-slate-400">
+              {t('Veredicto del Intercambio', 'Trade Verdict')}
+            </div>
             <div
               className={`text-2xl font-black mt-0.5 ${
-                verdict.startsWith('WIN')
+                verdictKind === 'WIN'
                   ? 'text-emerald-300'
-                  : verdict.startsWith('LOSS')
+                  : verdictKind === 'LOSS'
                     ? 'text-rose-300'
                     : 'text-amber-200'
               }`}
             >
-              {verdict}{' '}
+              {verdictLabel}{' '}
               {yourTotal > 0 && (
                 <span className="text-base font-mono">
                   ({diffPct >= 0 ? '+' : ''}
@@ -364,8 +418,8 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
           </div>
 
           <div className="text-xs text-slate-300 font-mono">
-            Entregas: <strong className="text-white">{yourTotal.toLocaleString()}</strong> · Recibes:{' '}
-            <strong className="text-cyan-300">{theirTotal.toLocaleString()}</strong>
+            {t('Entregas:', 'Giving:')} <strong className="text-white">{yourTotal.toLocaleString()}</strong> ·{' '}
+            {t('Recibes:', 'Receiving:')} <strong className="text-cyan-300">{theirTotal.toLocaleString()}</strong>
           </div>
         </div>
 
@@ -373,9 +427,11 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
           <div className="mt-3 p-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200 flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
-              <strong>Alerta de escasez:</strong> Estás entregando al menos una unidad{' '}
-              <strong>UNOBTAINABLE</strong> a cambio únicamente de unidades <strong>Rollable</strong>{' '}
-              (que aún pueden conseguirse farmeando). Su valor suele apreciarse con cada update.
+              <strong>{t('Alerta de escasez:', 'Scarcity warning:')}</strong>{' '}
+              {t(
+                'Estás entregando al menos una unidad UNOBTAINABLE a cambio únicamente de unidades Rollable (que aún se pueden farmear). Su valor suele apreciarse con cada actualización.',
+                'You are giving at least one UNOBTAINABLE unit solely for Rollable units (still farmable). Limited units typically appreciate each update.',
+              )}
             </span>
           </div>
         )}
@@ -384,7 +440,7 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
       {/* Two-Column Trade Comparison */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {renderOfferColumn(
-          'Tu Oferta (Lo que das)',
+          t('Tu Oferta (Lo que das)', 'Your Offer (Giving)'),
           'yours',
           yourOffer,
           setYourOffer,
@@ -392,7 +448,7 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
           'text-rose-300',
         )}
         {renderOfferColumn(
-          'Oferta Recibida (Lo que obtienes)',
+          t('Oferta Recibida (Lo que obtienes)', 'Their Offer (Receiving)'),
           'theirs',
           theirOffer,
           setTheirOffer,
@@ -407,13 +463,16 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
           <div>
             <h2 className="text-base font-black text-white flex items-center gap-2">
               <Ticket className="w-5 h-5 text-emerald-300" />
-              Códigos Activos del Trello ({activeCodes.length})
+              {t('Códigos Activos del Trello', 'Active Trello Codes')} ({activeCodes.length})
             </h2>
             <p className="text-xs text-slate-400">
-              Canjeables en el menú Shop (área Death Castle). Extraídos de la tarjeta #183 Working Codes.
+              {t(
+                'Canjeables en el menú Shop (área Death Castle). Extraídos de la tarjeta #183 Working Codes.',
+                'Redeem inside the Shop menu (Death Castle area). Parsed from card #183 Working Codes.',
+              )}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() =>
                 void copyText(
@@ -421,17 +480,24 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
                   activeCodes.map((c) => c.code).join('\n'),
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold cursor-pointer"
+              className="btn-anime-emerald inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
             >
               {copiedCode === '__all__' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedCode === '__all__' ? '¡Todos copiados!' : 'Copiar todos los activos'}
+              {copiedCode === '__all__'
+                ? t('¡Todos copiados!', 'All copied!')
+                : t('Copiar todos los activos', 'Copy all active')}
             </button>
             <button
-              onClick={() => setShowHistorical((v) => !v)}
+              onClick={() => {
+                soundEngine.playToggle(!showHistorical);
+                setShowHistorical((v) => !v);
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-slate-300 text-xs font-semibold cursor-pointer"
             >
               <History className="w-3.5 h-3.5" />
-              {showHistorical ? 'Ocultar históricos' : `Ver históricos (${historicalCodes.length})`}
+              {showHistorical
+                ? t('Ocultar históricos', 'Hide historical')
+                : t(`Ver históricos (${historicalCodes.length})`, `Show historical (${historicalCodes.length})`)}
             </button>
           </div>
         </div>
@@ -440,7 +506,7 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
           {activeCodes.map((c) => (
             <div
               key={c.code}
-              className="p-4 rounded-xl bg-slate-950/80 border border-emerald-400/30 flex flex-col justify-between gap-3"
+              className="p-4 rounded-xl bg-slate-950/80 border border-emerald-400/35 flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -454,10 +520,10 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
               </div>
               <button
                 onClick={() => void copyText(c.code, c.code)}
-                className="w-full py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-100 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="btn-anime-emerald w-full py-2 rounded-lg text-slate-950 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {copiedCode === c.code ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                {copiedCode === c.code ? 'Copiado al portapapeles' : 'Copiar Código'}
+                {copiedCode === c.code ? t('Copiado', 'Copied') : t('Copiar Código', 'Copy Code')}
               </button>
             </div>
           ))}
@@ -466,7 +532,10 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
         {showHistorical && historicalCodes.length > 0 && (
           <div className="pt-3 border-t border-white/10 space-y-2">
             <h3 className="text-xs font-bold uppercase text-slate-400">
-              Códigos Históricos (recuperados del historial de acciones UPD 11–14 — pueden estar expirados)
+              {t(
+                'Códigos Históricos (UPD 11–14 — pueden estar expirados)',
+                'Historical Codes (UPD 11–14 — may be expired)',
+              )}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {historicalCodes.map((c) => (
@@ -482,7 +551,7 @@ export function TradeCodesPage({ db, calibration }: TradeCodesPageProps) {
                   <button
                     onClick={() => void copyText(c.code, c.code)}
                     className="shrink-0 p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
-                    title="Copiar código"
+                    title={t('Copiar código', 'Copy code')}
                   >
                     {copiedCode === c.code ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>

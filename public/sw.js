@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dar-companion-v3';
+const CACHE_NAME = 'dar-companion-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,8 +24,21 @@ self.addEventListener('install', (event) => {
           ),
         ),
       )
-      .then(() => self.skipWaiting()),
+      .then(() => {
+        // On brand-new install (no existing controller), activate immediately;
+        // on updates, wait cleanly until the user confirms "Download & Update Now"
+        if (!self.registration.active) {
+          return self.skipWaiting();
+        }
+        return undefined;
+      }),
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -41,6 +54,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never cache version.json so update checks always read fresh server state (fails silently offline)
+  if (url.pathname.endsWith('/version.json')) return;
+
   // Never hijack downloadable offline packages (.zip / .html downloads)
   if (url.pathname.includes('/downloads/') || url.pathname.endsWith('.zip')) return;
 

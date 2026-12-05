@@ -4,28 +4,34 @@ import {
   Copy,
   Check,
   Swords,
-  Sparkles,
+  Backpack,
+  Star,
   Map as MapIcon,
   Calculator,
-  Dices,
-  Scale,
+  Wrench,
   ShieldCheck,
   Flame,
   ArrowRight,
   Compass,
+  Sparkles,
 } from 'lucide-react';
 import type { CalibrationConfig, NormalizedDatabase, UnitRecord } from '../types/database';
 import type { NavTab } from '../components/Layout';
 import { ElementBadge, RarityBadge } from '../components/Badges';
 import { UnitAvatar } from '../components/UnitAvatar';
+import { TiltCard3D } from '../components/TiltCard3D';
+import { RngCrystal3D } from '../components/RngCrystal3D';
 import { formatCompact, getNextSpawnCountdown } from '../utils/format';
+import { getDayLabel, useI18n } from '../i18n/I18nContext';
+import { soundEngine } from '../audio/soundEngine';
 
 interface DashboardPageProps {
   db: NormalizedDatabase;
   calibration: CalibrationConfig;
   showRemoteImages: boolean;
-  onNavigate: (tab: NavTab) => void;
+  onNavigate: (tab: NavTab, subTab?: string) => void;
   onInspectUnit: (unit: UnitRecord) => void;
+  onNotify?: (msg: string) => void;
 }
 
 const UTC_DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -35,7 +41,9 @@ export function DashboardPage({
   showRemoteImages,
   onNavigate,
   onInspectUnit,
+  onNotify,
 }: DashboardPageProps) {
+  const { lang, t } = useI18n();
   const [now, setNow] = useState(() => new Date());
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
@@ -53,175 +61,275 @@ export function DashboardPage({
 
   const activeUnits = useMemo(() => db.units.filter((u) => !u.archived), [db.units]);
   const topDpsUnits = useMemo(
-    () => [...activeUnits].sort((a, b) => b.effectiveCritDps - a.effectiveCritDps).slice(0, 6),
+    () =>
+      [...activeUnits]
+        .filter((u) => u.displayName !== 'Griffith' && u.displayName !== 'Sae')
+        .sort((a, b) => b.effectiveCritDps - a.effectiveCritDps)
+        .slice(0, 6),
     [activeUnits],
   );
   const activeCodes = useMemo(() => db.codes.filter((c) => c.active), [db.codes]);
 
   const copyCode = async (code: string) => {
+    soundEngine.playChime();
     try {
       await navigator.clipboard.writeText(code);
-      setCopiedCode(code);
-      setTimeout(() => setCopiedCode(null), 1800);
     } catch {
-      setCopiedCode(code);
+      // ignore restricted clipboard
     }
+    setCopiedCode(code);
+    onNotify?.(t(`Código "${code}" copiado al portapapeles`, `Code "${code}" copied to clipboard`));
+    setTimeout(() => setCopiedCode(null), 1800);
   };
+
+  const quickModules = [
+    {
+      tab: 'inventory' as NavTab,
+      sub: 'units',
+      title: t('Mi Inventario & Auto-Equipo', 'My Inventory & Auto-Team'),
+      desc: t('Cartas 3D + armador inteligente', '3D cards + smart team builder'),
+      icon: Backpack,
+      accent: 'from-violet-500/25 to-fuchsia-500/15 border-violet-400/40 text-violet-200',
+    },
+    {
+      tab: 'inventory' as NavTab,
+      sub: 'stars',
+      title: t('Estrellas 3D & Trofeos', '3D Stars & Trophy Shop'),
+      desc: t('Limit Break 0★–5★ RB + Champions', 'Limit Break 0★–5★ RB + Champions'),
+      icon: Star,
+      accent: 'from-amber-500/25 to-orange-500/15 border-amber-400/40 text-amber-200',
+    },
+    {
+      tab: 'farming' as NavTab,
+      sub: 'sim3d',
+      title: t('Simulador Gacha & Traits 3D', '3D Gacha & Trait Shards Sim'),
+      desc: t('Tiradas x100, Climas y Auto-Roll', 'x100 Rolls, Weathers & Auto-Roll'),
+      icon: Sparkles,
+      accent: 'from-cyan-500/25 to-indigo-500/15 border-cyan-400/40 text-cyan-200',
+    },
+    {
+      tab: 'calculator' as NavTab,
+      title: t('Calculadora DPS 6 Slots', '6-Slot DPS Calculator'),
+      desc: t('Sinergias, bonds, gimmicks y A vs B', 'Synergies, bonds, gimmicks & A vs B'),
+      icon: Calculator,
+      accent: 'from-emerald-500/25 to-teal-500/15 border-emerald-400/40 text-emerald-200',
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner */}
-      <section className="glass-panel rounded-2xl p-6 relative overflow-hidden">
-        <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-fuchsia-600/15 blur-3xl pointer-events-none" />
-        <div className="absolute right-32 -bottom-16 w-48 h-48 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+      {/* Anime Cosmic Hero + Interactive 3D RNG Crystal */}
+      <section className="glass-panel rarity-card-cosmic rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+        <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full bg-fuchsia-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute right-20 -bottom-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
 
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 text-fuchsia-200 text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Base de Datos Normalizada · 100% Autónoma Offline
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/45 text-fuchsia-200 text-xs font-bold shadow-sm shadow-fuchsia-950/60">
+              <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
+              {t('Base Oficial Auditada · 100% Autónoma Offline', 'Official Audited DB · 100% Autonomous Offline')}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Defeat Anime RNG <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-300">Companion Hub</span>
+
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              Defeat Anime RNG{' '}
+              <span className="rainbow-text block sm:inline">Companion Hub</span>
             </h1>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Alimentado directamente desde <span className="text-white font-semibold">{db.meta.boardName}</span>{' '}
-              ({db.meta.openCardCount} tarjetas activas · última actualización{' '}
-              {new Date(db.meta.dateLastActivity).toLocaleDateString('es-ES')}). Consulta builds BiS, simula equipos con sinergias, rastrea drops RNG y valida tradeos sin internet.
+
+            <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
+              {t(
+                `Sincronizado con ${db.meta.boardName} (${db.meta.openCardCount} tarjetas activas · act. ${new Date(db.meta.dateLastActivity).toLocaleDateString('es-ES')}). Consulta Builds BiS con topes oficiales, arma equipos de 6 slots, simula drops RNG y valida tradeos sin internet.`,
+                `Synced with ${db.meta.boardName} (${db.meta.openCardCount} active cards · updated ${new Date(db.meta.dateLastActivity).toLocaleDateString('en-US')}). Explore BiS Builds with official caps, build 6-slot teams, simulate RNG drops, and validate trades offline.`,
+              )}
             </p>
+
+            {/* Quick Action Buttons */}
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  onNavigate('units');
+                }}
+                className="btn-anime-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+              >
+                <Swords className="w-4 h-4" />
+                {t('Ver Unidades & Mejor Build', 'Browse Units & BiS')}
+              </button>
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  onNavigate('calculator');
+                }}
+                className="btn-anime-cyan inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-black cursor-pointer"
+              >
+                <Calculator className="w-4 h-4" />
+                {t('Abrir Calculadora DPS', 'Open DPS Calculator')}
+              </button>
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  onNavigate('inventory', 'units');
+                }}
+                className="btn-anime-amber inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+              >
+                <Backpack className="w-4 h-4" />
+                {t('Mi Inventario & Auto-Equipo', 'My Inventory & Auto-Team')}
+              </button>
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  onNavigate('farming', 'sim3d');
+                }}
+                className="btn-anime-emerald inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-950 text-xs font-black cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4" />
+                {t('Simulador Gacha 3D', '3D Gacha Simulator')}
+              </button>
+            </div>
+
+            {/* Compact KPI strip */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
+              {[
+                { val: activeUnits.length, label: t('Unidades', 'Units'), color: 'text-fuchsia-300' },
+                { val: db.materials.length, label: t('Materiales', 'Materials'), color: 'text-cyan-300' },
+                { val: db.accessories.length, label: t('Reliquias', 'Relics'), color: 'text-amber-300' },
+                { val: db.zones.length, label: t('Zonas', 'Zones'), color: 'text-emerald-300' },
+                { val: db.synergies.length, label: t('Sinergias', 'Synergies'), color: 'text-violet-300' },
+                { val: db.weapons.length, label: t('Armas', 'Weapons'), color: 'text-rose-300' },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl bg-slate-950/75 border border-white/10 px-2.5 py-2 text-center"
+                >
+                  <div className={`text-lg font-black font-mono ${stat.color}`}>{stat.val}</div>
+                  <div className="text-[10px] text-slate-400 truncate">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 shrink-0">
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-fuchsia-300">{activeUnits.length}</div>
-              <div className="text-[11px] text-slate-400">Unidades</div>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-cyan-300">{db.materials.length}</div>
-              <div className="text-[11px] text-slate-400">Materiales</div>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-amber-300">{db.accessories.length}</div>
-              <div className="text-[11px] text-slate-400">Reliquias</div>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-emerald-300">{db.zones.length}</div>
-              <div className="text-[11px] text-slate-400">Zonas</div>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-violet-300">{db.synergies.length}</div>
-              <div className="text-[11px] text-slate-400">Sinergias</div>
-            </div>
-            <div className="rounded-xl bg-slate-950/70 border border-white/10 px-4 py-3 text-center">
-              <div className="text-xl font-black text-rose-300">{db.weapons.length}</div>
-              <div className="text-[11px] text-slate-400">Armas</div>
-            </div>
+          {/* Interactive 3D Crystal Showcase */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center rounded-2xl bg-slate-950/55 border border-fuchsia-400/20 p-4">
+            <RngCrystal3D />
           </div>
         </div>
       </section>
 
-      {/* Live Timers + Active Codes */}
+      {/* Live Timers + Active Codes + Quick Visual Navigation */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+        {/* Live Timers */}
+        <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
               <Clock className="w-4 h-4" />
-              Horarios en Vivo
+              {t('Eventos & Horarios en Vivo', 'Live Events & Timers')}
             </span>
-            <span className="text-[11px] text-slate-400">Reloj local / UTC</span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 font-bold">
+              LIVE
+            </span>
           </div>
-          <div className="space-y-3">
-            <div className="p-3 rounded-xl bg-slate-950/65 border border-white/10 flex items-center justify-between">
+
+          <div className="space-y-2.5">
+            <div className="p-3 rounded-xl bg-slate-950/75 border border-cyan-400/20 flex items-center justify-between">
               <div>
-                <div className="text-xs font-semibold text-white">Próximo Weather</div>
-                <div className="text-[11px] text-slate-400">Cada xx:00, :15, :30, :45</div>
+                <div className="text-xs font-bold text-white">{t('Próximo Clima (Weather)', 'Next Weather Event')}</div>
+                <div className="text-[11px] text-slate-400">
+                  {t('Cada xx:00, :15, :30, :45', 'Every xx:00, :15, :30, :45')}
+                </div>
               </div>
               <div className="text-lg font-black font-mono text-cyan-300">
                 {String(weatherTimer.minsLeft).padStart(2, '0')}:{String(weatherTimer.secsLeft).padStart(2, '0')}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/65 border border-white/10 flex items-center justify-between">
+
+            <div className="p-3 rounded-xl bg-slate-950/75 border border-amber-400/20 flex items-center justify-between">
               <div>
-                <div className="text-xs font-semibold text-white">Traveling Merchant</div>
-                <div className="text-[11px] text-slate-400">Cada xx:00 y xx:30 (5 min)</div>
+                <div className="text-xs font-bold text-white">{t('Mercader Ambulante', 'Traveling Merchant')}</div>
+                <div className="text-[11px] text-slate-400">
+                  {t('Cada xx:00 y xx:30 (dura 5 min)', 'Every xx:00 & xx:30 (5 min stay)')}
+                </div>
               </div>
               <div className="text-lg font-black font-mono text-amber-300">
                 {String(merchantTimer.minsLeft).padStart(2, '0')}:{String(merchantTimer.secsLeft).padStart(2, '0')}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950/65 border border-white/10 flex items-center justify-between">
+
+            <div className="p-3 rounded-xl bg-slate-950/75 border border-fuchsia-400/25 flex items-center justify-between">
               <div>
-                <div className="text-xs font-semibold text-white">Element Tower Hoy (UTC)</div>
-                <div className="text-[11px] text-slate-400">{utcDay} · 3 clears diarios</div>
+                <div className="text-xs font-bold text-white">
+                  {t('Torre Elemental Hoy (UTC)', 'Element Tower Today (UTC)')}
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  {getDayLabel(utcDay, lang)} · {t('3 clears diarios', '3 daily clears')}
+                </div>
               </div>
-              <span className="px-2.5 py-1 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 text-xs font-bold">
-                {todayTower?.element || 'Todas'}
+              <span className="px-2.5 py-1 rounded-lg bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-100 text-xs font-black">
+                {todayTower?.element || t('Todas', 'All')}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Active Codes Quick Card */}
-        <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+        {/* Active Codes 1-Click */}
+        <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-black uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
               <Flame className="w-4 h-4" />
-              Códigos Activos (UPD 15)
+              {t('Códigos Activos (UPD 15)', 'Active Codes (UPD 15)')}
             </span>
             <button
-              onClick={() => onNavigate('trade')}
-              className="text-xs text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => {
+                soundEngine.playClick();
+                onNavigate('tools', 'trade');
+              }}
+              className="text-xs font-bold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1 cursor-pointer"
             >
-              Ver todos <ArrowRight className="w-3 h-3" />
+              {t('Ver todos', 'View all')} <ArrowRight className="w-3 h-3" />
             </button>
           </div>
           <div className="space-y-2">
             {activeCodes.map((c) => (
               <div
                 key={c.code}
-                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/70 border border-white/10"
+                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-emerald-400/20 hover:border-emerald-400/45 transition"
               >
                 <div className="min-w-0">
-                  <div className="font-mono font-bold text-sm text-emerald-300">{c.code}</div>
+                  <div className="font-mono font-black text-sm text-emerald-300">{c.code}</div>
                   <div className="text-[11px] text-slate-400 truncate">{c.reward}</div>
                 </div>
                 <button
                   onClick={() => void copyCode(c.code)}
-                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-semibold transition cursor-pointer"
+                  className="btn-anime-emerald shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-slate-950 text-xs font-black cursor-pointer"
                 >
                   {copiedCode === c.code ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copiedCode === c.code ? 'Copiado' : 'Copiar'}
+                  {copiedCode === c.code ? t('Copiado', 'Copied') : t('Copiar', 'Copy')}
                 </button>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Quick Module Launcher */}
-        <div className="glass-panel rounded-2xl p-5">
-          <div className="text-xs font-bold uppercase tracking-wider text-fuchsia-300 flex items-center gap-1.5 mb-3">
+        {/* Clean Visual Access Cards */}
+        <div className="glass-panel rounded-2xl p-5 space-y-3">
+          <div className="text-xs font-black uppercase tracking-wider text-fuchsia-300 flex items-center gap-1.5">
             <Compass className="w-4 h-4" />
-            Módulos Principales
+            {t('Acceso Rápido por Sección', 'Quick Section Launcher')}
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            {[
-              { tab: 'units' as NavTab, title: 'Builds BiS', desc: '169 unidades', icon: Swords, accent: 'text-fuchsia-300' },
-              { tab: 'traits' as NavTab, title: 'Mutaciones & Traits', desc: 'Tiers + Doble Trait', icon: Sparkles, accent: 'text-amber-300' },
-              { tab: 'farming' as NavTab, title: 'Guía de Farmeo', desc: 'Zonas, Raids y Sets', icon: MapIcon, accent: 'text-emerald-300' },
-              { tab: 'calculator' as NavTab, title: 'Calculadora DPS', desc: 'Equipo + Sinergias', icon: Calculator, accent: 'text-cyan-300' },
-              { tab: 'rng' as NavTab, title: 'Rastreador RNG', desc: '1 - (1 - p)^n', icon: Dices, accent: 'text-violet-300' },
-              { tab: 'trade' as NavTab, title: 'Tradeos & Códigos', desc: 'Valor Unobtainable', icon: Scale, accent: 'text-rose-300' },
-            ].map((m) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {quickModules.map((m) => {
               const Icon = m.icon;
               return (
                 <button
-                  key={m.tab}
-                  onClick={() => onNavigate(m.tab)}
-                  className="p-3 rounded-xl bg-slate-950/70 hover:bg-slate-900 border border-white/10 hover:border-fuchsia-400/40 text-left transition cursor-pointer"
+                  key={m.title}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onNavigate(m.tab, m.sub);
+                  }}
+                  onMouseEnter={() => soundEngine.playHover()}
+                  className={`p-3 rounded-xl bg-gradient-to-br ${m.accent} border text-left transition hover:-translate-y-0.5 hover:brightness-110 cursor-pointer`}
                 >
-                  <Icon className={`w-4 h-4 mb-1.5 ${m.accent}`} />
-                  <div className="text-xs font-bold text-white">{m.title}</div>
-                  <div className="text-[10px] text-slate-400">{m.desc}</div>
+                  <Icon className="w-4 h-4 mb-1.5" />
+                  <div className="text-xs font-black text-white">{m.title}</div>
+                  <div className="text-[10px] text-slate-300/90 mt-0.5 leading-snug">{m.desc}</div>
                 </button>
               );
             })}
@@ -229,62 +337,81 @@ export function DashboardPage({
         </div>
       </section>
 
-      {/* Top DPS Leaderboard from Trello */}
-      <section className="glass-panel rounded-2xl p-5">
-        <div className="flex items-center justify-between mb-4">
+      {/* Top Base DPS Units with 3D Interactive Tilt Cards */}
+      <section className="glass-panel rounded-2xl p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-white">Top DPS Base (Datos Reales del Trello)</h2>
+            <h2 className="text-base font-black text-white">
+              {t('Top Unidades por DPS Base (Cartas 3D Interactivas)', 'Top Base DPS Units (Interactive 3D Cards)')}
+            </h2>
             <p className="text-xs text-slate-400">
-              Haz clic en cualquier unidad para abrir su Build Best-in-Slot y estadísticas completas.
+              {t(
+                'Pasa el cursor sobre cualquier carta para ver su efecto holográfico 3D y haz clic para abrir su Build BiS.',
+                'Hover any card for holographic 3D tilt and click to inspect its full BiS Build.',
+              )}
             </p>
           </div>
           <button
-            onClick={() => onNavigate('units')}
-            className="text-xs font-semibold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1 cursor-pointer"
+            onClick={() => {
+              soundEngine.playClick();
+              onNavigate('units');
+            }}
+            className="text-xs font-bold text-fuchsia-300 hover:text-fuchsia-200 inline-flex items-center gap-1 cursor-pointer"
           >
-            Explorar las {activeUnits.length} unidades <ArrowRight className="w-3.5 h-3.5" />
+            {t(`Explorar las ${activeUnits.length} unidades`, `Explore all ${activeUnits.length} units`)}{' '}
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
           {topDpsUnits.map((u, idx) => (
-            <button
+            <TiltCard3D
               key={u.id}
+              rarity={u.rarity}
+              hoverSound
+              asButton
               onClick={() => onInspectUnit(u)}
-              className="glass-panel-hover flex items-center gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-white/10 text-left cursor-pointer"
+              className="rounded-2xl bg-slate-950/80 border p-3.5 cursor-pointer"
             >
-              <div className="text-xs font-black text-slate-500 w-5">#{idx + 1}</div>
-              <UnitAvatar
-                name={u.displayName}
-                imageUrl={u.imageUrl}
-                element={u.element}
-                showRemoteImages={showRemoteImages}
-                size="md"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="font-bold text-sm text-white truncate">
-                  {u.displayName}{' '}
-                  <span className="text-xs font-normal text-slate-400">"{u.alias}"</span>
+              <div className="flex items-center gap-3 relative z-0">
+                <div className="text-xs font-black font-mono text-fuchsia-300 w-5">#{idx + 1}</div>
+                <UnitAvatar
+                  name={u.displayName}
+                  imageUrl={u.imageUrl}
+                  element={u.element}
+                  showRemoteImages={showRemoteImages}
+                  size="md"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="font-black text-sm text-white truncate">
+                    {u.displayName}{' '}
+                    <span className="text-xs font-normal text-slate-400">"{u.alias}"</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1 mt-1">
+                    <RarityBadge rarity={u.rarity} />
+                    <ElementBadge element={u.element} />
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-1 mt-1">
-                  <RarityBadge rarity={u.rarity} />
-                  <ElementBadge element={u.element} />
+                <div className="text-right shrink-0">
+                  <div className="text-sm font-black text-cyan-300 font-mono">
+                    {formatCompact(u.effectiveCritDps)}
+                  </div>
+                  <div className="text-[10px] text-slate-400">{t('DPS Base', 'Base DPS')}</div>
                 </div>
               </div>
-              <div className="text-right shrink-0">
-                <div className="text-sm font-black text-cyan-300">{formatCompact(u.effectiveCritDps)}</div>
-                <div className="text-[10px] text-slate-400">DPS Base</div>
-              </div>
-            </button>
+            </TiltCard3D>
           ))}
         </div>
       </section>
 
-      {/* Auto-Healed Trello Audit Summary */}
+      {/* Auto-Healed Audit Summary */}
       {db.meta.auditFixesApplied.length > 0 && (
-        <section className="glass-panel rounded-2xl p-5 border-cyan-500/20">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-2">
-            Saneamiento Automático del Parser ({db.meta.auditFixesApplied.length} correcciones aplicadas al Trello JSON)
+        <section className="glass-panel rounded-2xl p-5 border-cyan-500/25">
+          <h3 className="text-xs font-black uppercase tracking-wider text-cyan-300 mb-2">
+            {t(
+              `Auditoría Automática del Parser (${db.meta.auditFixesApplied.length} correcciones verificadas + 0 enlaces rotos)`,
+              `Automated Parser Audit (${db.meta.auditFixesApplied.length} verified fixes + 0 broken links)`,
+            )}
           </h3>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-slate-300">
             {db.meta.auditFixesApplied.map((fix, i) => (

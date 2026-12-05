@@ -23,11 +23,18 @@ async function run() {
   fs.rmSync(TMP_BUILD_DIR, { recursive: true, force: true });
   fs.rmSync(TMP_STAGE_DIR, { recursive: true, force: true });
 
+  const offlineBuiltAt = new Date().toISOString();
+  const offlineVersion = `2.3.0-portable-${offlineBuiltAt.replace(/[-:TZ.]/g, '').slice(0, 12)}`;
+
   await build({
     root: ROOT,
     configFile: false,
     mode: 'production',
     base: './',
+    define: {
+      __APP_VERSION__: JSON.stringify(offlineVersion),
+      __APP_BUILT_AT__: JSON.stringify(offlineBuiltAt),
+    },
     plugins: [react(), tailwindcss()],
     build: {
       outDir: TMP_BUILD_DIR,

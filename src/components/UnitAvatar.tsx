@@ -16,7 +16,7 @@ interface UnitAvatarProps {
   imageUrl?: string;
   element?: ElementType;
   showRemoteImages: boolean;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 export function UnitAvatar({
@@ -33,7 +33,13 @@ export function UnitAvatar({
   }, [imageUrl]);
 
   const dims =
-    size === 'sm' ? 'w-10 h-10 text-xs' : size === 'lg' ? 'w-20 h-20 text-xl' : 'w-12 h-12 text-sm';
+    size === 'sm'
+      ? 'w-10 h-10 text-xs'
+      : size === 'lg'
+        ? 'w-20 h-20 text-xl'
+        : size === 'xl'
+          ? 'w-24 h-24 sm:w-28 sm:h-28 text-2xl'
+          : 'w-12 h-12 text-sm';
 
   const initials = name
     .replace(/[^A-Za-z0-9 ]/g, ' ')

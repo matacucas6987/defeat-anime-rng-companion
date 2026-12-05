@@ -14,6 +14,8 @@ import type {
   UnitRarity,
   UnitRecord,
   UnitRoleTag,
+  UnitSpecialRule,
+  UnitSynergyEntry,
   UnitTransformation,
   WeaponRecord,
   ZoneRecord,
@@ -171,8 +173,20 @@ function splitUnitName(rawName: string): { displayName: string; alias: string } 
     .trim();
   const parts = cleaned.split('|').map((s) => s.trim());
   if (parts.length >= 2) {
-    const displayName = parts[0];
+    let displayName = parts[0];
     const alias = parts[1].replace(/^"+|"+$/g, '').trim();
+
+    // Disambiguate colliding displayNames (Joker Clown vs Phantom, Tanjiro Water/Sun,
+    // Genos Tanktop, Baek Yoonho Beast, Garou Monster) so every unit has a unique displayName.
+    if (displayName === 'Joker' && (alias === 'Clown' || alias === 'Phantom')) {
+      displayName = `Joker (${alias})`;
+    } else if (!/\([^)]+\)/.test(displayName)) {
+      const formMatch = alias.match(/\((Sun|Water|Tanktop|Beast|Monster)\)/i);
+      if (formMatch) {
+        displayName = `${displayName} (${formMatch[1]})`;
+      }
+    }
+
     return { displayName, alias };
   }
   if (cleaned === 'Mob') {
@@ -203,40 +217,353 @@ function inferRarity(listName: string, section: string, labels: string[], cardNa
 }
 
 function normalizeFactionTag(rawTag: string): string {
-  const t = rawTag.replace(/\*\*/g, '').trim();
+  const t = rawTag.replace(/\*\*/g, '').replace(/[\u2018\u2019]/g, "'").trim();
   if (/^ball race$/i.test(t)) return 'Ball Race';
   if (/^egoist$/i.test(t)) return 'Egoist';
   if (/^super warrior$/i.test(t)) return 'Super Warrior';
   if (/^dungeon expert$/i.test(t)) return 'Leveling';
   if (/^hunter mark$/i.test(t)) return 'Slayer Mark';
   if (/^slayer\s+kamaboko$/i.test(t)) return 'Slayer / Kamaboko';
+  if (/^adventurer's party$/i.test(t)) return "Adventurer's Party";
   return t;
 }
 
-function inferRoleTags(desc: string, dmg: number, spa: number): UnitRoleTag[] {
-  const tags = new Set<UnitRoleTag>();
+function extractSpecialRules(
+  displayName: string,
+  desc: string,
+  baseCritChance: number,
+): UnitSpecialRule[] {
+  const rules: UnitSpecialRule[] = [];
   const lower = desc.toLowerCase();
-  if (/boss|fixate|execute|deteriorate|highest hp|most hp|titan killer|600% dmg|2000% dmg/.test(lower)) {
+
+  if (displayName === 'Saitama (Serious)' || /innate 50% crit chance that cannot be raised higher/i.test(desc)) {
+    rules.push({
+      kind: 'crit_cap',
+      es: 'Tope duro de Crítico: 50% Crit Chance innato que NO puede subirse más (solo baja a 0% con Berserker Set).',
+      en: 'Hard Crit Cap: Innate 50% Crit Chance that CANNOT be raised higher (only drops to 0% with Berserker Set).',
+    });
+  }
+
+  if (displayName === 'Guts (Berserk)' || baseCritChance === 0) {
+    rules.push({
+      kind: 'no_crit',
+      es: 'Sin Crítico (0% fijo): Berserker Set bloqueado permanentemente (+30% DMG, 0% Crit Chance).',
+      en: 'No Crit (Locked 0%): Permanently locked Berserker Set (+30% DMG, 0% Crit Chance).',
+    });
+  }
+
+  if (/cannot unequip accessories anymore after evolving/i.test(desc) && displayName === 'Guts') {
+    rules.push({
+      kind: 'locked_gear',
+      es: 'Accesorios bloqueados al evolucionar: una vez evoluciona a Guts (Berserk) no se pueden desequipar.',
+      en: 'Locked Gear on Evo: Once evolved to Guts (Berserk), accessories can no longer be unequipped.',
+    });
+  }
+
+  if (displayName === 'Joker (Phantom)') {
+    rules.push({
+      kind: 'no_crit',
+      es: 'Invocación Nightveil: copia 50% de DMG y CD de Phantom, es intargeteable y NO puede hacer Crítico.',
+      en: 'Nightveil Summon: Copies 50% of Phantom’s DMG & CD, untargetable, and CANNOT Crit.',
+    });
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Topes de kit: Arcana The Fool máx. 100% Hope (+50% DMG); buff de Crit DMG aliado máx. +15% por partida.',
+      en: 'Kit Caps: The Fool Arcana caps at 100% Hope (+50% DMG); ally Crit DMG buff caps at +15% per run.',
+    });
+  }
+
+  if (displayName === 'Griffith') {
+    rules.push({
+      kind: 'no_attack',
+      es: 'No ataca en forma base: solo aplica Brand of Sacrifice (+15% DMG recibido a 3 enemigos). Requiere evolución.',
+      en: 'Cannot attack in base form: Only applies Brand of Sacrifice (+15% DMG taken to 3 enemies). Evolution required.',
+    });
+  }
+
+  if (displayName === 'Sae') {
+    rules.push({
+      kind: 'no_attack',
+      es: 'Soporte pasador (no ataca enemigos): pasa a aliados; en Flow State gana +1 pase por cada 50% Crit y +10% ATK Speed por cada 25% Crit.',
+      en: 'Pure passer support (does not attack enemies): Passes to allies; Flow State adds +1 Ball per 50% Crit & +10% ATK Speed per 25% Crit.',
+    });
+  }
+
+  if (displayName === 'Zenitsu') {
+    rules.push({
+      kind: 'no_attack',
+      es: 'Ataque condicional: no ataca por defecto; duerme 7s (3s con sinergia Rookie Slayers) cuando un enemigo entra a 100 studs de la base y lanza 1000% DMG.',
+      en: 'Conditional attacker: Does not attack by default; sleeps 7s (3s with Rookie Slayers synergy) when enemies enter 100 studs of base, then unleashes 1000% DMG.',
+    });
+  }
+
+  if (displayName === 'Adam Smasher' || /unable to be affected by any ally buffs/i.test(lower)) {
+    rules.push({
+      kind: 'buff_immune',
+      es: 'Inmune a buffs y debuffs aliados (+25% DMG y +50% Crit DMG innatos; Streetkid Set y buffers de equipo NO le afectan).',
+      en: 'Immune to all ally buffs & debuffs (+25% DMG & +50% Crit DMG innate; Streetkid Set and team buffers have NO effect).',
+    });
+  }
+
+  if (displayName === 'David (Ts)') {
+    rules.push({
+      kind: 'cdr_ignore',
+      es: 'Immunoblockers ignora Ability CDR; Cyberpsychosis dura 12 min (al llegar a 0 ataca aliados con 40% chance y los stunea 5s).',
+      en: 'Immunoblockers ignores Ability CDR; 12m Cyberpsychosis timer (at 0 permanently turns Cyberpsycho with 40% ally-stun chance).',
+    });
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Sinergia Edgerunner: acumula +1% Crit DMG por crítico consecutivo (tope 100%, reinicia al fallar crítico).',
+      en: 'Edgerunner Synergy: Stacks +1% Crit DMG per consecutive Crit (cap 100%, resets on non-crit).',
+    });
+  }
+
+  if (displayName === 'Dante') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Style Points (tope 100, Rango SSS = +35% DMG; decae 1/s tras 2s sin baja; bajas por DoT no suman) · Jackpot! tope +10% DMG aliado.',
+      en: 'Style Points (cap 100, SSS Rank = +35% DMG; decays 1/s after 2s; DoT kills grant 0) · Jackpot! caps at +10% ally DMG.',
+    });
+  }
+
+  if (displayName === 'Cha Hae-In') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Sword of Light: +3s de duración por baja hasta un tope de 30s activos simultáneos (+50% Crit DMG a Bosses, +30% ATK Speed).',
+      en: 'Sword of Light: +3s duration per takedown capped at 30s at once (+50% Crit DMG vs Bosses, +30% ATK Speed).',
+    });
+  }
+
+  if (displayName === '2B') {
+    rules.push({
+      kind: 'cdr_ignore',
+      es: 'CDR NO afecta al enfriamiento interno de cada Pod (solo al cambio de modo).',
+      en: 'CD Reduction does NOT affect each Pod’s internal cooldown (only the mode-switch ability).',
+    });
+    rules.push({
+      kind: 'self_debuff',
+      es: 'Sinergia Self Destruct: se auto-stunea 5s, stunea a los 2 aliados adyacentes 2s y aplica -35% DMG por 120s.',
+      en: 'Self Destruct Synergy: Self-stuns 5s, stuns both adjacent allies 2s, and applies -35% DMG for 120s.',
+    });
+  }
+
+  if (displayName === 'Rengoku') {
+    rules.push({
+      kind: 'self_debuff',
+      es: 'Ninth Form: Rengoku aplica auto-stun de 999s (indispelable e inesquivable). Ablaze tope 3 cargas.',
+      en: 'Ninth Form: Rengoku self-stuns for 999s (undispellable & undodgeable). Ablaze stacks cap at 3.',
+    });
+  }
+
+  if (displayName === 'Levi') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Titan Killer: cada jefe derrotado extiende +10s (tope 60s simultáneos).',
+      en: 'Titan Killer: Each Boss kill extends duration by +10s (cap 60s at once).',
+    });
+  }
+
+  if (displayName === 'Beru') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Bond Jin-Woo: +0.015% DMG por crítico (tope 83.33%) · Sinergia Monarch Servant: +5% ATK Speed por Fear (tope 15%).',
+      en: 'Jin-Woo Bond: +0.015% DMG per Crit (cap 83.33%) · Monarch Servant Synergy: +5% ATK Speed on Fear (cap 15%).',
+    });
+  }
+
+  if (displayName === 'Jotaro (PT 4)') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Time Experience: tope 100 (150 con sinergia Joestar) · Bonus ATK Speed máx. +25%.',
+      en: 'Time Experience: Cap 100 (150 with Joestar synergy) · ATK Speed bonus caps at +25%.',
+    });
+  }
+
+  if (displayName === 'Kaneki (Kakuja)') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Hunger: máx. 120 (+1/s, -10 por baja). A 100+ Hunger: +100% DMG, +100% Crit Chance, +50% Crit DMG.',
+      en: 'Hunger: Max 120 (+1/s, -10 per kill). At 100+ Hunger: +100% DMG, +100% Crit Chance, +50% Crit DMG.',
+    });
+  }
+
+  if (displayName === 'Boros') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'True Power tope 60 cargas (activa Meteoric Burst); en forma White carga Energía hasta tope 60.',
+      en: 'True Power caps at 60 charges (unlocks Meteoric Burst); White form charges Energy up to cap 60.',
+    });
+  }
+
+  if (displayName === 'Mob (100%)') {
+    rules.push({
+      kind: 'stack_cap',
+      es: '5 Barras de Emoción (tope 100% c/u): Anger (+25% DMG cap), Rejection (+25% Vuln cap), Animosity (+25% Crit DMG cap).',
+      en: '5 Emotion Bars (cap 100% each): Anger (+25% DMG cap), Rejection (+25% Vuln cap), Animosity (+25% Crit DMG cap).',
+    });
+  }
+
+  if (displayName === 'Jinx') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Minigun: +5% ATK Speed por ataque hasta 6 acumulaciones (tope +30%, se reinicia tras 3s sin atacar).',
+      en: 'Minigun: +5% ATK Speed per attack up to 6 stacks (cap +30%, resets after 3s idle).',
+    });
+  }
+
+  if (displayName === 'Tatsumaki') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Psychic Suspension: +5% DMG recibido por enemigo suspendido (tope +50% DMG).',
+      en: 'Psychic Suspension: +5% DMG taken per suspended enemy (cap +50% DMG).',
+    });
+  }
+
+  if (displayName === 'Mask de Masculine') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Hype: +5% DMG por cada 5 cargas (tope +35% permanente; +35% Crit DMG adicional con sinergia Quincy Blood).',
+      en: 'Hype: +5% DMG per 5 stacks (permanent cap +35%; extra +35% Crit DMG cap with Quincy Blood synergy).',
+    });
+  }
+
+  if (displayName === 'Madara') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Bloodlust: tope 50 (se reinicia tras 10s sin baja; hitos a 25 y 50 Bloodlust).',
+      en: 'Bloodlust: Cap 50 (resets after 10s without a takedown; milestones at 25 and 50 Bloodlust).',
+    });
+  }
+
+  if (displayName === 'Igris') {
+    rules.push({
+      kind: 'stack_cap',
+      es: 'Extensión de Slow: +1s por ataque a enemigos ralentizados (tope +10s por instancia/enemigo).',
+      en: 'Slow Extension: +1s per attack on Slowed enemies (cap +10s per instance/enemy).',
+    });
+  }
+
+  return rules;
+}
+
+function inferRoleTags(desc: string, dmg: number, spa: number, baseCritChance = 0.1): UnitRoleTag[] {
+  const tags = new Set<UnitRoleTag>();
+
+  // Strip stat header lines (DMG:, SPA:, CRIT:, CRIT DMG:, CATEGORY:), URLs, and evolution notes
+  // so base stat labels like "CRIT DMG: 25%" or URLs like "buffy-joy" never cause false tags.
+  const kitText = desc
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/https?:\/\/\S+/g, '')
+    .split('\n')
+    .filter(
+      (line) =>
+        !/^\s*#*\s*\**\s*(?:DMG|SPA|CRIT|CRIT\s+DMG|CATEGORY)\s*:/i.test(line) &&
+        !/evolv(?:e|es|ed|ing)\s+(?:into|him)|evolution requires|how to evolve|seasoning city/i.test(line),
+    )
+    .join('\n');
+
+  const lower = kitText.toLowerCase();
+  const doesNotAttack = /doesn't attack enemies|unable to attack/i.test(lower);
+
+  // Pure non-attacking passers (Sae) only buff/pass and scale with Crit Chance
+  if (/doesn't attack enemies/i.test(lower) && /pass to/i.test(lower)) {
+    return ['Support / Buff', 'Crit Scaler'];
+  }
+
+  // Boss Killer: ignore "non-boss" clauses and non-attacking pure passers (Sae)
+  const bossText = lower.replace(/non-boss/g, '');
+  if (
+    !doesNotAttack &&
+    /\bboss\b|\bbosses\b|fixate|execute|highest hp|most hp|titan killer|600% dmg|2000% dmg|1000% dmg|2500% dmg/.test(
+      bossText,
+    )
+  ) {
     tags.add('Boss Killer');
   }
-  if (/full map|entire map|all enemies|every enemy|large aoe|big aoe|huge aoe|pierc|ricochet|splash|cone aoe|line aoe/.test(lower)) {
+
+  // AoE / Wave Clear
+  if (
+    /full map|entire map|all enemies|every enemy|whole battlefield|whole zone|large aoe|big aoe|huge aoe|massive aoe|giant cone aoe|line aoe|pierc|ricochet|splash|cone aoe|within 15 studs|within 25 studs|within 40 studs|within 50 studs|chained attack|bounce up to/.test(
+      lower,
+    )
+  ) {
     tags.add('AoE / Wave Clear');
   }
-  if (/burn|bleed|laceration|infinite spin|amaterasu|pyro|blaze|hemorrhage|cauteriz|dot dmg|spirit burn/.test(lower)) {
+
+  // DoT (Burn / Bleed / Laceration / Spin)
+  if (
+    /\bburn\b|\bburning\b|\bbleed\b|\bbleeding\b|laceration|infinite spin|amaterasu|\bpyro\b|ticks of blaze|hemorrhage|cauteriz|dot dmg|spirit burn/.test(
+      lower,
+    )
+  ) {
     tags.add('DoT (Burn/Bleed)');
   }
-  if (/allies|your team|buff|splendor|vulnerable|exposed|broken|reverb|pass to|heal all/.test(lower)) {
+
+  // Support / Buff / Team Debuff (word-bounded, excludes "invulnerable", "buffy", "self buff", "ally buffs immunity")
+  const supportText = lower
+    .replace(/unable to be affected by any ally buffs/g, '')
+    .replace(/self buff/g, '')
+    .replace(/stuns the two allies/g, '')
+    .replace(/target allied units/g, '')
+    .replace(/cannot be dispelled by allies/g, '')
+    .replace(/removes every numbered buff[^.\n]*/g, '')
+    .replace(/if both allies adjacent to atomic are magical/g, '')
+    .replace(/if allies adjacent to[^.\n]*/g, '')
+    .replace(/if an ally adjacent to[^.\n]*/g, '')
+    .replace(/typing-specific buffs/g, '')
+    .replace(/gains buffs when/g, '')
+    .replace(/his rank buffs him/g, '');
+
+  if (
+    /increase(?:s)?(?: the)? attack of allies|your team gains|your magical units get|all allies gain|allies placed adjacent|allies within \d+ tile|all allied units gain|allied critical strikes|grant(?:s)?(?: \+\d+% atk speed)? to all|pass to|world-class assist|splendor|\bvulnerable\b|\bexposed\b|\bbroken\b|\breverb\b|heal all summons|brand of sacrifice|dark radiance|enemies within 50 studs[^\n]*take \d+% more/.test(
+      supportText,
+    )
+  ) {
     tags.add('Support / Buff');
   }
-  if (/stun|freeze|slow|time stop|walk backward|walking backwards|suspend|silence|fear|confusion/.test(lower)) {
+
+  // CC / Freeze / Stun (exclude self-stun or ally-stun only)
+  const ccText = lower
+    .replace(/self-?stuns? for \d+s/g, '')
+    .replace(/stuns the two allies adjacent to you/g, '')
+    .replace(/stunning them for 5s each attack/g, '')
+    .replace(/is stunned whenever/g, '')
+    .replace(/blocks? stun/g, '')
+    .replace(/halves any[^\n]*stun/g, '')
+    .replace(/\(e\.g\.\s*stunned\)/g, '')
+    .replace(/if[^\n]*stunned\s*\/\s*attacked/g, '')
+    .replace(/if[^\n]*silenced or stunned/g, '')
+    .replace(/with a \d+s stun/g, '');
+
+  if (
+    /\bstun\b|\bstuns\b|\bstunned\b|\bstunning\b|\bfreeze\b|\bfreezes\b|\bslow\b|\bslows\b|\bslowed\b|\bslowing\b|time stop|walk(?:ing)? backwards?|suspended|\bsilence\b|\bsilences\b|\bfear\b|\bconfusion\b/.test(
+      ccText,
+    )
+  ) {
     tags.add('CC / Freeze / Stun');
   }
-  if (/summon|clone|shadow soldier|nightveil|zodd|titan|big raga|death knight|doom lord|high orc/.test(lower)) {
+
+  // Summoner: ONLY actual spawned allied entities/clones/soldiers (never "summon rain/flame spear/aura" or "Titan Killer")
+  if (
+    /summons? a titan|summons? (?:a )?(?:high orc|paper clone|clone|5 clones|3 clones|beru and igris|zodd|big raga|5 floating rifles)|raises undead summons|permanently summons nightveil|shadow soldier|bonus ally soldier|re-summon as a vampire|resurrected as an ally|death knight|doom lord/.test(
+      lower,
+    )
+  ) {
     tags.add('Summoner');
   }
-  if (/crit chance|crit dmg|critical strike|guaranteed crit|crit rate/.test(lower)) {
+
+  // Crit Scaler: ONLY units that actually cannot be 0%-crit locked and whose kit mentions crit mechanics
+  const critText = lower.replace(/cannot crit/g, '');
+  if (
+    baseCritChance > 0 &&
+    /crit chance|crit dmg|crit damage|crit rate|critical strike|critical hit|guaranteed crit|critically vulnerable/.test(
+      critText,
+    )
+  ) {
     tags.add('Crit Scaler');
   }
+
   if (tags.size === 0) {
     if (dmg / Math.max(spa, 0.1) >= 120_000) tags.add('Boss Killer');
     else tags.add('AoE / Wave Clear');
@@ -279,6 +606,7 @@ function parseUnitDetails(
   bonds: string[];
   synergyName?: string;
   synergyEffect?: string;
+  synergies: UnitSynergyEntry[];
   transformation?: UnitTransformation;
   evolvesIntoLinks: string[];
   evolutionNote?: string;
@@ -312,7 +640,7 @@ function parseUnitDetails(
     auditWarnings.push('Alerta Trello: Style Rank B indica +5% DMG igual que C (posible typo de +10%).');
   }
   if (card.name.includes('Johnny (Act 3)') && /\[PASSIVE 2\][\s\S]*\[PASSIVE 3\]/.test(desc)) {
-    auditWarnings.push('Alerta Trello: [PASSIVE 2] y [PASSIVE 3] tienen texto duplicado en el Trello original.');
+    auditWarnings.push('Alerta Trello: [PASSIVE 2] y [PASSIVE 3] tienen texto duplicado en el Trello original (deduplicado).');
   }
   if (card.name.includes('Gray') && !/DMG:/i.test(desc)) {
     auditWarnings.push('Alerta Trello: Esta tarjeta no tiene estadísticas base (DMG/SPA/CATEGORY) en el Trello oficial.');
@@ -323,20 +651,56 @@ function parseUnitDetails(
   if (card.name.includes('Sasuke | "Tasuke"') && /Summons 2 shadow clones/i.test(desc)) {
     auditWarnings.push('Alerta Trello: La sinergia de Sasuke copia por error el texto de clones de Naruto.');
   }
+  if (card.name.includes('Saitama (Serious)') && /cannot be raised higher/i.test(desc)) {
+    auditWarnings.push(
+      'Regla oficial: 50% Crit Chance innato con tope estricto del 50% (NO puede subirse más; solo baja a 0% con Berserker Set).',
+    );
+  }
 
-  // Split transformation if a second DMG: block exists after an embedded image
+  // Split transformation if a second DMG: block exists after an embedded image,
+  // OR if an embedded image is followed directly by a transformed form [ABILITY] (e.g. Mob (100%) -> Mab (???%))
   let mainText = desc;
   let transformation: UnitTransformation | undefined;
   const secondDmgIdx = desc.search(/!\[image\.webp\][^\n]+\n+\s*#*\s*\**\s*DMG:/i);
-  if (secondDmgIdx !== -1) {
-    mainText = desc.slice(0, secondDmgIdx);
-    const transText = desc.slice(secondDmgIdx);
-    const tStats = parseStatsBlock(transText);
+  const altTransformIdx =
+    secondDmgIdx === -1
+      ? desc.search(/!\[image\.webp\][^\n]+\n+\s*#*\s*\**\s*\[ABILITY[^\]]*\][^\n]*\?\?\?%/i)
+      : -1;
+  const splitIdx = secondDmgIdx !== -1 ? secondDmgIdx : altTransformIdx;
+
+  const baseStatsPreview = parseStatsBlock(splitIdx !== -1 ? desc.slice(0, splitIdx) : desc);
+
+  if (splitIdx !== -1) {
+    mainText = desc.slice(0, splitIdx);
+    const transText = desc.slice(splitIdx);
+    const hasOwnStats = /DMG:\s*\**\s*[\d]/i.test(transText);
+    const tStats = hasOwnStats ? parseStatsBlock(transText) : baseStatsPreview;
     const tAbilityMatch = transText.match(/\[ABILITY[^\]]*\]\s*[-–:]?\s*([^\n]+)/i);
     const tPassives = [...transText.matchAll(/\[PASSIVE[^\]]*\]\s*[-–:]?\s*([^\n]+)/gi)].map((m) =>
       cleanMarkdown(m[1]),
     );
     const tThreeStar = transText.match(/\[?3★\s*Stars?\s*Passive[^\]]*\]\s*[-–:]?\s*([^\n]+)/i);
+    const tSynMatch = transText.match(/S(?:y)?nergy(?:\s*\d)?\s*\|\s*([^\n*]+)\**\s*\n+([^\n]+)/i);
+
+    // Extract transformation passive combat stats (e.g. Slayer Mark +20% DMG/+20% Crit/+20% Crit DMG, Boros +30% Boss DMG)
+    let dmgBonusPct: number | undefined;
+    let critChanceBonus: number | undefined;
+    let critDmgBonus: number | undefined;
+    let bossDmgBonus: number | undefined;
+
+    if (/Slayer Mark/i.test(transText)) {
+      const mDmg = transText.match(/-\s*\+(\d+(?:\.\d+)?)%\s*DMG/i);
+      const mCrit = transText.match(/-\s*\+(\d+(?:\.\d+)?)%\s*Crit Chance/i);
+      const mCritDmg = transText.match(/-\s*\+(\d+(?:\.\d+)?)%\s*Crit DMG/i);
+      if (mDmg) dmgBonusPct = parseFloat(mDmg[1]) / 100;
+      if (mCrit) critChanceBonus = parseFloat(mCrit[1]) / 100;
+      if (mCritDmg) critDmgBonus = parseFloat(mCritDmg[1]) / 100;
+    }
+    const bossFormMatch = transText.match(/attacks in this form deal \+(\d+(?:\.\d+)?)% DMG to Boss-Class/i);
+    if (bossFormMatch) {
+      bossDmgBonus = parseFloat(bossFormMatch[1]) / 100;
+    }
+
     let transName = 'Transformed Form';
     const nameHint =
       mainText.match(/transform(?:s| temporarily)? into ([^.,\n(]+(?:\([^)]+\))?)/i) ||
@@ -346,9 +710,14 @@ function parseUnitDetails(
       name: transName,
       dmg: tStats.dmg,
       spa: tStats.spa,
+      dmgBonusPct,
+      critChanceBonus,
+      critDmgBonus,
+      bossDmgBonus,
       ability: tAbilityMatch ? cleanMarkdown(tAbilityMatch[1]) : undefined,
       passives: tPassives,
       threeStarPassive: tThreeStar ? cleanMarkdown(tThreeStar[1]) : undefined,
+      synergyEffect: tSynMatch ? cleanMarkdown(stripTrelloLinks(tSynMatch[2], cardByShortLink)) : undefined,
     };
   }
 
@@ -380,13 +749,24 @@ function parseUnitDetails(
     auditWarnings.push('Falta la línea CATEGORY en el Trello original.');
   }
 
-  // Extract Ability, Passives, 3★ Passive, Bonds, Synergy
+  // Infer missing faction from synergy text when Trello omitted CATEGORY (e.g. Lee Joohee -> Leveling, Gray -> Fairy Tail)
+  if (factions.length === 0) {
+    if (/unique\s+"?Leveling"?\s+units/i.test(mainText) || /Dungeon Expert/i.test(mainText)) {
+      factions.push('Leveling');
+    } else if (/unique\s+Fairy Tail\s+units/i.test(mainText) || /Tail Guild/i.test(mainText)) {
+      factions.push('Fairy Tail');
+    }
+  }
+
+  // Extract Ability, Passives, 3★ Passive, Bonds, Synergies
   const abilityMatch = mainText.match(/\[ABILITY[^\]]*\]\s*[-–:]?\s*([^\n]+)/i);
   const ability = abilityMatch ? cleanMarkdown(abilityMatch[1]) : undefined;
 
-  const passives = [...mainText.matchAll(/\[PASSIVE[^\]]*\]\s*[-–:]?\s*([^\n]+)/gi)].map((m) =>
+  const rawPassives = [...mainText.matchAll(/\[PASSIVE[^\]]*\]\s*[-–:]?\s*([^\n]+)/gi)].map((m) =>
     cleanMarkdown(m[1]),
   );
+  // Deduplicate identical passives (fixes Johnny Act 3 Trello copy-paste duplicate)
+  const passives = rawPassives.filter((p, idx) => rawPassives.indexOf(p) === idx);
 
   const threeStarMatches = [
     ...mainText.matchAll(/\[?3★\s*Stars?\s*Passive[^\]]*\]\s*[-–:]?\s*([^\n]+)/gi),
@@ -397,13 +777,47 @@ function parseUnitDetails(
     ...mainText.matchAll(/(?:\[BOND[^\]]*\]|Bond:)\s*[-–:]?\s*([^\n]+)/gi),
   ].map((m) => cleanMarkdown(m[1]));
 
-  let synergyName: string | undefined;
-  let synergyEffect: string | undefined;
-  const synMatch = mainText.match(/S(?:y)?nergy(?:\s*\d)?\s*\|\s*([^\n*]+)\**\s*\n+([^\n]+)/i);
-  if (synMatch) {
-    synergyName = cleanMarkdown(synMatch[1]).replace(/:$/, '').trim();
-    synergyEffect = cleanMarkdown(stripTrelloLinks(synMatch[2], cardByShortLink));
+  // Capture ALL synergies (supports dual-synergy units like Power, Denji, Makima, Sasuke Susanoo)
+  // plus immediate bullet sub-lines belonging to each synergy (e.g. Cha Hae-In, Obanai, Rebecca, Bambietta)
+  const synergies: UnitSynergyEntry[] = [];
+  const rawLines = mainText.split('\n');
+  for (let i = 0; i < rawLines.length; i++) {
+    const hdr = rawLines[i].match(/S(?:y)?nergy(?:\s*\d)?\s*\|\s*([^\n*]+)\**/i);
+    if (!hdr) continue;
+    const sName = cleanMarkdown(hdr[1]).replace(/:$/, '').trim();
+    // Collect following non-empty effect lines until next section/link/synergy
+    const effectParts: string[] = [];
+    for (let j = i + 1; j < rawLines.length; j++) {
+      const next = rawLines[j].trim();
+      if (!next) continue;
+      if (
+        /S(?:y)?nergy(?:\s*\d)?\s*\|/i.test(next) ||
+        /^!\[/.test(next) ||
+        /^####\s*\[?https:\/\/trello\.com\//i.test(next) ||
+        /^\[https:\/\/trello\.com\//i.test(next) ||
+        /(?:can )?evolves? into|will evolve into/i.test(next) ||
+        /^####\s*Bond:/i.test(next)
+      ) {
+        break;
+      }
+      if (effectParts.length === 0) {
+        const eff = cleanMarkdown(stripTrelloLinks(next, cardByShortLink))
+          .replace(/^Requires \d+ [A-Za-z ]+ units placed \(\d+\/\d+ placed\)\s*/i, '')
+          .trim();
+        if (eff) effectParts.push(eff);
+      } else if (/^(?:[-•]|\\-|\+)|^###\s+/.test(next) && !next.includes('https://trello.com/')) {
+        const sub = cleanMarkdown(next.replace(/^[-•\\+ ]+/, ''));
+        if (sub && sub.length < 180) effectParts.push(sub);
+      } else {
+        break;
+      }
+    }
+    if (sName && effectParts.length > 0) {
+      synergies.push({ name: sName, effect: effectParts.join(' · ') });
+    }
   }
+  const synergyName = synergies[0]?.name;
+  const synergyEffect = synergies[0]?.effect;
 
   // Collect structured bullet/sub-heading details for ability/passive richness
   const lines = mainText.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -448,6 +862,7 @@ function parseUnitDetails(
     bonds,
     synergyName,
     synergyEffect,
+    synergies,
     transformation,
     evolvesIntoLinks,
     evolutionNote,
@@ -571,12 +986,14 @@ export function parseTrelloBoard(
         bonds: parsed.bonds,
         synergyName: parsed.synergyName,
         synergyEffect: parsed.synergyEffect,
+        synergies: parsed.synergies.length > 0 ? parsed.synergies : undefined,
         synergyGroupIds: [],
         evolvesIntoIds: [],
         evolutionMaterials: [],
         evolutionNote: parsed.evolutionNote,
         transformation: parsed.transformation,
-        roleTags: inferRoleTags(c.desc || '', parsed.dmg, parsed.spa),
+        roleTags: inferRoleTags(c.desc || '', parsed.dmg, parsed.spa, parsed.critChance),
+        specialRules: extractSpecialRules(displayName, c.desc || '', parsed.critChance),
         imageUrl: getCardImageUrl(c),
         archived: c.closed,
         auditWarnings: parsed.auditWarnings,
@@ -615,6 +1032,23 @@ export function parseTrelloBoard(
     }
   }
 
+  // Complete known multi-stage evolution chains omitted on intermediate Trello cards
+  const EXTRA_EVO_CHAINS: [string, string][] = [
+    ['Ichigo (Hollow)', 'Ichigo (Mugetsu)'],
+    ['Ichigo (Mugetsu)', 'Ichigo (Bloodchains)'],
+    ['Naruto (Sage)', 'Naruto (Six Path)'],
+    ['Sasuke (Ts)', 'Sasuke (Susanoo)'],
+  ];
+  const unitByDisplayName = new Map(units.map((u) => [u.displayName, u]));
+  for (const [fromName, toName] of EXTRA_EVO_CHAINS) {
+    const fromU = unitByDisplayName.get(fromName);
+    const toU = unitByDisplayName.get(toName);
+    if (fromU && toU) {
+      if (!fromU.evolvesIntoIds.includes(toU.id)) fromU.evolvesIntoIds.push(toU.id);
+      if (!toU.evolvesFromId) toU.evolvesFromId = fromU.id;
+    }
+  }
+
   // 2. Parse Materials & Items
   const materials: MaterialRecord[] = [];
   const materialById = new Map<string, MaterialRecord>();
@@ -638,12 +1072,15 @@ export function parseTrelloBoard(
         const l = line.trim();
         if (!l) continue;
         const links = extractTrelloShortLinks(l);
-        if (/zone kills|drops from kills on/i.test(l)) {
+        const cleanLine = cleanMarkdown(stripTrelloLinks(l, cardByShortLink));
+        if (/zone kills|drops from kills on|-zone-\d+/i.test(l)) {
           const target = links.map((sl) => cardByShortLink.get(sl)).find(Boolean);
+          const pct = cleanLine.match(/\((\d+(?:\.\d+)?)%\)/)?.[1];
           sources.push({
             type: 'Zone',
-            name: target ? target.name : cleanMarkdown(stripTrelloLinks(l, cardByShortLink)),
+            name: target ? target.name : cleanLine,
             targetId: target?.id,
+            dropRatePct: pct ? parseFloat(pct) : undefined,
           });
         } else if (/challenges/i.test(l)) {
           sources.push({ type: 'Challenges', name: 'Challenges (Daily/Weekly)' });
@@ -654,7 +1091,7 @@ export function parseTrelloBoard(
             note: merchantPrice ? `Precio: ${merchantPrice}` : undefined,
           });
         } else if (/infinite-tower|infinite tower/i.test(l)) {
-          const waveNote = l.match(/wave clear\s*\(([^)]+)\)/i)?.[1];
+          const waveNote = cleanLine.match(/wave clear\s*\(([^)]+)\)/i)?.[1];
           sources.push({
             type: 'Infinite Tower',
             name: 'Infinite Tower',
@@ -669,14 +1106,18 @@ export function parseTrelloBoard(
           });
         } else if (/raid|gates|night-city/i.test(l)) {
           const target = links.map((sl) => cardByShortLink.get(sl)).find(Boolean);
-          const pct = l.match(/\((\d+(?:\.\d+)?)%\)/)?.[1];
-          const diff = l.match(/\(([^)%]+)\)/)?.[1];
+          const pct = cleanLine.match(/\((\d+(?:\.\d+)?)%\)/)?.[1];
+          const diffMatch = cleanLine.match(/\(([^)%]+)\)/)?.[1]?.trim();
+          const safeNote =
+            diffMatch && !pct && !/https?:|trello\.com|smartCard/i.test(diffMatch)
+              ? diffMatch
+              : undefined;
           sources.push({
             type: 'Raid',
-            name: target ? target.name : cleanMarkdown(stripTrelloLinks(l, cardByShortLink)),
+            name: target ? target.name : cleanLine,
             targetId: target?.id,
             dropRatePct: pct ? parseFloat(pct) : undefined,
-            note: diff && !pct ? diff : undefined,
+            note: safeNote,
           });
         } else if (/golden zones/i.test(l)) {
           const pctMatch = desc.match(/rolls a\s+0?(\d+(?:\.\d+)?)%/i);
@@ -696,8 +1137,8 @@ export function parseTrelloBoard(
         }
       }
 
-      // Clean first descriptive sentence (keep before "Obtainable from" since sources are structured separately)
-      const beforeObtainable = desc.split(/##?\s*Obtainable|##?\s*Can be dropped/i)[0] || desc;
+      // Clean first descriptive sentence (keep before "Obtainable" or "Can be dropped" since sources are structured separately)
+      const beforeObtainable = desc.split(/(?:##?\s*)?Obtainable|(?:##?\s*)?Can be dropped/i)[0] || desc;
       const cleanedDesc = cleanMarkdown(stripTrelloLinks(beforeObtainable, cardByShortLink))
         .replace(/^sed with/i, 'Used with')
         .replace(/from the when/i, 'when')
@@ -724,7 +1165,7 @@ export function parseTrelloBoard(
     }
   }
 
-  // Cross-link evolution materials to units (from both Craftable unit cards AND Material descriptions)
+  // Cross-link evolution materials to units (from Craftable unit cards AND exact Material targets)
   for (const u of units) {
     const raw = cardById.get(u.id)!;
     for (const sl of extractTrelloShortLinks(raw.desc || '')) {
@@ -737,20 +1178,45 @@ export function parseTrelloBoard(
       }
     }
   }
-  // Also match material cards like "Bald (Serious)'s Evolution Material"
+
+  // Match material cards like "Bald (Serious)'s Evolution Material" or "Corpse Part (Act 4)"
+  // using exact normalized subject matching so short aliases ("Beast", "Light", "Demon", "Ibiko")
+  // NEVER cross-contaminate unrelated units (Zeke, Cha Hae-In, Diablo, base Ichigo/Naruto/Sasuke).
+  const normKey = (s: string) => s.toLowerCase().replace(/['’"`]/g, '').replace(/\s+/g, ' ').trim();
+  const unitByExactKey = new Map<string, UnitRecord>();
+  for (const u of units) {
+    unitByExactKey.set(normKey(u.alias), u);
+    unitByExactKey.set(normKey(u.displayName), u);
+  }
+
   for (const mat of materials) {
-    const firstLine = mat.description.split('\n')[0] || '';
-    for (const u of units) {
-      if (
-        (u.alias.length >= 4 && firstLine.toLowerCase().includes(u.alias.toLowerCase())) ||
-        (u.displayName.length >= 4 && firstLine.toLowerCase().includes(u.displayName.toLowerCase()))
-      ) {
-        if (/evolution material|crusher/i.test(firstLine)) {
-          if (!mat.usedForUnitIds.includes(u.id)) mat.usedForUnitIds.push(u.id);
-          if (!u.evolutionMaterials.some((m) => m.materialId === mat.id)) {
-            u.evolutionMaterials.push({ materialId: mat.id, name: mat.name });
-          }
-        }
+    const firstLine = (mat.description.split('\n')[0] || '').trim();
+    const rawMatDesc = cardById.get(mat.id)?.desc || '';
+    let targetUnit: UnitRecord | undefined;
+
+    // 1. Corpse Part (Act N) -> explicitly "the evolution material for Joe (Act N)"
+    const forTargetMatch = rawMatDesc.match(/evolution material for\s+([A-Za-z0-9 ()]+?)(?:\n|$|\.)/i);
+    if (forTargetMatch) {
+      targetUnit = unitByExactKey.get(normKey(forTargetMatch[1]));
+    }
+
+    // 2. "<Unit Alias>'s Evolution Material" or "<Unit Alias> Evolution Material"
+    if (!targetUnit) {
+      const subjMatch = firstLine.match(/^(.+?)(?:'s|’s)?\s+Evolution Material\b/i);
+      if (subjMatch) {
+        targetUnit = unitByExactKey.get(normKey(subjMatch[1]));
+      }
+    }
+
+    // 3. Adam Smasher ("Crusher") crafting parts ("Crusher's Artillery", etc.)
+    if (!targetUnit && /\bcrusher\b/i.test(mat.name)) {
+      targetUnit = unitByExactKey.get('crusher');
+    }
+
+    if (targetUnit) {
+      if (!mat.usedForUnitIds.includes(targetUnit.id)) mat.usedForUnitIds.push(targetUnit.id);
+      if (!targetUnit.evolutionMaterials.some((m) => m.materialId === mat.id)) {
+        targetUnit.evolutionMaterials.push({ materialId: mat.id, name: mat.name });
       }
     }
   }
@@ -773,19 +1239,6 @@ export function parseTrelloBoard(
       const desc = c.desc || '';
       const links = extractTrelloShortLinks(desc);
 
-      let exclusiveUnitId: string | undefined;
-      let exclusiveUnitName: string | undefined;
-      if (slot === 'Special') {
-        const firstLine = desc.split('\n')[0] || '';
-        const unitSl = extractTrelloShortLinks(firstLine).find((sl) => unitByShortLink.has(sl));
-        if (unitSl) {
-          const targetUnit = unitByShortLink.get(unitSl)!;
-          exclusiveUnitId = targetUnit.id;
-          exclusiveUnitName = targetUnit.displayName;
-          targetUnit.exclusiveAccessoryId = c.id;
-        }
-      }
-
       const setMatch = desc.match(/Full Set \(([^)]+)\):\s*(?:Set\s+)?([^\n]+)/i);
       const specialSetMatch = desc.match(/Set\s*-\s*([^:]+):\s*\+(\d+)%\s*DMG/i);
       const setName = setMatch?.[1]?.trim() || specialSetMatch?.[1]?.trim();
@@ -796,6 +1249,22 @@ export function parseTrelloBoard(
           : undefined;
 
       const specialDmgBonusPct = specialSetMatch ? parseInt(specialSetMatch[2], 10) : undefined;
+
+      let exclusiveUnitId: string | undefined;
+      let exclusiveUnitName: string | undefined;
+      if (slot === 'Special') {
+        const firstLine = desc.split('\n')[0] || '';
+        const unitSl = extractTrelloShortLinks(firstLine).find((sl) => unitByShortLink.has(sl));
+        if (unitSl) {
+          const targetUnit = unitByShortLink.get(unitSl)!;
+          exclusiveUnitId = targetUnit.id;
+          exclusiveUnitName = targetUnit.displayName;
+          // Only set combat exclusiveAccessoryId for actual combat relics (exclude Griffith's evo Egg / Completed Egg)
+          if (specialDmgBonusPct !== undefined) {
+            targetUnit.exclusiveAccessoryId = c.id;
+          }
+        }
+      }
       const specialEffects: string[] = [];
       if (slot === 'Special') {
         for (const line of desc.split('\n')) {
@@ -977,13 +1446,17 @@ export function parseTrelloBoard(
         if (/can be bought with/i.test(line)) {
           const sl = extractTrelloShortLinks(line)[0];
           const target = sl ? cardByShortLink.get(sl) : undefined;
-          const costMatch = line.match(/can be bought with\s+([^(]+?)(?:\(|$)/i);
-          const stockMatch = line.match(/\((?:STOCK:\s*)?([^)]+)\)/i);
+          const strippedLine = cleanMarkdown(stripTrelloLinks(line, cardByShortLink));
+          const costMatch = strippedLine.match(/can be bought with\s+([^(]+?)(?:\(|$)/i);
+          const stockMatch = strippedLine.match(/\((?:STOCK:\s*)?([^)]+)\)/i);
+          const rawStock = stockMatch ? stockMatch[1].trim() : undefined;
+          const safeStock =
+            rawStock && !/https?:|trello\.com|smartCard/i.test(rawStock) ? rawStock : undefined;
           shopItems.push({
             itemId: target?.id,
-            itemName: target?.name || cleanMarkdown(stripTrelloLinks(line, cardByShortLink)),
+            itemName: target?.name || strippedLine,
             cost: costMatch ? costMatch[1].trim() : '',
-            stock: stockMatch ? stockMatch[1].trim() : undefined,
+            stock: safeStock,
           });
         }
       }
@@ -1160,7 +1633,12 @@ export function parseTrelloBoard(
           floors: rest,
         });
       } else {
-        const pct = rest.match(/(\d+(?:\.\d+)?)%?/)?.[1];
+        // Strip "Floor 50+" / "Floor 150+" before extracting drop rate so floor numbers aren't mistaken for drop %
+        const withoutFloor = rest.replace(/Floor\s*\d+\s*\+?/gi, '').trim();
+        const pct =
+          withoutFloor.match(/\((\d+(?:\.\d+)?)%\)/)?.[1] ||
+          withoutFloor.match(/(\d+(?:\.\d+)?)\s*%/)?.[1] ||
+          withoutFloor.match(/^(\d+(?:\.\d+)?)\b/)?.[1];
         tower.materialDrops.push({
           materialId: materialByShortLink.get(sl)?.id,
           materialName: target?.name || rest,

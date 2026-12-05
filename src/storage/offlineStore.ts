@@ -1,6 +1,8 @@
 import type {
   CalibrationConfig,
   EvolutionChecklistEntry,
+  InventoryUnitEntry,
+  Language,
   NormalizedDatabase,
   RngTrackerItem,
   TeamSlotConfig,
@@ -10,7 +12,7 @@ import { DEFAULT_CALIBRATION } from '../data/traitsAndMutations';
 const IDB_NAME = 'dar_companion_offline_db';
 const IDB_VERSION = 1;
 const STORE_NAME = 'datasets';
-const ACTIVE_DB_KEY = 'active_trello_db_v2';
+const ACTIVE_DB_KEY = 'active_trello_db_v4';
 
 const LS_KEYS = {
   calibration: 'dar_calibration_v2_official',
@@ -19,6 +21,11 @@ const LS_KEYS = {
   rngTrackers: 'dar_rng_trackers_v1',
   evoChecklists: 'dar_evo_checklists_v1',
   showRemoteImages: 'dar_show_remote_images_v1',
+  language: 'dar_language_v1',
+  sfxEnabled: 'dar_sfx_enabled_v1',
+  bgmEnabled: 'dar_bgm_enabled_v1',
+  bgmVolume: 'dar_bgm_volume_v1',
+  inventory: 'dar_my_inventory_v1',
 };
 
 function openIdb(): Promise<IDBDatabase> {
@@ -149,4 +156,48 @@ export function loadShowRemoteImages(): boolean {
 
 export function saveShowRemoteImages(v: boolean): void {
   writeJson(LS_KEYS.showRemoteImages, v);
+}
+
+export function loadLanguage(): Language {
+  const stored = readJson<string>(LS_KEYS.language, 'es');
+  return stored === 'en' ? 'en' : 'es';
+}
+
+export function saveLanguage(lang: Language): void {
+  writeJson(LS_KEYS.language, lang);
+}
+
+export function loadSfxEnabled(): boolean {
+  return readJson<boolean>(LS_KEYS.sfxEnabled, true);
+}
+
+export function saveSfxEnabled(v: boolean): void {
+  writeJson(LS_KEYS.sfxEnabled, v);
+}
+
+export function loadBgmEnabled(): boolean {
+  return readJson<boolean>(LS_KEYS.bgmEnabled, true);
+}
+
+export function saveBgmEnabled(v: boolean): void {
+  writeJson(LS_KEYS.bgmEnabled, v);
+}
+
+export function loadBgmVolume(): number {
+  const stored = readJson<number>(LS_KEYS.bgmVolume, 0.35);
+  if (!Number.isFinite(stored)) return 0.35;
+  return Math.min(1, Math.max(0, stored));
+}
+
+export function saveBgmVolume(v: number): void {
+  writeJson(LS_KEYS.bgmVolume, Math.min(1, Math.max(0, v)));
+}
+
+export function loadInventory(): InventoryUnitEntry[] {
+  const arr = readJson<InventoryUnitEntry[]>(LS_KEYS.inventory, []);
+  return Array.isArray(arr) ? arr : [];
+}
+
+export function saveInventory(items: InventoryUnitEntry[]): void {
+  writeJson(LS_KEYS.inventory, items);
 }
